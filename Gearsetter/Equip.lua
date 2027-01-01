@@ -1,5 +1,6 @@
 -- Equips bag items. The game asks before binding an item but does not say which one, so this
 -- names it in chat and shows its tooltip under the popup. It never answers the popup itself.
+-- The second half keeps the equipment set for the player's spec up to date.
 local _, ns = ...
 
 local Equip = {}
@@ -137,5 +138,183 @@ events:SetScript("OnEvent", function(_, event, first, second)
         onBindQuestion(event, second)
     elseif pending and not pending.popup and first == pending.target then
         finish("equipped")
+    end
+end)
+
+-- Equipment sets. After an equip run, the set tied to the player's spec is saved again, so that
+-- switching to it never brings back old gear.
+
+local MAX_NAME = 16
+local LAST_SLOT = 19
+-- Left out of sets made here, so that switching sets never changes them.
+local SHIRT, TABARD = 4, 19
+
+local setEvents = CreateFrame("Frame")
+
+-- What to do with this character's sets, by set name: "made" here, "allowed" or "refused".
+local function setChoices()
+    GearsetterDB.sets = GearsetterDB.sets or {}
+    local guid = UnitGUID("player")
+    GearsetterDB.sets[guid] = GearsetterDB.sets[guid] or {}
+    return GearsetterDB.sets[guid]
+end
+
+-- Cuts a name down without splitting an accented letter.
+local function shorten(name)
+    local letters = {}
+    for letter in name:gmatch("[^\128-\191][\128-\191]*") do
+        if #letters < MAX_NAME then
+            letters[#letters + 1] = letter
+        end
+    end
+    return table.concat(letters)
+end
+
+local function weaponIcon()
+    local itemID = GetInventoryItemID("player", INVSLOT_MAINHAND)
+    return itemID and C_Item.GetItemIconByID(itemID)
+end
+
+-- Saves the set without these slots, then puts back any slots the player has marked in the
+-- equipment manager.
+local function withIgnoredSlots(ignored, save)
+    local function mark(slots)
+        C_EquipmentSet.ClearIgnoredSlotsForSave()
+        for slot = 1, LAST_SLOT do
+            if slots[slot] then
+                C_EquipmentSet.IgnoreSlotForSave(slot)
+            end
+        end
+    end
+    local before = {}
+    for slot = 1, LAST_SLOT do
+        before[slot] = C_EquipmentSet.IsSlotIgnoredForSave(slot)
+    end
+    mark(ignored)
+    save()
+    mark(before)
+end
+
+local function updateSet(setID)
+    local name, icon, _, upToDate = C_EquipmentSet.GetEquipmentSetInfo(setID)
+    local ignored = C_EquipmentSet.GetIgnoredSlots(setID)
+    if setChoices()[name] == "made" then
+        icon = weaponIcon() or icon
+        -- An empty shirt or tabard slot would take the player's off. Sets made by an early version
+        -- have them.
+        local items = C_EquipmentSet.GetItemIDs(setID)
+        for _, slot in ipairs({ SHIRT, TABARD }) do
+            ignored[slot] = ignored[slot] or not items[slot]
+        end
+    end
+    withIgnoredSlots(ignored, function()
+        C_EquipmentSet.SaveEquipmentSet(setID, icon)
+    end)
+    if not upToDate then
+        ns.Print(("Updated your %s equipment set."):format(name))
+    end
+end
+
+local function createSet(name, specIndex)
+    if C_EquipmentSet.GetNumEquipmentSets() >= MAX_EQUIPMENT_SETS_PER_PLAYER then
+        ns.Print("You have no room for another equipment set, so your gear was not saved to one.")
+        return
+    end
+    local icon, setID = weaponIcon(), nil
+    withIgnoredSlots({ [SHIRT] = true, [TABARD] = true }, function()
+        C_EquipmentSet.CreateEquipmentSet(name, icon)
+        setID = C_EquipmentSet.GetEquipmentSetID(name)
+        if setID then
+            -- A new set has ignored slots saved as empty, which would take those items off. Saving
+            -- it again records them as ignored.
+            C_EquipmentSet.SaveEquipmentSet(setID, icon)
+        end
+    end)
+    if not setID then
+        ns.Print("The game could not make an equipment set, so your gear was not saved to one.")
+        return
+    end
+    setChoices()[name] = "made"
+    C_EquipmentSet.AssignSpecToEquipmentSet(setID, specIndex)
+    ns.Print(
+        ("Made an equipment set called %s. It will be kept up to date whenever you equip with Gearsetter."):format(
+            name
+        )
+    )
+end
+
+StaticPopupDialogs.GEARSETTER_UPDATE_SET = {
+    text = "Keep your %s equipment set up to date with the gear Gearsetter equips?\n\n"
+        .. "This replaces the items saved in it now.",
+    button1 = YES,
+    button2 = NO,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+    OnAccept = function(_, data)
+        setChoices()[data.name] = "allowed"
+        -- The player may have changed spec, and so gear, before answering.
+        if C_SpecializationInfo.GetSpecialization() == data.specIndex then
+            C_EquipmentSet.AssignSpecToEquipmentSet(data.setID, data.specIndex)
+            updateSet(data.setID)
+        end
+    end,
+    -- Escape only puts the question off.
+    OnCancel = function(_, data, reason)
+        if reason == "clicked" then
+            setChoices()[data.name] = "refused"
+            ns.Print(("Your %s set will be left alone."):format(data.name))
+        end
+    end,
+}
+
+-- Saves what the player is wearing to the set for their spec, making one if there is none.
+function Equip.SaveSet()
+    if GearsetterDB.setsOff or not C_EquipmentSet.CanUseEquipmentSets() then
+        return
+    end
+    -- A fight can start just after the last item goes on. Save once it is over.
+    if InCombatLockdown() then
+        setEvents:RegisterEvent("PLAYER_REGEN_ENABLED")
+        return
+    end
+    local specIndex = C_SpecializationInfo.GetSpecialization()
+    local ownName = shorten(GetSpecializationNameForSpecID((ns.PlayerSpec())))
+    local setID = C_EquipmentSet.GetEquipmentSetForSpec(specIndex)
+        or C_EquipmentSet.GetEquipmentSetID(ownName)
+    if not setID then
+        createSet(ownName, specIndex)
+        return
+    end
+    local name, _, _, upToDate = C_EquipmentSet.GetEquipmentSetInfo(setID)
+    local choice = setChoices()[name]
+    if choice == "made" or choice == "allowed" then
+        updateSet(setID)
+    elseif not choice and not upToDate then
+        local data = { setID = setID, name = name, specIndex = specIndex }
+        StaticPopup_Show("GEARSETTER_UPDATE_SET", name, nil, data)
+    end
+end
+
+-- Turning it back on also asks again about sets the player refused.
+function Equip.ToggleSets()
+    GearsetterDB.setsOff = not GearsetterDB.setsOff or nil
+    if GearsetterDB.setsOff then
+        ns.Print("Your equipment sets will be left alone.")
+        return
+    end
+    local choices = setChoices()
+    for name, choice in pairs(choices) do
+        if choice == "refused" then
+            choices[name] = nil
+        end
+    end
+    ns.Print("Your spec's equipment set will be updated whenever you equip with Gearsetter.")
+end
+
+setEvents:SetScript("OnEvent", function(self, event)
+    if event == "PLAYER_REGEN_ENABLED" then
+        self:UnregisterEvent(event)
+        Equip.SaveSet()
     end
 end)

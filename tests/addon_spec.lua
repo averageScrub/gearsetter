@@ -81,6 +81,7 @@ describe("addon", function()
             end
             self.SetScript = function(_, script, handler)
                 scripts[script] = handler
+                self.receivesDrag = self.receivesDrag or script == "OnReceiveDrag"
                 if script == "OnEvent" then
                     table.insert(game.handlers, handler)
                 end
@@ -132,6 +133,9 @@ describe("addon", function()
             for _, method in ipairs({ "Normal", "Pushed", "Disabled", "Highlight" }) do
                 self["Get" .. method .. "Texture"] = self.CreateFontString
             end
+            if kind == "ScrollFrame" then
+                self.ScrollBar = frame()
+            end
             if kind == "Frame" then
                 self.TitleContainer = { TitleText = frame() }
             end
@@ -160,6 +164,83 @@ describe("addon", function()
             SlashCmdList = {},
             CreateFrame = frame,
             UIParent = {},
+            YES = "Yes",
+            NO = "No",
+            INVSLOT_MAINHAND = 16,
+            MAX_EQUIPMENT_SETS_PER_PLAYER = 10,
+            UnitGUID = function()
+                return "Player-1"
+            end,
+            GetInventoryItemID = function(_, slot)
+                return game.worn[slot] and info(game.worn[slot]).id
+            end,
+            StaticPopupDialogs = {},
+            StaticPopup_Show = function(which, name, _, data)
+                game.question = { dialog = StaticPopupDialogs[which], name = name, data = data }
+            end,
+            C_EquipmentSet = {
+                CanUseEquipmentSets = function()
+                    return true
+                end,
+                GetNumEquipmentSets = function()
+                    return #game.sets
+                end,
+                GetEquipmentSetForSpec = function(spec)
+                    for setID, set in ipairs(game.sets) do
+                        if set.spec == spec then
+                            return setID
+                        end
+                    end
+                end,
+                GetEquipmentSetID = function(name)
+                    for setID, set in ipairs(game.sets) do
+                        if set.name == name then
+                            return setID
+                        end
+                    end
+                end,
+                GetEquipmentSetInfo = function(setID)
+                    local set = game.sets[setID]
+                    local same = true
+                    for slot = 1, 19 do
+                        same = same and (set.ignored[slot] or set.items[slot] == game.worn[slot])
+                    end
+                    return set.name, set.icon, setID, same
+                end,
+                GetIgnoredSlots = function(setID)
+                    return game.sets[setID].ignored
+                end,
+                IsSlotIgnoredForSave = function(slot)
+                    return game.ignored[slot] or false
+                end,
+                ClearIgnoredSlotsForSave = function()
+                    game.ignored = {}
+                end,
+                IgnoreSlotForSave = function(slot)
+                    game.ignored[slot] = true
+                end,
+                AssignSpecToEquipmentSet = function(setID, spec)
+                    game.sets[setID].spec = spec
+                end,
+                SaveEquipmentSet = function(setID, icon)
+                    local set = game.sets[setID]
+                    set.icon, set.items, set.ignored = icon, {}, {}
+                    for slot = 1, 19 do
+                        set.ignored[slot] = game.ignored[slot]
+                        set.items[slot] = not game.ignored[slot] and game.worn[slot] or nil
+                    end
+                    fire("EQUIPMENT_SETS_CHANGED")
+                end,
+                -- As the real game does: ignored slots are left out, but not recorded as ignored.
+                CreateEquipmentSet = function(name, icon)
+                    table.insert(game.sets, { name = name })
+                    C_EquipmentSet.SaveEquipmentSet(#game.sets, icon)
+                    game.sets[#game.sets].ignored = {}
+                end,
+                GetItemIDs = function(setID)
+                    return game.sets[setID].items
+                end,
+            },
             Minimap = {
                 GetWidth = function()
                     return 190
@@ -303,8 +384,8 @@ describe("addon", function()
                 end,
             },
             C_Item = {
-                IsEquippableItem = function()
-                    return true
+                IsEquippableItem = function(link)
+                    return info(link).equipLoc ~= ""
                 end,
                 IsBoundToAccountUntilEquip = function(location)
                     return info(location.link).warbound or false
@@ -313,10 +394,13 @@ describe("addon", function()
                     return info(link).id, "", "", info(link).equipLoc, 0, 4, 2
                 end,
                 GetItemInfo = function(link)
-                    if info(link).loading then
+                    if not info(link) or info(link).loading then
                         return nil
                     end
                     return link, link, 4, 1, info(link).minLevel or 1
+                end,
+                GetItemCount = function(itemID)
+                    return itemID == game.owned and 1 or 0
                 end,
                 GetItemUniquenessByID = function()
                     return false
@@ -330,8 +414,8 @@ describe("addon", function()
                 GetItemSpecInfo = function(link)
                     return info(link).specs
                 end,
-                GetItemIconByID = function()
-                    return 1
+                GetItemIconByID = function(itemID)
+                    return itemID
                 end,
                 GetItemSetInfo = function()
                     return "Test Set"
@@ -365,6 +449,7 @@ describe("addon", function()
         game =
             { timers = {}, handlers = {}, frames = {}, items = {}, worn = {}, bag = {}, nextID = 0, now = 0 }
         game.combat, game.specID, game.heroTree = false, 269, 65
+        game.sets, game.ignored = {}, {}
         printed, real = {}, {}
         for name, value in pairs(fakes()) do
             real[name] = rawget(_G, name) or false
@@ -677,6 +762,321 @@ describe("addon", function()
             assert.is_truthy(withText("Choose a spec"))
             choices().Spec269()
             assert.equal("HCMV", order())
+        end)
+    end)
+
+    describe("equipment sets", function()
+        local function equip()
+            slash("equip")
+            runTimers()
+        end
+
+        local function own(extra)
+            local set =
+                { name = "Mine", icon = 7, spec = 1, items = { [1] = "Gone" }, ignored = { [2] = true } }
+            for key, value in pairs(extra or {}) do
+                set[key] = value
+            end
+            game.sets[#game.sets + 1] = set
+            return set
+        end
+
+        before_each(function()
+            game.bag[1] = define("Helm", "INVTYPE_HEAD", 250, 80)
+            game.worn[16] = define("Staff", "INVTYPE_2HWEAPON", 250, 80)
+            game.worn[4] = define("Shirt", "INVTYPE_BODY", 1)
+        end)
+
+        it("makes a set for the spec with the weapon's icon, without the shirt", function()
+            equip()
+            assert.equal(1, #game.sets)
+            local set = game.sets[1]
+            assert.equal("Spec269", set.name)
+            assert.equal(1, set.spec)
+            assert.equal(game.items.Staff.id, set.icon)
+            assert.same({ [1] = "Helm", [16] = "Staff" }, set.items)
+            assert.same({ [4] = true, [19] = true }, set.ignored)
+            assert.same({}, game.ignored)
+        end)
+
+        it("updates its own set after later upgrades without asking", function()
+            equip()
+            game.bag[1] = define("Better", "INVTYPE_HEAD", 280, 120)
+            game.bag[2] = define("NewStaff", "INVTYPE_2HWEAPON", 280, 120)
+            equip()
+            assert.equal(1, #game.sets)
+            assert.same({ [1] = "Better", [16] = "NewStaff" }, game.sets[1].items)
+            assert.equal(game.items.NewStaff.id, game.sets[1].icon)
+            assert.is_nil(game.question)
+            assert.equal(1, count("Updated your Spec269 equipment set"))
+            equip()
+            assert.equal(1, count("Updated your Spec269 equipment set"))
+        end)
+
+        it("asks once before changing a set the player made, and keeps its icon and ignored slots", function()
+            local set = own()
+            game.ignored = { [5] = true } -- marked by the player in the equipment manager
+            equip()
+            assert.same({ [1] = "Gone" }, set.items)
+            assert.equal("Mine", game.question.name)
+            game.question.dialog.OnAccept(nil, game.question.data)
+            runTimers()
+            assert.equal("Helm", set.items[1])
+            assert.equal(7, set.icon)
+            assert.same({ [2] = true }, set.ignored)
+            assert.same({ [5] = true }, game.ignored)
+            game.question = nil
+            game.bag[1] = define("Better", "INVTYPE_HEAD", 280, 120)
+            equip()
+            assert.is_nil(game.question)
+            assert.equal("Better", set.items[1])
+        end)
+
+        it("repairs a set it made that would take off the shirt", function()
+            equip()
+            game.sets[1].ignored = {}
+            equip()
+            assert.same({ [4] = true, [19] = true }, game.sets[1].ignored)
+            assert.equal("Shirt", game.worn[4])
+        end)
+
+        it("keeps a shirt the player saved into a set it made", function()
+            equip()
+            game.sets[1].ignored, game.sets[1].items[4] = { [19] = true }, "Shirt"
+            equip()
+            assert.same({ [19] = true }, game.sets[1].ignored)
+            assert.equal("Shirt", game.sets[1].items[4])
+        end)
+
+        it("leaves a refused set alone until sets are turned off and on", function()
+            local set = own()
+            equip()
+            game.question.dialog.OnCancel(nil, game.question.data, "clicked")
+            game.question = nil
+            equip()
+            assert.is_nil(game.question)
+            assert.same({ [1] = "Gone" }, set.items)
+            slash("sets")
+            slash("sets")
+            equip()
+            assert.is_table(game.question)
+        end)
+
+        it("does not save another spec's gear when the question is answered late", function()
+            local set = own({ spec = 2, name = "Spec269" })
+            equip()
+            game.question.data.specIndex = 2 -- the player is in spec 1 by now
+            game.question.dialog.OnAccept(nil, game.question.data)
+            runTimers()
+            assert.same({ [1] = "Gone" }, set.items)
+        end)
+
+        it("waits for a fight to end if it starts right after the last item", function()
+            slash("equip")
+            game.combat = true
+            runTimers()
+            assert.equal("Helm", game.worn[1])
+            assert.same({}, game.sets)
+            game.combat = false
+            fire("PLAYER_REGEN_ENABLED")
+            runTimers()
+            assert.equal("Helm", game.sets[1].items[1])
+        end)
+
+        it("saves nothing when turned off, when stopped by combat, or when there is no room", function()
+            slash("sets")
+            equip()
+            slash("sets")
+            game.bag[1] = define("Better", "INVTYPE_HEAD", 280, 120)
+            game.bag[2] = define("Legs", "INVTYPE_LEGS", 280, 120)
+            slash("equip")
+            game.combat = true
+            runTimers()
+            assert.same({}, game.sets)
+            game.combat = false
+            for i = 1, 10 do
+                own({ name = "Set" .. i, spec = 5 })
+            end
+            equip()
+            assert.equal(10, #game.sets)
+            assert.matches("no room for another equipment set", output(), 1, true)
+        end)
+    end)
+
+    describe("best in slot and credits pages", function()
+        local function shownRows(field)
+            local found = {}
+            for _, row in ipairs(game.frames) do
+                if rawget(row, field) and row.shown then
+                    found[#found + 1] = row
+                end
+            end
+            return found
+        end
+
+        local function pick(name)
+            local root = {}
+            root.CreateButton = function()
+                return root
+            end
+            root.CreateRadio = function(_, text, _, choose, data)
+                if text == name then
+                    choose(data)
+                end
+            end
+            for _, frame in ipairs(game.frames) do
+                if rawget(frame, "build") then
+                    frame.build(frame, root)
+                end
+            end
+        end
+
+        it("opens every list of every spec", function()
+            slash("bis")
+            for specID, spec in pairs(ns.specs) do
+                pick("Spec" .. specID)
+                assert.equal(#spec.bis[1].items, #shownRows("mark"))
+                assert.equal(spec.bis[1].items[1].name, shownRows("mark")[1].item.text.text)
+            end
+        end)
+
+        it("ticks items the player has, and links the guide's version of an item", function()
+            local first = ns.specs[269].bis[1].items[1]
+            game.owned = first.id
+            slash("bis")
+            local rows = shownRows("mark")
+            assert.is_true(rows[1].mark.shown)
+            assert.is_false(rows[2].mark.shown)
+            local bonuses = ":" .. #first.bonusIDs .. ":" .. table.concat(first.bonusIDs, ":")
+            assert.equal("item:" .. first.id .. ":0:0:0:0:0:0:0:90:269:0:0" .. bonuses, rows[1].item.link)
+        end)
+
+        it("shows trinket tiers, and the list for the player's own hero tree", function()
+            slash("bis")
+            pick("Trinket tiers")
+            assert.matches("Tier", shownRows("mark")[1].label.text)
+            slash("bis")
+            game.frames.GearsetterFrame:Run("OnHide")
+            game.specID = 256
+            for _, tree in ipairs(ns.specs[256].heroTrees) do
+                game.heroTree = tree.subTreeID
+                slash("bis")
+                local found = false
+                for _, frame in ipairs(game.frames) do
+                    found = found or rawget(frame, "text") == tree.name .. ": Overall"
+                end
+                assert.is_true(found)
+                slash("bis")
+            end
+        end)
+
+        it("keeps the chosen spec when changing tabs", function()
+            slash("stats")
+            pick("Spec268")
+            slash("bis")
+            assert.equal(ns.specs[268].bis[1].items[1].name, shownRows("mark")[1].item.text.text)
+        end)
+
+        it("credits all 40 specs, and puts a guide's link in the box", function()
+            slash("credits")
+            local rows, box = shownRows("writers"), nil
+            assert.equal(40, #rows)
+            for _, frame in ipairs(game.frames) do
+                if rawget(frame, "text") == "https://www.icy-veins.com/wow/" then
+                    box = frame
+                end
+            end
+            for _, row in ipairs(rows) do
+                assert.is_true(#row.writers.text > 0)
+                row.gear:Run("OnClick")
+                assert.matches("^https://www%.icy%-veins%.com/wow/.+gear", box.text)
+            end
+            local link = box.text
+            box.text = "typed over"
+            box:Run("OnTextChanged", true)
+            assert.equal(link, box.text)
+        end)
+    end)
+
+    describe("blacklist", function()
+        local function listed()
+            local found = {}
+            for _, row in ipairs(game.frames) do
+                if rawget(row, "remove") and row.shown then
+                    found[#found + 1] = row
+                end
+            end
+            return found
+        end
+
+        local function dropZone()
+            for _, frame in ipairs(game.frames) do
+                if frame.receivesDrag then
+                    return frame
+                end
+            end
+        end
+
+        local function drag(slot)
+            game.cursor = { link = game.bag[slot], from = slot }
+            dropZone():Run("OnReceiveDrag")
+        end
+
+        before_each(function()
+            game.worn[1] = define("Old", "INVTYPE_HEAD", 200, 50)
+            game.bag[1] = define("Best", "INVTYPE_HEAD", 250, 80)
+            game.bag[2] = define("Second", "INVTYPE_HEAD", 230, 70)
+        end)
+
+        it("takes a dragged item, puts it back in the bag, and never equips it", function()
+            slash("blacklist")
+            drag(1)
+            assert.is_nil(game.cursor)
+            assert.equal("Best", game.bag[1])
+            assert.equal(1, #listed())
+            slash("equip")
+            runTimers()
+            assert.equal("Second", game.worn[1])
+        end)
+
+        it("equips the item again once it is removed from the list", function()
+            slash("blacklist")
+            drag(1)
+            listed()[1].remove:Run("OnClick")
+            assert.same({}, listed())
+            slash("equip")
+            runTimers()
+            assert.equal("Best", game.worn[1])
+        end)
+
+        it("takes an item by right-click on the gear page, and suggests the next best", function()
+            slash("plan")
+            local row
+            for _, frame in ipairs(game.frames) do
+                row = row or rawget(frame, "slot") and frame
+            end
+            row.old:Run("OnClick", "RightButton")
+            assert.same({}, ns.Blacklist.Items())
+            row.new:Run("OnClick", "RightButton")
+            assert.equal("Best", ns.Blacklist.Items()[1].link)
+            assert.equal("Second", row.new.link)
+        end)
+
+        it("leaves a listed item alone while it is worn", function()
+            ns.Blacklist.Add("Old")
+            game.bag = { define("Worse", "INVTYPE_HEAD", 100, 10) }
+            slash("equip")
+            runTimers()
+            assert.equal("Old", game.worn[1])
+        end)
+
+        it("refuses things that cannot be worn, and ignores an empty cursor", function()
+            slash("blacklist")
+            dropZone():Run("OnReceiveDrag")
+            game.bag[3] = define("Potion", "", 1)
+            drag(3)
+            assert.same({}, listed())
+            assert.matches("not something you can wear", output(), 1, true)
         end)
     end)
 

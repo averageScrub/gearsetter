@@ -7,7 +7,7 @@ ns.GearPage = page
 
 local WIDTH, MARGIN = Window.WIDTH, Window.MARGIN
 local BOTTOM = 44 -- space for the Equip button
-local ROW_HEIGHT, ICON = 24, 20
+local ROW_HEIGHT = 24
 local SLOT_WIDTH, ITEM_WIDTH, NOTE_WIDTH = 80, 260, 105
 
 local createText = Window.CreateText
@@ -20,37 +20,16 @@ equipButton:SetScript("OnClick", function()
     ns.Recommend.Equip(true)
 end)
 
--- An icon, item level and name that show the item's tooltip on mouseover.
 local function createItem(row, x)
-    local button = CreateFrame("Button", nil, row)
-    button:SetSize(ITEM_WIDTH, ROW_HEIGHT)
+    local button = Window.CreateItem(row, ITEM_WIDTH)
     button:SetPoint("LEFT", x, 0)
-    button.icon = button:CreateTexture(nil, "ARTWORK")
-    button.icon:SetSize(ICON, ICON)
-    button.icon:SetPoint("LEFT")
-    button.text = createText(button, "GameFontHighlight", ITEM_WIDTH - ICON - 10)
-    button.text:SetPoint("LEFT", button.icon, "RIGHT", 5, 0)
-    button:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:SetHyperlink(self.link)
-        GameTooltip:Show()
-    end)
-    button:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
-    -- Shift-click links the item in chat and Ctrl-click tries it on, as in the bags.
-    button:SetScript("OnClick", function(self)
-        HandleModifiedItemClick(self.link)
-    end)
     return button
 end
 
 local function showItem(button, item)
     button:SetShown(item ~= nil)
     if item then
-        button.link = item.link
-        button.icon:SetTexture(C_Item.GetItemIconByID(item.itemID))
-        button.text:SetText(item.itemLevel .. " " .. item.link)
+        button:SetItem(item.itemID, item.link, item.itemLevel .. " " .. item.link)
     end
 end
 
@@ -66,6 +45,11 @@ local function getRow(index)
         row.slot:SetPoint("LEFT")
         row.old = createItem(row, SLOT_WIDTH)
         row.new = createItem(row, SLOT_WIDTH + ITEM_WIDTH)
+        row.new.hint = "Right-click to never equip this"
+        row.new.onRightClick = function(link)
+            ns.Blacklist.Add(link)
+            Window.Refresh()
+        end
         row.note = createText(row, "GameFontDisableSmall", NOTE_WIDTH)
         row.note:SetPoint("LEFT", SLOT_WIDTH + 2 * ITEM_WIDTH, 0)
         rows[index] = row

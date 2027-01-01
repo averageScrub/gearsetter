@@ -1,6 +1,6 @@
 # Gearsetter plan
 
-Status: scoring, equip command, button, and the Gear and Stats pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
+Status: scoring, equip command, button, and all the GUI pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
 2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
@@ -48,7 +48,16 @@ round minimap, so no library is bundled.
 
 For the design pass: split class and spec into two menus, so a player's other specs are one click away.
 
-Still to come: Blacklist, BiS and Credits pages.
+Blacklist page (`UI/BlacklistPage.lua`): drag an item in, or right-click a replacement on the Gear page.
+Kept for the whole account and by item ID, so every version of the item counts. Gear already worn
+is left alone.
+
+Best in Slot page (`UI/BisPage.lua`): a spec's lists and trinket tiers, with sources and a tick on items
+the player has. For looking only.
+
+Credits page (`UI/CreditsPage.lua`): every spec's writers, with guide links in a box to copy from.
+
+New files need a full game restart. Edits to existing ones only need `/reload`.
 
 ## Equip flow
 
@@ -80,6 +89,17 @@ and tells apart two copies of one item.
 The slot in the bind events is an index for the pending equip (0 when tested on gloves), not an
 inventory slot [confirmed]. Blizzard's popup does not name the item, and Cancel leaves it on the
 cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back on Cancel [confirmed].
+
+### Equipment sets
+
+After a run finishes, `Equip.SaveSet` saves the worn gear to the equipment set tied to the spec
+[confirmed]. Without one it uses a set named after the spec, or makes it with the main hand's icon,
+leaving out shirt and tabard. A set the player made is only changed after they agree once, and keeps
+its icon and ignored slots. `CreateEquipmentSet` saves ignored slots as empty, so equipping the set
+would take those items off; saving again straight away records them as ignored [confirmed]. A run
+stopped by combat saves nothing; one that finishes as a fight starts saves after it. Choices are
+kept per character by set name. `/gearsetter sets` turns it off. `C_EquipmentSet` calls follow
+Blizzard's equipment manager [source].
 
 ## Choosing gear
 
@@ -123,7 +143,7 @@ Rules, all in `Core/` with their numbers at the top of each file:
 - Small gains: a change must beat the worn item by 2%.
 
 Not handled yet: diminishing returns, thresholds such as "Haste until 25%" (the stat keeps its first
-place), Shadow Priest's rating ranges, the value of sockets, and the blacklist.
+place), Shadow Priest's rating ranges, and the value of sockets.
 
 ## Guide data
 
