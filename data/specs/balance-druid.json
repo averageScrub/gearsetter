@@ -1,6 +1,7 @@
 {
   "class": "druid",
   "spec": "balance",
+  "specID": 102,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

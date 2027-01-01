@@ -1,6 +1,7 @@
 {
   "class": "rogue",
   "spec": "subtlety",
+  "specID": 261,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

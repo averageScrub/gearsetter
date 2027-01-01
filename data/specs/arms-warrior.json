@@ -1,6 +1,7 @@
 {
   "class": "warrior",
   "spec": "arms",
+  "specID": 71,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

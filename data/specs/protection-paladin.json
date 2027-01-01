@@ -1,6 +1,7 @@
 {
   "class": "paladin",
   "spec": "protection",
+  "specID": 66,
   "role": "tank",
   "attribution": {
     "site": "Icy Veins",

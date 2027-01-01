@@ -1,6 +1,7 @@
 {
   "class": "druid",
   "spec": "restoration",
+  "specID": 105,
   "role": "healing",
   "attribution": {
     "site": "Icy Veins",

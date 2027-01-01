@@ -1,6 +1,7 @@
 {
   "class": "druid",
   "spec": "guardian",
+  "specID": 104,
   "role": "tank",
   "attribution": {
     "site": "Icy Veins",

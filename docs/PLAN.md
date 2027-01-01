@@ -1,7 +1,8 @@
 # Gearsetter plan
 
-Status: planning. No addon code yet. API facts marked [wiki] were read on warcraft.wiki.gg
-on 2027-01-01. Items marked [test] still need checking in the game client.
+Status: skeleton and in-game probe. API facts marked [wiki] were read on warcraft.wiki.gg, and
+[source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
+2027-01-01. Items marked [test] still need checking in the game client.
 
 ## Goal
 
@@ -49,6 +50,11 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
 
 `C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in
 12.1.5 [wiki]. The game fires `EQUIP_BIND_CONFIRM(slot, itemLocation)` for BoE items [wiki].
+Two sibling events cover items that are still refundable or tradeable:
+`EQUIP_BIND_REFUNDABLE_CONFIRM` and `EQUIP_BIND_TRADEABLE_CONFIRM` [source]. Blizzard's own popup
+answers all three with `EquipPendingItem(slot)` or `CancelPendingEquip(slot)` [source].
+Warbound-until-equipped items are found with `C_Item.IsBoundToAccountUntilEquip(itemLocation)`
+[source] and need the same confirmation.
 The wiki does not state the combat or hardware-event rules for these calls [test].
 Two copies of one item at different item levels must be told apart, so equipping by
 bag position (pickup, then `EquipCursorItem(slot)`) may be safer than by link [test].
@@ -120,7 +126,7 @@ every refresh, since the parser cannot tell when a note has gone stale.
 ## Repo
 
 ```
-Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated)
+Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated), Dev/ (not released)
 data/specs/        JSON source of truth
 tools/             parser, validator, Lua generator
 tests/             busted specs and item fixtures
@@ -145,6 +151,18 @@ Release on tag: `BigWigsMods/packager@v2` with `fetch-depth: 0` [wiki]. It can p
 CurseForge, Wago, WoWInterface and GitHub Releases. Needs API tokens as repo secrets.
 
 Branches: feature branches PR into `release`, with CI required. Tag from `release`.
+
+## In-game probe
+
+`Gearsetter/Dev/Probe.lua` answers the [test] items, then gets deleted. Results are saved in
+`GearsetterProbeDB`.
+
+| Command | Checks |
+|---|---|
+| `/gearsetter test scan` | Hero tree IDs, item stats with and without gems and enchants, uniqueness, bind flags |
+| `/gearsetter test swap` | Equipping by bag position, and by link without a key press. Run in and out of combat |
+| `/gearsetter test boe [item]` | Which bind event fires. Never confirms the bind |
+| `/gearsetter test buttons` | Sample buttons on the character panel |
 
 ## Order of work
 

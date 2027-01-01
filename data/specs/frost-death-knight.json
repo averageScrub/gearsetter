@@ -1,6 +1,7 @@
 {
   "class": "death-knight",
   "spec": "frost",
+  "specID": 251,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

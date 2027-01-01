@@ -1,6 +1,7 @@
 {
   "class": "warlock",
   "spec": "destruction",
+  "specID": 267,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

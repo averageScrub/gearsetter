@@ -1,6 +1,7 @@
 {
   "class": "priest",
   "spec": "shadow",
+  "specID": 258,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

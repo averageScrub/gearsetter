@@ -269,6 +269,8 @@ def main():
                 raise ParseError(f"no usable {', '.join(sorted(missing))} page")
             if slug not in curated["specs"]:
                 raise ParseError("not in data/curated.json")
+            if slug not in curated["specIDs"]:
+                raise ParseError("no specID in data/curated.json")
             cls, spec = split_spec(slug)
             stats, gear, extra = pages["stat-priority"], pages["gear-best-in-slot"], curated["specs"][slug]
             trees, priorities = merge_curated(
@@ -282,6 +284,7 @@ def main():
         data = {
             "class": cls,
             "spec": spec,
+            "specID": curated["specIDs"][slug],
             "role": pages["role"],
             "attribution": {"site": "Icy Veins", "stats": stats["meta"], "gear": gear["meta"]},
             "heroTrees": trees,

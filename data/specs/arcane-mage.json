@@ -1,6 +1,7 @@
 {
   "class": "mage",
   "spec": "arcane",
+  "specID": 62,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

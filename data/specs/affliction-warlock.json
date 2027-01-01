@@ -1,6 +1,7 @@
 {
   "class": "warlock",
   "spec": "affliction",
+  "specID": 265,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

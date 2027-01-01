@@ -1,6 +1,7 @@
 {
   "class": "monk",
   "spec": "brewmaster",
+  "specID": 268,
   "role": "tank",
   "attribution": {
     "site": "Icy Veins",
