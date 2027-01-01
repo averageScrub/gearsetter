@@ -34,7 +34,7 @@ SlashCmdList.GEARSETTER = function(message)
     elseif command == "equip" then
         ns.Recommend.Equip()
     elseif command == "plan" then
-        ns.Recommend.ShowPlan()
+        ns.PlanWindow.Toggle()
     else
         ns.Print("/gearsetter equip: wear the best gear from your bags")
         ns.Print("/gearsetter plan: show what that would change, without changing it")

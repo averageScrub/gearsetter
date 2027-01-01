@@ -72,27 +72,60 @@ describe("addon", function()
         local function info(link)
             return game.items[link]
         end
-        local function frame()
-            return setmetatable({
-                SetScript = function(_, script, handler)
-                    if script == "OnEvent" then
-                        table.insert(game.handlers, handler)
-                    elseif script == "OnClick" then
-                        game.click = handler
-                    end
-                end,
-                GetFrameLevel = function()
-                    return 1
-                end,
-                SetHyperlink = function(_, link)
-                    game.tooltip = link
-                end,
-                Hide = function()
+        -- Remembers text, scripts and visibility. Every other method does nothing.
+        local function frame(kind, name)
+            local self, scripts = { shown = true }, {}
+            game.frames[#game.frames + 1] = self
+            if name then
+                game.frames[name] = self
+            end
+            self.SetScript = function(_, script, handler)
+                scripts[script] = handler
+                if script == "OnEvent" then
+                    table.insert(game.handlers, handler)
+                end
+            end
+            self.Run = function(_, script, ...)
+                scripts[script](self, ...)
+            end
+            self.GetFrameLevel = function()
+                return 1
+            end
+            self.SetText = function(_, text)
+                self.text = text
+            end
+            self.SetEnabled = function(_, enabled)
+                self.enabled = enabled
+            end
+            self.IsShown = function()
+                return self.shown
+            end
+            self.SetShown = function(_, shown)
+                self.shown = shown
+            end
+            self.Show = function()
+                self.shown = true
+            end
+            self.Hide = function()
+                self.shown = false
+                if kind == "GameTooltip" then
                     game.tooltip = nil
-                end,
-            }, {
-                __index = function()
-                    return function() end
+                end
+            end
+            self.SetHyperlink = function(_, link)
+                game.tooltip = link
+            end
+            self.CreateFontString = function()
+                return frame()
+            end
+            self.CreateTexture = self.CreateFontString
+            if kind == "Frame" then
+                self.TitleContainer = { TitleText = frame() }
+            end
+            return setmetatable(self, {
+                __index = function(_, key)
+                    -- Methods start with a capital. Fields the addon sets itself do not.
+                    return type(key) == "string" and key:find("^%u") and function() end or nil
                 end,
             })
         end
@@ -117,7 +150,11 @@ describe("addon", function()
             PaperDollFrame = {},
             PaperDollItemsFrame = frame(),
             CharacterSecondaryHandSlot = {},
-            GameTooltip = frame(),
+            GameTooltip = frame("GameTooltip"),
+            UISpecialFrames = {},
+            HandleModifiedItemClick = function(link)
+                game.linked = link
+            end,
             LE_UNIT_STAT_STRENGTH = 1,
             LE_UNIT_STAT_AGILITY = 2,
             InCombatLockdown = function()
@@ -256,6 +293,9 @@ describe("addon", function()
                 GetItemSpecInfo = function(link)
                     return info(link).specs
                 end,
+                GetItemIconByID = function()
+                    return 1
+                end,
                 GetItemSetInfo = function()
                     return "Test Set"
                 end,
@@ -285,7 +325,8 @@ describe("addon", function()
     end
 
     before_each(function()
-        game = { timers = {}, handlers = {}, items = {}, worn = {}, bag = {}, nextID = 0, now = 0 }
+        game =
+            { timers = {}, handlers = {}, frames = {}, items = {}, worn = {}, bag = {}, nextID = 0, now = 0 }
         game.combat, game.specID = false, 269
         printed, real = {}, {}
         for name, value in pairs(fakes()) do
@@ -325,7 +366,7 @@ describe("addon", function()
         game.bag[1], game.bag[2] =
             define("NewHelm", "INVTYPE_HEAD", 250, 80), define("NewLegs", "INVTYPE_LEGS", 250, 80)
         game.bag[3] = define("WorseHelm", "INVTYPE_HEAD", 100, 10)
-        game.click()
+        game.frames.GearsetterEquipButton:Run("OnClick", "LeftButton")
         runTimers()
         assert.equal("NewHelm", game.worn[1])
         assert.equal("NewLegs", game.worn[7])
@@ -337,12 +378,94 @@ describe("addon", function()
         assert.matches("already wearing the best", output(), 1, true)
     end)
 
-    it("plan changes nothing", function()
-        game.worn[1], game.bag[1] =
-            define("Old", "INVTYPE_HEAD", 200, 50), define("New", "INVTYPE_HEAD", 250, 80)
-        slash("plan")
-        assert.equal("Old", game.worn[1])
-        assert.matches("Head: New (250) replaces Old (200)", output(), 1, true)
+    describe("plan window", function()
+        -- The rows showing now, as { slot, new link, old link, note }.
+        local function shownRows()
+            local found = {}
+            for _, row in ipairs(game.frames) do
+                if rawget(row, "slot") and row.shown then
+                    local old = row.old.shown and row.old.link or nil
+                    found[#found + 1] = { row.slot.text, row.new.link, old, row.note.text }
+                end
+            end
+            return found
+        end
+
+        local function window()
+            return game.frames.GearsetterPlanFrame
+        end
+
+        local function equipButton()
+            for _, button in ipairs(game.frames) do
+                if rawget(button, "text") == "Equip" and button ~= game.frames.GearsetterEquipButton then
+                    return button
+                end
+            end
+        end
+
+        before_each(function()
+            game.worn[1] = define("Old", "INVTYPE_HEAD", 200, 50)
+            game.bag[1] = define("New", "INVTYPE_HEAD", 250, 80)
+            game.bag[2] = define("Boe", "INVTYPE_LEGS", 250, 80, { bound = false })
+        end)
+
+        it("starts hidden, and opens and closes from the command or a right-click", function()
+            assert.is_false(window().shown)
+            slash("plan")
+            assert.is_true(window().shown)
+            game.frames.GearsetterEquipButton:Run("OnClick", "RightButton")
+            assert.is_false(window().shown)
+        end)
+
+        it("lists each change without making it", function()
+            slash("plan")
+            assert.same({ { "Legs", "Boe", nil, "Asks to bind" }, { "Head", "New", "Old", "" } }, {
+                shownRows()[2],
+                shownRows()[1],
+            })
+            assert.equal("Old", game.worn[1])
+            assert.is_true(equipButton().enabled)
+        end)
+
+        it("shows an item's tooltip on mouseover", function()
+            slash("plan")
+            for _, row in ipairs(game.frames) do
+                if rawget(row, "slot") and row.slot.text == "Head" then
+                    row.old:Run("OnEnter")
+                    assert.equal("Old", game.tooltip)
+                    row.old:Run("OnLeave")
+                    assert.is_nil(game.tooltip)
+                    row.new:Run("OnEnter")
+                    assert.equal("New", game.tooltip)
+                end
+            end
+        end)
+
+        it("updates while open, and asks again about a declined bind", function()
+            slash("plan")
+            equipButton():Run("OnClick")
+            runTimers()
+            assert.equal("New", game.worn[1])
+            answer(false)
+            runTimers()
+            assert.same({ { "Legs", "Boe", nil, "Asks to bind" } }, shownRows())
+            slash("equip")
+            runTimers()
+            assert.is_false(game.popup)
+            equipButton():Run("OnClick")
+            runTimers()
+            answer(true)
+            runTimers()
+            assert.same({}, shownRows())
+            assert.is_false(equipButton().enabled)
+        end)
+
+        it("explains why there is no plan", function()
+            game.specID = 1450
+            slash("plan")
+            assert.same({}, shownRows())
+            assert.is_false(equipButton().enabled)
+        end)
     end)
 
     it("refuses in combat without touching anything", function()

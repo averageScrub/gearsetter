@@ -32,8 +32,8 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
 
-Plan window, in its own PR: shows what `/gearsetter plan` prints, with item names that show their
-tooltips on mouseover.
+Plan window (`UI/PlanWindow.lua`): one row per change, new item beside the old one, with tooltips on
+mouseover. Its Equip button also asks again about binds the player turned down.
 
 GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
 
@@ -49,7 +49,8 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
 6. Split out items that would bind. `isBound` from `GetContainerItemInfo` is not enough:
    warbound-until-equipped items report `isBound = true` [confirmed]. Use `Equip.WouldBind`.
 7. Equip the already-bound items, then ask about binding ones one at a time through the game's own
-   popup. Never auto-accept a bind. A declined item is not asked about again until /reload.
+   popup. Never auto-accept a bind. A declined item is not asked about again
+   until /reload, unless the player equips from the plan window.
 8. Report what changed, what was skipped and why.
 
 `C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in
