@@ -86,8 +86,8 @@ local function getRow(index)
         row:SetSize(WIDTH - 2 * MARGIN, ROW_HEIGHT)
         row.slot = createText(row, "GameFontNormal", SLOT_WIDTH)
         row.slot:SetPoint("LEFT")
-        row.new = createItem(row, SLOT_WIDTH)
-        row.old = createItem(row, SLOT_WIDTH + ITEM_WIDTH)
+        row.old = createItem(row, SLOT_WIDTH)
+        row.new = createItem(row, SLOT_WIDTH + ITEM_WIDTH)
         row.note = createText(row, "GameFontDisableSmall", NOTE_WIDTH)
         row.note:SetPoint("LEFT", SLOT_WIDTH + 2 * ITEM_WIDTH, 0)
         rows[index] = row
@@ -122,8 +122,8 @@ local function refresh()
             local row = getRow(rowCount)
             row.slot:SetText(entry.slotName)
             row.note:SetText(entry.note or "")
-            showItem(row.new, entry.item)
             showItem(row.old, entry.old)
+            showItem(row.new, entry.item)
             place(row)
         end
     end
@@ -133,7 +133,7 @@ local function refresh()
     elseif #preview.changes == 0 then
         addLine("You are already wearing the best gear you have.")
     else
-        addLine("Items on the left would replace the ones on the right.")
+        addLine("Items on the right would replace the ones on the left.")
         addRows(preview.changes)
     end
     if preview then
@@ -141,7 +141,7 @@ local function refresh()
             addLine(note)
         end
         if #preview.suggestions > 0 then
-            addLine("Worth a look: your guide ranks the trinket on the left higher.")
+            addLine("Worth a look: your guide ranks the trinket on the right higher.")
             addRows(preview.suggestions)
         end
     end

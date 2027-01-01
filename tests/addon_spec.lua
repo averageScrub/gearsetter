@@ -88,6 +88,9 @@ describe("addon", function()
             self.Run = function(_, script, ...)
                 scripts[script](self, ...)
             end
+            self.SetPoint = function(_, _, x)
+                self.x = x
+            end
             self.GetFrameLevel = function()
                 return 1
             end
@@ -425,6 +428,17 @@ describe("addon", function()
             })
             assert.equal("Old", game.worn[1])
             assert.is_true(equipButton().enabled)
+        end)
+
+        it("puts the worn item on the left, and leaves it blank for an empty slot", function()
+            slash("plan")
+            for _, row in ipairs(game.frames) do
+                if rawget(row, "slot") then
+                    assert.is_true(row.old.x < row.new.x)
+                    assert.equal(row.slot.text == "Head", row.old.shown)
+                    assert.is_true(row.new.shown)
+                end
+            end
         end)
 
         it("shows an item's tooltip on mouseover", function()

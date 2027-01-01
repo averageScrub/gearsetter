@@ -32,8 +32,8 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
 
-Plan window (`UI/PlanWindow.lua`): one row per change, new item beside the old one, with tooltips on
-mouseover. Its Equip button also asks again about binds the player turned down.
+Plan window (`UI/PlanWindow.lua`): one row per change, worn item on the left (blank if the slot is empty)
+and its replacement on the right, with tooltips on mouseover. Its Equip button also asks again about binds the player turned down.
 
 GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
 
