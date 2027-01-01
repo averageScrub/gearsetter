@@ -1,0 +1,680 @@
+{
+  "class": "warlock",
+  "spec": "affliction",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/affliction-warlock-pve-dps-stat-priority",
+      "title": "Affliction Warlock DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Motoko"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/affliction-warlock-pve-dps-gear-best-in-slot",
+      "title": "Affliction Warlock DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Motoko"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Hellcaller",
+      "subTreeID": 58
+    },
+    {
+      "name": "Soul Harvester",
+      "subTreeID": 57
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Item Level",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Item level generally matters more than secondary stats."
+    },
+    {
+      "heroTree": null,
+      "note": "Secondary stats are close in value, so a balanced spread beats stacking."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271874,
+          "name": "Venomkeeper's Horrific Cowl",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271547,
+          "name": "Damned Necrolyte's Charred Grasps",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268243,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 251222,
+          "name": "Ethereal Netherwrap",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271544,
+          "name": "Spires of the Damned Necrolyte",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239031,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Legs",
+          "id": 271545,
+          "name": "Damned Necrolyte's Leg Bindings",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 281235,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268255,
+          "name": "Cackling Soultreads",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Chest",
+          "id": 271549,
+          "name": "Damned Necrolyte's Rattling Robes",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Catalyst or Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 273649,
+          "name": "Stormbound Emblem of Dazar",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Bracers",
+          "id": 239648,
+          "name": "Martyr's Bindings",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Trinket",
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 251199,
+          "name": "Worldroot Canopy",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Hands",
+          "id": 271547,
+          "name": "Damned Necrolyte's Charred Grasps",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 159247,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Neck",
+          "id": 251234,
+          "name": "Graft of the Domanaar",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Waist",
+          "id": 251222,
+          "name": "Ethereal Netherwrap",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271544,
+          "name": "Spires of the Damned Necrolyte",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239031,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Legs",
+          "id": 271545,
+          "name": "Damned Necrolyte's Leg Bindings",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251160,
+          "source": "Catalyst from Den of Nalorakk"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251132,
+          "name": "Speakeasy Shroud",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Feet",
+          "id": 251137,
+          "name": "Tempestuous Sandals",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Chest",
+          "id": 271549,
+          "name": "Damned Necrolyte's Rattling Robes",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 273785,
+          "source": "Catalyst from Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 251136,
+          "name": "Signet of Snarling Servitude",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Trinket",
+          "id": 273649,
+          "name": "Stormbound Emblem of Dazar",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Bracers",
+          "id": 239648,
+          "name": "Martyr's Bindings",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250224,
+          "name": "Mindpiercer's Sigil",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 273778,
+          "name": "Polished Lightwood Channeler",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271874,
+          "name": "Venomkeeper's Horrific Cowl",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271547,
+          "name": "Damned Necrolyte's Charred Grasps",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268243,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268257,
+          "name": "Caustic Chain-Wrapped Sash",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271544,
+          "name": "Spires of the Damned Necrolyte",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239031,
+          "source": "Catalyst or Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271545,
+          "name": "Damned Necrolyte's Leg Bindings",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 281235,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268255,
+          "name": "Cackling Soultreads",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Chest",
+          "id": 271549,
+          "name": "Damned Necrolyte's Rattling Robes",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Catalyst or Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270170,
+          "name": "Vexhul's Everflowing Gland",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Twin Fangs"
+        },
+        {
+          "slot": "Bracers",
+          "id": 239648,
+          "name": "Martyr's Bindings",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Trinket",
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinkets": {
+      "S Tier": [
+        {
+          "id": 273649,
+          "name": "Stormbound Emblem of Dazar",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12854
+          ]
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 270170,
+          "name": "Vexhul's Everflowing Gland",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 270167,
+          "name": "Wavecaller's Seastone",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 250224,
+          "name": "Mindpiercer's Sigil",
+          "bonusIDs": [
+            12854
+          ]
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 270161,
+          "name": "Fang of Umbral Malignance",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 273794,
+          "name": "Knot of Writhing Serpents",
+          "bonusIDs": [
+            12854
+          ]
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 270169,
+          "name": "Hex Lord's Dooming Idol",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 193757,
+          "name": "Ruby Whelp Shell",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981,
+            12854
+          ]
+        },
+        {
+          "id": 158368,
+          "name": "Sethraliss' Defiled Relic",
+          "bonusIDs": [
+            12854
+          ]
+        }
+      ]
+    }
+  }
+}

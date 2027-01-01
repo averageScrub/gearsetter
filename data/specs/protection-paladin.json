@@ -1,0 +1,689 @@
+{
+  "class": "paladin",
+  "spec": "protection",
+  "role": "tank",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/protection-paladin-pve-tank-stat-priority",
+      "title": "Protection Paladin Tank Stat Priority — 12.1.7",
+      "authors": [
+        "Panthea"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/protection-paladin-pve-tank-gear-best-in-slot",
+      "title": "Protection Paladin Tank Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Panthea"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Lightsmith",
+      "subTreeID": 49
+    },
+    {
+      "name": "Templar",
+      "subTreeID": 48
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": "defensive",
+      "default": true,
+      "priority": [
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike"
+        }
+      ]
+    },
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": "damage",
+      "default": false,
+      "priority": [
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Item level matters most. Use the order mainly to compare items of the same item level."
+    },
+    {
+      "heroTree": null,
+      "note": "Secondary stats are extremely close in value."
+    },
+    {
+      "heroTree": null,
+      "note": "Around 25-30% Haste, other stats become more attractive."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271465,
+          "name": "Warhelm of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854,
+            14049
+          ],
+          "catalystSourceID": 281239,
+          "source": "Kith'ix with Catalyst"
+        },
+        {
+          "slot": "Hands",
+          "id": 271466,
+          "name": "Gauntlets of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 268220,
+          "source": "Twin Fangs with Catalyst"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268259,
+          "name": "Girdle of Toxic Regret",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271463,
+          "name": "Pauldrons of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 251138,
+          "source": "Murder Row with Catalyst"
+        },
+        {
+          "slot": "Legs",
+          "id": 271464,
+          "name": "Greaves of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "catalystSourceID": 271878,
+          "source": "Ula'tek with Catalyst"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            4786,
+            12384,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271468,
+          "name": "Bulwark of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "catalystSourceID": 268222,
+          "source": "Coiled Altar with Catalyst"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 252258,
+          "name": "Sickening Signet of Atroxus",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            4786,
+            12384,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268209,
+          "name": "Aman'muso, Warlord's Vengeance",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 268196,
+          "name": "Venom-Slashed Scuteward",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Lost Explorers"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271465,
+          "name": "Warhelm of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 239050,
+          "source": "King's Rest with Catalyst"
+        },
+        {
+          "slot": "Hands",
+          "id": 271466,
+          "name": "Gauntlets of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 159413,
+          "source": "King's Rest with Catalyst"
+        },
+        {
+          "slot": "Neck",
+          "id": 273781,
+          "name": "Strand of Warding Fangs",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Waist",
+          "id": 159418,
+          "name": "Girdle of Pestilent Purification",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271463,
+          "name": "Pauldrons of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 251138,
+          "source": "Murder Row with Catalyst"
+        },
+        {
+          "slot": "Legs",
+          "id": 271464,
+          "name": "Greaves of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 159435,
+          "source": "Temple of Sethraliss with Catalyst"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251190,
+          "name": "Bloodthorn Burnous",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            4786,
+            12384,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271468,
+          "name": "Bulwark of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 193753,
+          "source": "Ruby Life Pools with Catalyst"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 159459,
+          "name": "Ritual Binder's Ring",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250259,
+          "name": "Sapling of the Dawnroot",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            4786,
+            12384,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250245,
+          "name": "Tumor of the Swarm",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 251218,
+          "name": "Taz'Rah's Cosmic Edge",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 251150,
+          "name": "Tempest's Shelter",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Den of Nalorakk"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271465,
+          "name": "Warhelm of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854,
+            14049
+          ],
+          "catalystSourceID": 281239,
+          "source": "Kith'ix with Catalyst"
+        },
+        {
+          "slot": "Hands",
+          "id": 271466,
+          "name": "Gauntlets of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Twin Fangs with Catalyst"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268259,
+          "name": "Girdle of Toxic Regret",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271463,
+          "name": "Pauldrons of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "catalystSourceID": 271444,
+          "source": "Trash Drop with Catalyst"
+        },
+        {
+          "slot": "Legs",
+          "id": 271464,
+          "name": "Greaves of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "catalystSourceID": 271878,
+          "source": "Ula'tek with Catalyst"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            4786,
+            12384,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271468,
+          "name": "Bulwark of the Consecrated Flame",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "catalystSourceID": 268222,
+          "source": "Coiled Altar with Catalyst"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            4786,
+            12854
+          ],
+          "source": "Vashnik the Malignant"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            4786,
+            12384,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268209,
+          "name": "Aman'muso, Warlord's Vengeance",
+          "bonusIDs": [
+            4786,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 268196,
+          "name": "Venom-Slashed Scuteward",
+          "bonusIDs": [
+            4786,
+            12856
+          ],
+          "source": "Lost Explorers"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinkets": {
+      "S Tier": [
+        {
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique"
+        },
+        {
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek"
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage"
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag"
+        },
+        {
+          "id": 281215,
+          "name": "Twisted Horror's Tendril"
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 270602,
+          "name": "Venomous Gladiator's Badge of Ferocity"
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom"
+        },
+        {
+          "id": 158367,
+          "name": "Merektha's Fang"
+        },
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot"
+        }
+      ],
+      "Defensive Trinkets": [
+        {
+          "id": 270160,
+          "name": "First Mate's Shellward"
+        },
+        {
+          "id": 250245,
+          "name": "Tumor of the Swarm"
+        },
+        {
+          "id": 270174,
+          "name": "Idol of the Howling Nexus"
+        }
+      ]
+    }
+  }
+}

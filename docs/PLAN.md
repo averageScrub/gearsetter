@@ -1,0 +1,156 @@
+# Gearsetter plan
+
+Status: planning. No addon code yet. API facts marked [wiki] were read on warcraft.wiki.gg
+on 2027-01-01. Items marked [test] still need checking in the game client.
+
+## Goal
+
+One button or one universal macro equips the recommended gear from the player's bags, for any
+class, spec and hero tree. PvE only. It gives a guideline, not a sim. The Great Vault is out of scope.
+
+Main audience: levelling characters and fresh max-level characters who want to equip upgrades
+quickly. The addon only swaps gear. It never sells, destroys or flags items to vendor; that is
+always the player's job.
+
+## Target
+
+Retail only. No Classic version of any kind is planned.
+
+Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
+
+## Where the UI can go
+
+| Surface | Use | Notes |
+|---|---|---|
+| Button on the character panel | Main "equip" button | Natural home, next to the gear. Exact anchor needs checking [test] |
+| Addon compartment (minimap dropdown) | Open the GUI | Declared in the TOC with `AddonCompartmentFunc` [wiki] |
+| Standalone movable window | Main GUI | Full layout control |
+| Settings > AddOns | Entry that opens the GUI | `Settings.RegisterCanvasLayoutCategory` + `RegisterAddOnCategory` [wiki] |
+| Slash command | `/gearsetter equip`, `/gearsetter` | `/gearsetter equip` is the universal macro |
+| Item tooltips, bag overlays | Later, optional | Bag addons vary, so not in v1 |
+
+Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
+
+GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
+
+## Equip flow
+
+1. Refuse in combat and say why. Do not queue silently.
+2. Detect spec and hero tree. `C_ClassTalents.GetActiveHeroTalentSpec()` returns a SubTreeID or
+   nil [wiki]. On nil (low level), fall back to the spec's default priority. Void-Scarred has no
+   ID listed on the wiki, and may share 34 with Fel-Scarred [test].
+3. Collect equipped items and bags 0-4. Banks are excluded.
+4. Drop blacklisted items and anything the character cannot equip.
+5. Score the candidates and choose the best legal set.
+6. Split out items that would bind. `GetContainerItemInfo` exposes `isBound` [wiki].
+7. Equip the already-bound items. Show one confirmation listing the binding items, each with its
+   own accept or skip. Never auto-accept a bind.
+8. Report what changed, what was skipped and why.
+
+`C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in
+12.1.5 [wiki]. The game fires `EQUIP_BIND_CONFIRM(slot, itemLocation)` for BoE items [wiki].
+The wiki does not state the combat or hardware-event rules for these calls [test].
+Two copies of one item at different item levels must be told apart, so equipping by
+bag position (pickup, then `EquipCursorItem(slot)`) may be safer than by link [test].
+
+## Choosing gear
+
+`C_Item.GetItemStats(link)` gives stats per item [wiki]. Whether it includes gems and enchants is
+not documented [test]; the aim is to compare base items so an enchanted old item is not favoured.
+
+Score = sum of stat amount x weight. Guides give an order, not weights, so weights are a house rule:
+primary stat highest, then secondaries stepping down by rank, with equal weights for ties. Exact
+numbers get tuned against fixtures, and the GUI should call them approximate.
+
+What the 40 guides agree on, and the scoring must reproduce:
+
+- Item level (through primary stat) usually beats better secondaries.
+- Rings and necks have no primary stat, so there secondaries can beat item level.
+- Secondaries are close in value, so weight steps should be small.
+- Every guide lists the same diminishing returns ratings (in `data/curated.json`).
+
+Some guides have several lists. The universal macro uses the one marked `default`; the GUI lets the
+player pick another. Defaults are house choices: raid for healers, defensive for tanks, single
+target for Feral, and the Mythic+ list for Beast Mastery because its guide prefers it for all-round play.
+
+Needs explicit rules:
+
+- Rings and trinkets: pick the best pair, respecting unique-equipped.
+- Weapons: compare whole setups (two-hander, main + off hand, dual wield) using spec rules.
+- Tier sets: never silently break an active 2- or 4-piece bonus.
+- Crafted embellishments: respect the equip limit.
+- Trinkets while levelling: treat like any other slot, comparing item level and stats.
+- Trinkets at max level: leave alone unless the upgrade is obvious: an empty slot, or a large item
+  level lead (threshold to be tuned). The guide's trinket tiers can veto a swap, so a listed
+  trinket is never replaced by an unlisted or lower-tier one. Otherwise only suggest.
+- Shirt and tabard: never touched.
+- Small gains: ignore upgrades below a threshold to avoid churn.
+
+## Guide data
+
+One JSON file per spec in `data/specs/`, generated into Lua for the addon. Each file holds:
+
+- class, spec, role, and hero trees with SubTreeIDs
+- stat priorities in order, tagged with hero tree, content (raid, Mythic+) or goal (defensive,
+  damage) where the guide splits them, plus thresholds such as "Haste until 25%"
+- stat targets: rating ranges, currently only Shadow Priest
+- short paraphrased notes
+- BiS lists (Overall, Mythic+, Raid; per hero tree for Discipline): slot, item ID, name, source
+- trinket tiers. If a guide lists a trinket twice (Seed of Radiant Hope, Holy Paladin), use the
+  higher tier
+- attribution: author(s), guide title, URL, guide patch, guide updated date, date retrieved
+
+Guide prose is not copied. Every spec has visible credit and a link in the Credits page. WoW cannot
+open a browser, so links appear in a copyable text box.
+
+User edits live in SavedVariables as overrides, so data updates never overwrite them.
+
+### Acquisition
+
+40 specs, 80 pages. Icy Veins blocks automated clients, so pages are saved by hand from a browser
+into `scraped/` (git-ignored) and parsed locally with `python3 tools/parse_guides.py`. Its FAQ
+permits copying guides with credit and a visible link. All 80 pages for 12.1.7 parsed on
+2027-01-01. To refresh for a new patch, save the pages again and rerun the parser.
+
+The parser takes stat order (including `>` versus `>=`), BiS item IDs, bonus IDs, catalyst source
+items, trinket tiers and attribution. Hero trees, list contexts and paraphrased notes are hand
+written in `data/curated.json`, checked against the guides and merged in. Review that file on
+every refresh, since the parser cannot tell when a note has gone stale.
+
+## Repo
+
+```
+Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated)
+data/specs/        JSON source of truth
+tools/             parser, validator, Lua generator
+tests/             busted specs and item fixtures
+docs/
+```
+
+Keep scoring and set selection free of WoW API calls so they can be tested outside the game.
+
+`.gitignore`: `scraped/`, `.release/`, `*.zip`, `.env`, `__pycache__/`, `.venv/`, `luacov.*`,
+editor and OS files, `.claude/settings.local.json`. Commit the generated Lua, and have CI check
+that it matches the JSON.
+
+Tests:
+
+- busted: scoring, ties, ring pairs, weapon setups, set bonuses, blacklist, BoE split
+- data: schema, all 40 specs and their hero trees present, every spec has author and URL
+- in game: a manual checklist, since the real client cannot run in CI
+
+CI on every PR: luacheck, StyLua check, busted, data validation, generated-file check.
+
+Release on tag: `BigWigsMods/packager@v2` with `fetch-depth: 0` [wiki]. It can publish to
+CurseForge, Wago, WoWInterface and GitHub Releases. Needs API tokens as repo secrets.
+
+Branches: feature branches PR into `release`, with CI required. Tag from `release`.
+
+## Order of work
+
+1. Guide data, committed to `main`
+2. Repo scaffolding and CI
+3. Throwaway in-game probe for every [test] item
+4. Scoring core with tests
+5. Equip flow, macro and BoE confirmation
+6. UI design, then the GUI

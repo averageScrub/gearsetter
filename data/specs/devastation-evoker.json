@@ -1,0 +1,621 @@
+{
+  "class": "evoker",
+  "spec": "devastation",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/devastation-evoker-pve-dps-stat-priority",
+      "title": "Devastation Evoker DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Blueprint"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/devastation-evoker-pve-dps-gear-best-in-slot",
+      "title": "Devastation Evoker DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Blueprint"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Flameshaper",
+      "subTreeID": 37
+    },
+    {
+      "name": "Scalecommander",
+      "subTreeID": 36
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Item Level",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Item level usually beats ideal secondaries, except on jewellery and trinkets."
+    },
+    {
+      "heroTree": null,
+      "note": "There is no Haste cap."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271501,
+          "name": "Calamitous Echo's Magmashapers",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239035,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Hands",
+          "id": 271502,
+          "name": "Calamitous Echo's Ebon Greathorns",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 281238,
+          "source": "Catalyst from Unbinding of Kith'ix"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848,
+            13987
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268254,
+          "name": "Serpentine Mixing Belt",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271499,
+          "name": "Calamitous Echo's Sundered Peaks",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268231,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Legs",
+          "id": 271500,
+          "name": "Earthen Pillars of Calamity",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268237,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268233,
+          "name": "Ferocious Scaleboots",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Chest",
+          "id": 271504,
+          "name": "Searing Caldera of Calamity",
+          "bonusIDs": [
+            13848,
+            13846
+          ],
+          "catalystSourceID": 271876,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Unbinding of Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244584,
+          "name": "Farstrider's Plated Bracers",
+          "bonusIDs": [
+            13751,
+            13836,
+            12497,
+            12666,
+            8791,
+            12384
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Unbinding of Kith'ix"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13771,
+            8790,
+            13852
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271501,
+          "name": "Calamitous Echo's Magmashapers",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239035,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Hands",
+          "id": 271502,
+          "name": "Calamitous Echo's Ebon Greathorns",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 160213,
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Neck",
+          "id": 273781,
+          "name": "Strand of Warding Fangs",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Waist",
+          "id": 251155,
+          "name": "Tribal Defender's Cord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Den of Nalorakk"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271499,
+          "name": "Calamitous Echo's Sundered Peaks",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239049,
+          "source": "Catalyst from King's Rest"
+        },
+        {
+          "slot": "Legs",
+          "id": 271500,
+          "name": "Earthen Pillars of Calamity",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251132,
+          "name": "Speakeasy Shroud",
+          "bonusIDs": [
+            12544
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Feet",
+          "id": 159388,
+          "name": "Sabatons of Coruscating Energy",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 159375,
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Chest",
+          "id": 271504,
+          "name": "Searing Caldera of Calamity",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 273789,
+          "source": "Catalyst from Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244584,
+          "name": "Farstrider's Plated Bracers",
+          "bonusIDs": [
+            13836
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 273778,
+          "name": "Polished Lightwood Channeler",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            13751,
+            13836,
+            12497,
+            12666,
+            8791,
+            12384,
+            13852
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271501,
+          "name": "Calamitous Echo's Magmashapers",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268230,
+          "source": "Catalyst from Nek'zali"
+        },
+        {
+          "slot": "Hands",
+          "id": 271502,
+          "name": "Calamitous Echo's Ebon Greathorns",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 281238,
+          "source": "Catalyst from Unbinding of Kith'ix"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848,
+            13987
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268254,
+          "name": "Serpentine Mixing Belt",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271499,
+          "name": "Calamitous Echo's Sundered Peaks",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268231,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Legs",
+          "id": 271500,
+          "name": "Earthen Pillars of Calamity",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268237,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268233,
+          "name": "Ferocious Scaleboots",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Chest",
+          "id": 271504,
+          "name": "Searing Caldera of Calamity",
+          "bonusIDs": [
+            13848,
+            13846
+          ],
+          "catalystSourceID": 271876,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Unbinding of Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244584,
+          "name": "Farstrider's Plated Bracers",
+          "bonusIDs": [
+            13751,
+            13836,
+            12497,
+            12666,
+            8791,
+            12384
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Unbinding of Kith'ix"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13771,
+            8790,
+            13852
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinket": {
+      "S Tier": [
+        {
+          "id": 281215,
+          "name": "Twisted Horror's Tendril"
+        },
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage"
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag"
+        },
+        {
+          "id": 270167,
+          "name": "Wavecaller's Seastone"
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask"
+        },
+        {
+          "id": 250224,
+          "name": "Mindpiercer's Sigil"
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom"
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 270169,
+          "name": "Hex Lord's Dooming Idol"
+        },
+        {
+          "id": 273794,
+          "name": "Knot of Writhing Serpents"
+        }
+      ]
+    }
+  }
+}

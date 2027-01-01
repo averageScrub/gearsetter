@@ -1,0 +1,724 @@
+{
+  "class": "priest",
+  "spec": "holy",
+  "role": "healing",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/holy-priest-pve-healing-stat-priority",
+      "title": "Holy Priest Healing Stat Priority — 12.1.7",
+      "authors": [
+        "Niphyr"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/holy-priest-pve-healing-gear-best-in-slot",
+      "title": "Holy Priest Healing Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Niphyr"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Archon",
+      "subTreeID": 19
+    },
+    {
+      "name": "Oracle",
+      "subTreeID": 20
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": "raid",
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility",
+          "next": ">"
+        },
+        {
+          "stat": "Haste"
+        }
+      ]
+    },
+    {
+      "heroTree": null,
+      "content": "mythicplus",
+      "goal": null,
+      "default": false,
+      "priority": [
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Higher item level usually wins. Leech or Avoidance can beat it when the gap is under about 6 item levels."
+    },
+    {
+      "heroTree": null,
+      "note": "In raid, secondaries are similar in value. Critical Strike is only slightly ahead."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271555,
+          "name": "Cosmic Penitent's Truesight",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 271874,
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271556,
+          "name": "Cosmic Penitent's Celestial Grips",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268243,
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 239649,
+          "name": "Martyr's Waistwrap",
+          "bonusIDs": [
+            13751,
+            13836,
+            12497,
+            8791,
+            12384
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271553,
+          "name": "Cosmic Penitent's Echoing Screams",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "The Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271554,
+          "name": "Enveloping Legwraps of the Cosmic Penitent",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 159234,
+          "source": "Catalyst from King's Rest"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268255,
+          "name": "Cackling Soultreads",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Chest",
+          "id": 271558,
+          "name": "Cosmic Penitent's Eclipsing Robes",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268221,
+          "source": "Nymrissa Wavecaller"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 251136,
+          "name": "Signet of Snarling Servitude",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "The Lost Explorers"
+        },
+        {
+          "slot": "Bracers",
+          "id": 239648,
+          "name": "Martyr's Bindings",
+          "bonusIDs": [
+            13751,
+            13836,
+            12497,
+            8791,
+            12384
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270162,
+          "name": "Soulcoiler Ritual Vessel",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "Nek'zali the Soulcoiler"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 268263,
+          "name": "Frostscale's Mystic Frond",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Nymrissa Wavecaller"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271555,
+          "name": "Cosmic Penitent's Truesight",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239047,
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Hands",
+          "id": 271556,
+          "name": "Cosmic Penitent's Celestial Grips",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 159247,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Neck",
+          "id": 251234,
+          "name": "Graft of the Domanaar",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Waist",
+          "id": 251222,
+          "name": "Ethereal Netherwrap",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271553,
+          "name": "Cosmic Penitent's Echoing Screams",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239031,
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Legs",
+          "id": 271554,
+          "name": "Enveloping Legwraps of the Cosmic Penitent",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 159234,
+          "source": "Catalyst from King's Rest"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251132,
+          "name": "Speakeasy Shroud",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Feet",
+          "id": 159259,
+          "name": "Sandswept Sandals",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Chest",
+          "id": 271558,
+          "name": "Cosmic Penitent's Eclipsing Robes",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239032,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 251136,
+          "name": "Signet of Snarling Servitude",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "The Blinding Vale"
+        },
+        {
+          "slot": "Bracers",
+          "id": 159263,
+          "name": "Bindings of the Slithering Current",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 193761,
+          "name": "Chillworn's Infusion Staff",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981,
+            12854,
+            12856
+          ],
+          "source": "Ruby Life Pools"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271555,
+          "name": "Cosmic Penitent's Truesight",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 271874,
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271556,
+          "name": "Cosmic Penitent's Celestial Grips",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268243,
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268232,
+          "name": "Cincture of the Abyssal Grotto",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Nymrissa Wavecaller"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271553,
+          "name": "Cosmic Penitent's Echoing Screams",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "The Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271554,
+          "name": "Enveloping Legwraps of the Cosmic Penitent",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268236,
+          "source": "Nek'zali"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268218,
+          "name": "Nek'zali's Spiritwalkers",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Nek'zali"
+        },
+        {
+          "slot": "Chest",
+          "id": 271558,
+          "name": "Cosmic Penitent's Eclipsing Robes",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268221,
+          "source": "Nymrissa Wavecaller"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270162,
+          "name": "Soulcoiler Ritual Vessel",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "Nek'zali the Soulcoiler"
+        },
+        {
+          "slot": "Bracers",
+          "id": 268228,
+          "name": "Venom-Singed Cuffs",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12854,
+            12856
+          ],
+          "source": "The Lost Explorers"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 268263,
+          "name": "Frostscale's Mystic Frond",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Nymrissa Wavecaller"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinket": {
+      "S Tier": [
+        {
+          "id": 270162,
+          "name": "Soulcoiler Ritual Vessel",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 193757,
+          "name": "Ruby Whelp Shell",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981,
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 270167,
+          "name": "Wavecaller's Seastone",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 280835,
+          "name": "Sigil of the Impending Eclipse",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 270169,
+          "name": "Hex Lord's Dooming Idol",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 264507,
+          "name": "Crucible of Erratic Energies",
+          "bonusIDs": [
+            12834
+          ]
+        },
+        {
+          "id": 250248,
+          "name": "Mycolic Medicine",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 249809,
+          "name": "Locus-Walker's Ribbon",
+          "bonusIDs": [
+            12806,
+            13654
+          ]
+        },
+        {
+          "id": 251792,
+          "name": "Glorious Crusader's Keepsake",
+          "bonusIDs": [
+            12850
+          ]
+        },
+        {
+          "id": 248583,
+          "name": "Drum of Renewed Bonds",
+          "bonusIDs": [
+            12850
+          ]
+        }
+      ],
+      "D Tier": [
+        {
+          "id": 273649,
+          "name": "Stormbound Emblem of Dazar",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 250254,
+          "name": "Seed of Radiant Hope",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        },
+        {
+          "id": 250255,
+          "name": "Unstable Felheart Crystal",
+          "bonusIDs": [
+            12854,
+            12856
+          ]
+        }
+      ]
+    }
+  }
+}

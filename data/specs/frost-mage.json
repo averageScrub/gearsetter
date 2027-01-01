@@ -1,0 +1,752 @@
+{
+  "class": "mage",
+  "spec": "frost",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/frost-mage-pve-dps-stat-priority",
+      "title": "Frost Mage DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Kuni"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/frost-mage-pve-dps-gear-best-in-slot",
+      "title": "Frost Mage DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Kuni"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Frostfire",
+      "subTreeID": 41
+    },
+    {
+      "name": "Spellslinger",
+      "subTreeID": 40
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Intellect",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "At higher gear levels Haste, Critical Strike and Mastery become about equal."
+    },
+    {
+      "heroTree": null,
+      "note": "Do not stack any one stat."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271564,
+          "name": "Crown of the Primal Leywarden",
+          "bonusIDs": [
+            13846,
+            13848,
+            10835
+          ],
+          "catalystSourceID": 271874,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271565,
+          "name": "Primal Leywarden's Manashapers",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "catalystSourceID": 268243,
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13708,
+            13848,
+            10835
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 239649,
+          "name": "Martyr's Waistwrap",
+          "bonusIDs": [
+            8791,
+            12384,
+            13751,
+            12497,
+            13836,
+            10835
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271562,
+          "name": "Primal Leywarden's Manaflux",
+          "bonusIDs": [
+            12854,
+            13335,
+            13694,
+            13697
+          ],
+          "catalystSourceID": 239031,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Legs",
+          "id": 159234,
+          "name": "Down-Lined Breeches",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268255,
+          "name": "Cackling Soultreads",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Chest",
+          "id": 271567,
+          "name": "Crest of the Primal Leywarden",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 273785,
+          "source": "Catalyst from Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854,
+            13335,
+            13668
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12856,
+            13335
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Bracers",
+          "id": 251154,
+          "name": "Winter's Embrace Bracers",
+          "bonusIDs": [
+            12854,
+            10835
+          ],
+          "source": "Den of Nalorakk"
+        },
+        {
+          "slot": "Trinket",
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            8791,
+            13771,
+            13751,
+            12497,
+            13836,
+            10835,
+            13852
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271564,
+          "name": "Crown of the Primal Leywarden",
+          "bonusIDs": [
+            12848
+          ],
+          "catalystSourceID": 251199,
+          "source": "Catalyst from Blinding Vale"
+        },
+        {
+          "slot": "Hands",
+          "id": 271565,
+          "name": "Primal Leywarden's Manashapers",
+          "bonusIDs": [
+            12850
+          ],
+          "catalystSourceID": 159247,
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Neck",
+          "id": 251234,
+          "name": "Graft of the Domanaar",
+          "bonusIDs": [
+            12848
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Waist",
+          "id": 239649,
+          "name": "Martyr's Waistwrap",
+          "bonusIDs": [
+            8791,
+            12384,
+            13751,
+            12497,
+            13836,
+            10835
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271562,
+          "name": "Primal Leywarden's Manaflux",
+          "bonusIDs": [
+            12850
+          ],
+          "catalystSourceID": 239031,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Legs",
+          "id": 193750,
+          "name": "Wind Soarer's Breeches",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981,
+            12850
+          ],
+          "source": "Ruby Life Pools"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251190,
+          "name": "Bloodthorn Burnous",
+          "bonusIDs": [
+            12850
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Feet",
+          "id": 251137,
+          "name": "Tempestuous Sandals",
+          "bonusIDs": [
+            12850
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Chest",
+          "id": 271567,
+          "name": "Crest of the Primal Leywarden",
+          "bonusIDs": [
+            12850
+          ],
+          "catalystSourceID": 239032,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 252258,
+          "name": "Sickening Signet of Atroxus",
+          "bonusIDs": [
+            12850
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12850
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Trinket",
+          "id": 273794,
+          "name": "Knot of Writhing Serpents",
+          "bonusIDs": [
+            12848
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Bracers",
+          "id": 251154,
+          "name": "Winter's Embrace Bracers",
+          "bonusIDs": [
+            12850,
+            10835
+          ],
+          "source": "Den of Nalorakk"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12848
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 273778,
+          "name": "Polished Lightwood Channeler",
+          "bonusIDs": [
+            12848
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            8791,
+            13771,
+            13751,
+            12497,
+            13836,
+            10835,
+            13852
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271564,
+          "name": "Crown of the Primal Leywarden",
+          "bonusIDs": [
+            13335,
+            13668,
+            13846,
+            13848
+          ],
+          "catalystSourceID": 271874,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271565,
+          "name": "Primal Leywarden's Manashapers",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "catalystSourceID": 268243,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13335,
+            13668,
+            13708,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 239649,
+          "name": "Martyr's Waistwrap",
+          "bonusIDs": [
+            8791,
+            12384,
+            13751,
+            12497,
+            13836,
+            10835
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271562,
+          "name": "Primal Leywarden's Manaflux",
+          "bonusIDs": [
+            12854,
+            13335,
+            13694,
+            13697
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 268236,
+          "name": "Initiate's Sacrificial Tights",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Nek'zali"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268255,
+          "name": "Cackling Soultreads",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Chest",
+          "id": 271567,
+          "name": "Crest of the Primal Leywarden",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854,
+            13335,
+            13668
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12856,
+            13335
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Bracers",
+          "id": 268228,
+          "name": "Venom-Singed Cuffs",
+          "bonusIDs": [
+            12854,
+            10835
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Trinket",
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 271092,
+          "name": "Jan'thrazet, the Soul Fang",
+          "bonusIDs": [
+            13335,
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 245769,
+          "name": "Aln'hara Lantern",
+          "bonusIDs": [
+            8791,
+            13771,
+            13751,
+            12497,
+            13836,
+            10835,
+            13852
+          ],
+          "source": "Crafted by Inscription"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinket": {
+      "S Tier": [
+        {
+          "id": 270170,
+          "name": "Vexhul's Everflowing Gland",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 270167,
+          "name": "Wavecaller's Seastone",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 250224,
+          "name": "Mindpiercer's Sigil",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12854
+          ]
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 270161,
+          "name": "Fang of Umbral Malignance",
+          "bonusIDs": [
+            12854
+          ]
+        },
+        {
+          "id": 273794,
+          "name": "Knot of Writhing Serpents",
+          "bonusIDs": [
+            12854
+          ]
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 274493,
+          "name": "Effigy of Ula'tek's Faithful",
+          "bonusIDs": [
+            12850
+          ]
+        },
+        {
+          "id": 251792,
+          "name": "Glorious Crusader's Keepsake",
+          "bonusIDs": [
+            12850
+          ]
+        },
+        {
+          "id": 270169,
+          "name": "Hex Lord's Dooming Idol",
+          "bonusIDs": [
+            13848
+          ]
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 193757,
+          "name": "Ruby Whelp Shell",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981,
+            12854
+          ]
+        },
+        {
+          "id": 251785,
+          "name": "Void-Reaper's Libram",
+          "bonusIDs": [
+            12850
+          ]
+        },
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 251786,
+          "name": "Ever-Collapsing Void Fissure",
+          "bonusIDs": [
+            12850
+          ]
+        },
+        {
+          "id": 251784,
+          "name": "Sylvan Wakrapuku",
+          "bonusIDs": [
+            12850
+          ]
+        }
+      ]
+    }
+  }
+}

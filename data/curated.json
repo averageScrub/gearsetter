@@ -1,0 +1,1037 @@
+{
+  "comment": "Hand-written data merged into data/specs by tools/parse_guides.py. Notes paraphrase the guide credited in each spec file. A null subTreeID still needs checking in game.",
+  "heroSubTreeIDs": {
+    "death-knight": {
+      "San'layn": 31,
+      "Rider of the Apocalypse": 32,
+      "Deathbringer": 33
+    },
+    "demon-hunter": {
+      "Fel-Scarred": 34,
+      "Aldrachi Reaver": 35,
+      "Annihilator": 124,
+      "Void-Scarred": null
+    },
+    "druid": {
+      "Druid of the Claw": 21,
+      "Wildstalker": 22,
+      "Keeper of the Grove": 23,
+      "Elune's Chosen": 24
+    },
+    "evoker": {
+      "Scalecommander": 36,
+      "Flameshaper": 37,
+      "Chronowarden": 38
+    },
+    "hunter": {
+      "Sentinel": 42,
+      "Pack Leader": 43,
+      "Dark Ranger": 44
+    },
+    "mage": {
+      "Sunfury": 39,
+      "Spellslinger": 40,
+      "Frostfire": 41
+    },
+    "monk": {
+      "Conduit of the Celestials": 64,
+      "Shado-Pan": 65,
+      "Master of Harmony": 66
+    },
+    "paladin": {
+      "Templar": 48,
+      "Lightsmith": 49,
+      "Herald of the Sun": 50
+    },
+    "priest": {
+      "Voidweaver": 18,
+      "Archon": 19,
+      "Oracle": 20
+    },
+    "rogue": {
+      "Trickster": 51,
+      "Fatebound": 52,
+      "Deathstalker": 53
+    },
+    "shaman": {
+      "Totemic": 54,
+      "Stormbringer": 55,
+      "Farseer": 56
+    },
+    "warlock": {
+      "Soul Harvester": 57,
+      "Hellcaller": 58,
+      "Diabolist": 59
+    },
+    "warrior": {
+      "Slayer": 60,
+      "Mountain Thane": 61,
+      "Colossus": 62
+    }
+  },
+  "diminishingReturns": {
+    "comment": "Rating at which each penalty starts. Identical in all 40 guides, patch 12.1.7.",
+    "Mastery": {
+      "10%": 1380,
+      "20%": 1840,
+      "30%": 2300
+    },
+    "Critical Strike": {
+      "10%": 1380,
+      "20%": 1840,
+      "30%": 2300
+    },
+    "Haste": {
+      "10%": 1320,
+      "20%": 1760,
+      "30%": 2200
+    },
+    "Versatility": {
+      "10%": 1620,
+      "20%": 2160,
+      "30%": 2700
+    }
+  },
+  "specs": {
+    "affliction-warlock": {
+      "heroTrees": [
+        "Hellcaller",
+        "Soul Harvester"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level generally matters more than secondary stats."
+        },
+        {
+          "heroTree": null,
+          "note": "Secondary stats are close in value, so a balanced spread beats stacking."
+        }
+      ]
+    },
+    "arcane-mage": {
+      "heroTrees": [
+        "Spellslinger",
+        "Sunfury"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Secondary stats are close in value, so a balanced spread beats stacking."
+        },
+        {
+          "heroTree": null,
+          "note": "Haste without enough Mastery makes you run out of mana quickly."
+        }
+      ]
+    },
+    "arms-warrior": {
+      "heroTrees": [
+        "Colossus",
+        "Slayer"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level for Strength comes first. The list is the same for both hero trees."
+        },
+        {
+          "heroTree": null,
+          "note": "At the highest gear levels all four secondaries end up with similar value."
+        }
+      ]
+    },
+    "assassination-rogue": {
+      "heroTrees": [
+        "Deathstalker",
+        "Fatebound"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level matters most, except on rings and necks, which have no Agility."
+        },
+        {
+          "heroTree": null,
+          "note": "All secondaries except Versatility are very close. Get Haste and Critical Strike and avoid Versatility."
+        }
+      ]
+    },
+    "augmentation-evoker": {
+      "heroTrees": [
+        "Chronowarden",
+        "Scalecommander"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level matters most outside jewellery, where a small drop for better stats can pay off."
+        },
+        {
+          "heroTree": null,
+          "note": "Mastery is well ahead until about 1840 rating, then roughly equal to Haste and Critical Strike."
+        },
+        {
+          "heroTree": "Chronowarden",
+          "note": "Critical Strike is very slightly better than Haste."
+        },
+        {
+          "heroTree": "Scalecommander",
+          "note": "Critical Strike and Haste are equal."
+        },
+        {
+          "heroTree": null,
+          "note": "Versatility is very weak for both hero trees."
+        }
+      ]
+    },
+    "balance-druid": {
+      "heroTrees": [
+        "Elune's Chosen",
+        "Keeper of the Grove"
+      ],
+      "contexts": [
+        {
+          "heroTree": "Elune's Chosen"
+        },
+        {
+          "heroTree": "Keeper of the Grove"
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level is a good guide, except on jewellery."
+        },
+        {
+          "heroTree": null,
+          "note": "Rings and necks have no primary stat, so better secondaries can beat a higher item level there."
+        },
+        {
+          "heroTree": null,
+          "note": "A neglected stat rises in value, so the order shifts with your gear."
+        },
+        {
+          "heroTree": null,
+          "note": "Versatility is worth more in hard-hitting content."
+        }
+      ]
+    },
+    "beast-mastery-hunter": {
+      "heroTrees": [
+        "Dark Ranger",
+        "Pack Leader"
+      ],
+      "contexts": [
+        {
+          "content": "single-target",
+          "default": false
+        },
+        {
+          "content": "mythicplus",
+          "default": true
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "For all-round play the guide prefers Critical Strike over Haste. Haste is only slightly ahead on pure single target."
+        },
+        {
+          "heroTree": null,
+          "note": "Haste has almost no value in AoE."
+        }
+      ]
+    },
+    "blood-death-knight": {
+      "heroTrees": [
+        "San'layn",
+        "Deathbringer"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level generally beats secondary stat choice on any piece that has Strength."
+        },
+        {
+          "heroTree": "San'layn",
+          "note": "Haste is strongly preferred up to roughly 30% unbuffed. The exact point shifts with gear and trinkets."
+        },
+        {
+          "heroTree": "Deathbringer",
+          "note": "Critical Strike is strongly favoured. Haste is the lowest priority but still has reasonable value."
+        },
+        {
+          "heroTree": null,
+          "note": "Mastery loses relative value as damage taken rises, because its shield is capped."
+        }
+      ]
+    },
+    "brewmaster-monk": {
+      "heroTrees": [
+        "Master of Harmony",
+        "Shado-Pan"
+      ],
+      "contexts": [
+        {
+          "goal": "defensive",
+          "default": true
+        },
+        {
+          "goal": "damage",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Stats are close in defensive value, so wear the highest item level."
+        },
+        {
+          "heroTree": null,
+          "note": "On jewellery, prefer whatever has the least Haste when gearing for defence."
+        },
+        {
+          "heroTree": null,
+          "note": "The lists are the same for both hero trees."
+        }
+      ]
+    },
+    "demonology-warlock": {
+      "heroTrees": [
+        "Diabolist",
+        "Soul Harvester"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Haste leads until about 22%, then falls behind Critical Strike and Mastery."
+        },
+        {
+          "heroTree": null,
+          "note": "Item level generally matters more than secondary stats."
+        },
+        {
+          "heroTree": null,
+          "note": "Secondary stats are close in value, so a balanced spread beats stacking."
+        }
+      ]
+    },
+    "destruction-warlock": {
+      "heroTrees": [
+        "Diabolist",
+        "Hellcaller"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Haste leads until about 22%, then falls behind Critical Strike and Mastery."
+        },
+        {
+          "heroTree": null,
+          "note": "Item level generally matters more than secondary stats."
+        },
+        {
+          "heroTree": null,
+          "note": "Secondary stats are close in value, so a balanced spread beats stacking."
+        }
+      ]
+    },
+    "devastation-evoker": {
+      "heroTrees": [
+        "Flameshaper",
+        "Scalecommander"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level usually beats ideal secondaries, except on jewellery and trinkets."
+        },
+        {
+          "heroTree": null,
+          "note": "There is no Haste cap."
+        }
+      ]
+    },
+    "devourer-demon-hunter": {
+      "heroTrees": [
+        "Annihilator",
+        "Void-Scarred"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level is a safe guide because Intellect is very valuable."
+        },
+        {
+          "heroTree": null,
+          "note": "The hero trees do not need separate gear sets."
+        },
+        {
+          "heroTree": null,
+          "note": "Critical Strike may be worth more until you have the Aqirbane Reliquary and Twisted Horror's Tendril."
+        }
+      ]
+    },
+    "discipline-priest": {
+      "heroTrees": [
+        "Voidweaver",
+        "Oracle"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Go for the highest item level. Use the order only between items of equal item level."
+        },
+        {
+          "heroTree": "Voidweaver",
+          "note": "Haste leads until about 1800 rating."
+        },
+        {
+          "heroTree": "Oracle",
+          "note": "Avoid stacking any stat past a diminishing returns point."
+        }
+      ]
+    },
+    "elemental-shaman": {
+      "heroTrees": [
+        "Farseer",
+        "Stormbringer"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Equip the highest item level first. More total stats usually beats better stats."
+        },
+        {
+          "heroTree": null,
+          "note": "With Elemental Blast, treat 86% Mastery as a soft cap, or 76% with the Root Warden's Regalia set."
+        }
+      ]
+    },
+    "enhancement-shaman": {
+      "heroTrees": [
+        "Stormbringer",
+        "Totemic"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level drives most choices because Agility is very valuable. One gear set can serve both hero trees."
+        },
+        {
+          "heroTree": "Stormbringer",
+          "note": "Keep Critical Strike just ahead, with Mastery and Haste very close behind."
+        },
+        {
+          "heroTree": "Totemic",
+          "note": "Mastery should be the highest stat, with Haste close behind."
+        },
+        {
+          "heroTree": null,
+          "note": "Avoid Versatility where possible."
+        }
+      ]
+    },
+    "feral-druid": {
+      "heroTrees": [
+        "Druid of the Claw",
+        "Wildstalker"
+      ],
+      "contexts": [
+        {
+          "content": "single-target",
+          "default": true
+        },
+        {
+          "content": "aoe",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level drives most choices because Agility is very valuable."
+        },
+        {
+          "heroTree": null,
+          "note": "Mastery, Haste and Critical Strike are close in value. Keep them balanced with Mastery highest."
+        },
+        {
+          "heroTree": null,
+          "note": "Keep Versatility as low as possible."
+        }
+      ]
+    },
+    "fire-mage": {
+      "heroTrees": [
+        "Frostfire",
+        "Sunfury"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Secondary stats are very close in value, except Critical Strike, which is usually worst."
+        },
+        {
+          "heroTree": null,
+          "note": "No minimum Critical Strike is needed."
+        }
+      ]
+    },
+    "frost-death-knight": {
+      "heroTrees": [
+        "Rider of the Apocalypse",
+        "Deathbringer"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Critical Strike and Haste work together through critical auto attacks."
+        },
+        {
+          "heroTree": "Deathbringer",
+          "note": "Haste is slightly less valuable than in the general list."
+        }
+      ]
+    },
+    "frost-mage": {
+      "heroTrees": [
+        "Frostfire",
+        "Spellslinger"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "At higher gear levels Haste, Critical Strike and Mastery become about equal."
+        },
+        {
+          "heroTree": null,
+          "note": "Do not stack any one stat."
+        }
+      ]
+    },
+    "fury-warrior": {
+      "heroTrees": [
+        "Mountain Thane",
+        "Slayer"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level for Strength comes first."
+        },
+        {
+          "heroTree": null,
+          "note": "The order shifts at high gear levels as stacked stats lose value."
+        }
+      ]
+    },
+    "guardian-druid": {
+      "heroTrees": [
+        "Druid of the Claw",
+        "Elune's Chosen"
+      ],
+      "contexts": [
+        {
+          "goal": "defensive",
+          "default": true
+        },
+        {
+          "goal": "damage",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "An item 10 or more item levels higher is almost always an upgrade."
+        },
+        {
+          "heroTree": null,
+          "note": "All secondary stats are very close in value."
+        }
+      ]
+    },
+    "havoc-demon-hunter": {
+      "heroTrees": [
+        "Aldrachi Reaver",
+        "Fel-Scarred"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "The same gear works for both hero trees and any target count."
+        },
+        {
+          "heroTree": null,
+          "note": "Item level drives most choices because Agility is very valuable."
+        },
+        {
+          "heroTree": null,
+          "note": "Keep Versatility as low as possible. Some item and potion drawbacks cannot push it below zero."
+        }
+      ]
+    },
+    "holy-paladin": {
+      "heroTrees": [
+        "Herald of the Sun",
+        "Lightsmith"
+      ],
+      "contexts": [
+        {
+          "heroTree": "Herald of the Sun",
+          "default": true
+        },
+        {
+          "heroTree": "Lightsmith",
+          "default": true
+        },
+        {
+          "content": "mythicplus",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": "Lightsmith",
+          "note": "Critical Strike is worth much more through Hammer and Anvil, but Mastery stays first."
+        },
+        {
+          "heroTree": null,
+          "note": "In Mythic+, once healing is comfortable, Mastery can drop to last in favour of Haste and Critical Strike for damage."
+        }
+      ]
+    },
+    "holy-priest": {
+      "heroTrees": [
+        "Archon",
+        "Oracle"
+      ],
+      "contexts": [
+        {
+          "content": "raid",
+          "default": true
+        },
+        {
+          "content": "mythicplus",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Higher item level usually wins. Leech or Avoidance can beat it when the gap is under about 6 item levels."
+        },
+        {
+          "heroTree": null,
+          "note": "In raid, secondaries are similar in value. Critical Strike is only slightly ahead."
+        }
+      ]
+    },
+    "marksmanship-hunter": {
+      "heroTrees": [
+        "Dark Ranger",
+        "Sentinel"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Mastery is close behind Critical Strike. Versatility is further back and Haste is clearly worst."
+        },
+        {
+          "heroTree": null,
+          "note": "The less you have of a stat, the more it tends to be worth."
+        }
+      ]
+    },
+    "mistweaver-monk": {
+      "heroTrees": [
+        "Conduit of the Celestials",
+        "Master of Harmony"
+      ],
+      "contexts": [
+        {
+          "content": "raid",
+          "default": true
+        },
+        {
+          "content": "mythicplus",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level is nearly always the best guide."
+        },
+        {
+          "heroTree": null,
+          "note": "For casual Mythic+, Haste and Critical Strike with some Mastery is fine. Dedicated players may stack Mastery after Haste."
+        },
+        {
+          "heroTree": null,
+          "note": "Versatility helps survival in high keys."
+        }
+      ]
+    },
+    "outlaw-rogue": {
+      "heroTrees": [
+        "Fatebound",
+        "Trickster"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Critical Strike loses value past about 40%."
+        },
+        {
+          "heroTree": null,
+          "note": "Aim for about 30% Haste in raid and about 25% in Mythic+. Extra Haste is worth little."
+        },
+        {
+          "heroTree": null,
+          "note": "Do not drop item level to reach these points."
+        }
+      ]
+    },
+    "preservation-evoker": {
+      "heroTrees": [
+        "Chronowarden",
+        "Flameshaper"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Get as much Mastery as possible and keep the other secondaries balanced."
+        },
+        {
+          "heroTree": null,
+          "note": "Mastery adds no damage. In Mythic+ with healing to spare, some can be traded for Critical Strike or Haste."
+        }
+      ]
+    },
+    "protection-paladin": {
+      "heroTrees": [
+        "Lightsmith",
+        "Templar"
+      ],
+      "contexts": [
+        {
+          "goal": "defensive",
+          "default": true
+        },
+        {
+          "goal": "damage",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level matters most. Use the order mainly to compare items of the same item level."
+        },
+        {
+          "heroTree": null,
+          "note": "Secondary stats are extremely close in value."
+        },
+        {
+          "heroTree": null,
+          "note": "Around 25-30% Haste, other stats become more attractive."
+        }
+      ]
+    },
+    "protection-warrior": {
+      "heroTrees": [
+        "Colossus",
+        "Mountain Thane"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Equip higher item level regardless of secondaries. Use the order only at equal item level."
+        },
+        {
+          "heroTree": null,
+          "note": "Versatility is about equal to Critical Strike, and is best against heavy magic damage."
+        },
+        {
+          "heroTree": null,
+          "note": "Critical Strike gains value in Mythic+."
+        }
+      ]
+    },
+    "restoration-druid": {
+      "heroTrees": [
+        "Wildstalker",
+        "Keeper of the Grove"
+      ],
+      "contexts": [
+        {
+          "content": "raid",
+          "default": true
+        },
+        {
+          "content": "mythicplus",
+          "default": false
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level upgrades are nearly always real upgrades."
+        },
+        {
+          "heroTree": null,
+          "note": "Rough item level worth: a socket about 10, Leech about 6 on the first two or three pieces, Avoidance about 5."
+        },
+        {
+          "heroTree": null,
+          "note": "Avoid taking a stat past its second diminishing returns point."
+        },
+        {
+          "heroTree": null,
+          "note": "Critical Strike is weak because Regrowth already crits very often."
+        }
+      ]
+    },
+    "restoration-shaman": {
+      "heroTrees": [
+        "Farseer",
+        "Totemic"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Use the highest item level first. Sockets, Leech and Avoidance can justify a small drop."
+        },
+        {
+          "heroTree": null,
+          "note": "Haste is strong in Mythic+ and short fights, but costs mana."
+        },
+        {
+          "heroTree": null,
+          "note": "Mastery is nearly on par with Critical Strike in difficult content."
+        },
+        {
+          "heroTree": null,
+          "note": "Versatility matters for survival in high keys."
+        }
+      ]
+    },
+    "retribution-paladin": {
+      "heroTrees": [
+        "Herald of the Sun",
+        "Templar"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level usually wins, except on jewellery, which has no Strength."
+        },
+        {
+          "heroTree": null,
+          "note": "There are no breakpoints, and the order shifts with your gear."
+        }
+      ]
+    },
+    "shadow-priest": {
+      "heroTrees": [
+        "Archon",
+        "Voidweaver"
+      ],
+      "statTargets": [
+        {
+          "heroTree": "Archon",
+          "content": "single-target",
+          "ratings": {
+            "Mastery": {
+              "min": 1200,
+              "max": 1400
+            },
+            "Critical Strike": {
+              "min": 800,
+              "max": 1200
+            },
+            "Haste": {
+              "min": 1400,
+              "max": 1600
+            },
+            "Versatility": {
+              "min": 0,
+              "max": 400
+            }
+          }
+        },
+        {
+          "heroTree": "Voidweaver",
+          "content": "single-target",
+          "ratings": {
+            "Mastery": {
+              "min": 1200,
+              "max": 1400
+            },
+            "Haste": {
+              "min": 1400,
+              "max": 1800
+            },
+            "Critical Strike": {
+              "min": 800,
+              "max": 1200
+            },
+            "Versatility": {
+              "min": 0,
+              "max": 400
+            }
+          }
+        },
+        {
+          "heroTree": "Archon",
+          "content": "aoe",
+          "ratings": {
+            "Mastery": {
+              "min": 1000,
+              "max": 1200
+            },
+            "Haste": {
+              "min": 1600,
+              "max": 1800
+            },
+            "Critical Strike": {
+              "min": 800,
+              "max": 1200
+            },
+            "Versatility": {
+              "min": 0,
+              "max": 400
+            }
+          }
+        },
+        {
+          "heroTree": "Voidweaver",
+          "content": "aoe",
+          "ratings": {
+            "Haste": {
+              "min": 1600,
+              "max": 1800
+            },
+            "Mastery": {
+              "min": 1000,
+              "max": 1200
+            },
+            "Critical Strike": {
+              "min": 800,
+              "max": 1200
+            },
+            "Versatility": {
+              "min": 0,
+              "max": 400
+            }
+          }
+        }
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "The single list is a broad summary. The guide also gives rating ranges per hero tree and content type, stored as stat targets."
+        },
+        {
+          "heroTree": "Voidweaver",
+          "note": "Generally favours Haste over Mastery."
+        },
+        {
+          "heroTree": "Archon",
+          "note": "Performs best with Haste and Mastery close together."
+        },
+        {
+          "heroTree": null,
+          "note": "The ranges are approximate goals, not hard limits."
+        }
+      ]
+    },
+    "subtlety-rogue": {
+      "heroTrees": [
+        "Deathstalker",
+        "Trickster"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Aim for 700 to 1100 Haste rating. Its value drops after that."
+        },
+        {
+          "heroTree": null,
+          "note": "Mastery gains even more value against multiple targets."
+        },
+        {
+          "heroTree": null,
+          "note": "The guide recommends simming over following a stat order."
+        }
+      ]
+    },
+    "survival-hunter": {
+      "heroTrees": [
+        "Pack Leader",
+        "Sentinel"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Critical Strike and Haste are close enough to be interchangeable. Focus on Mastery."
+        }
+      ]
+    },
+    "unholy-death-knight": {
+      "heroTrees": [
+        "San'layn",
+        "Rider of the Apocalypse"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Aim for a balance of Critical Strike, Mastery and Haste. All three are well ahead of Versatility."
+        },
+        {
+          "heroTree": null,
+          "note": "Item level generally matters more than secondary stats."
+        }
+      ]
+    },
+    "vengeance-demon-hunter": {
+      "heroTrees": [
+        "Aldrachi Reaver",
+        "Annihilator"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Item level comes first for survival, even on pieces without Haste."
+        },
+        {
+          "heroTree": null,
+          "note": "Want Haste on most items and a fairly even spread of the rest. Haste past the first diminishing returns point usually costs too much."
+        },
+        {
+          "heroTree": null,
+          "note": "A ring or neck one gear track lower can be better defensively if the higher one is heavy on Mastery."
+        }
+      ]
+    },
+    "windwalker-monk": {
+      "heroTrees": [
+        "Conduit of the Celestials",
+        "Shado-Pan"
+      ],
+      "notes": [
+        {
+          "heroTree": null,
+          "note": "Haste, Critical Strike and Mastery are very close and can swap places depending on your gear."
+        },
+        {
+          "heroTree": null,
+          "note": "There are no caps or breakpoints."
+        }
+      ]
+    }
+  }
+}

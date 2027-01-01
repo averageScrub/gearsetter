@@ -1,0 +1,814 @@
+{
+  "class": "demon-hunter",
+  "spec": "havoc",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/havoc-demon-hunter-pve-dps-stat-priority",
+      "title": "Havoc Demon Hunter DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Wordup"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/havoc-demon-hunter-pve-dps-gear-best-in-slot",
+      "title": "Havoc Demon Hunter DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Wordup"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Aldrachi Reaver",
+      "subTreeID": 35
+    },
+    {
+      "name": "Fel-Scarred",
+      "subTreeID": 34
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Agility",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "The same gear works for both hero trees and any target count."
+    },
+    {
+      "heroTree": null,
+      "note": "Item level drives most choices because Agility is very valuable."
+    },
+    {
+      "heroTree": null,
+      "note": "Keep Versatility as low as possible. Some item and potion drawbacks cannot push it below zero."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271537,
+          "name": "Abyssal Doomhound's Relentless Stare",
+          "bonusIDs": [
+            13848,
+            13847
+          ],
+          "catalystSourceID": 271875,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271538,
+          "name": "Abyssal Doomhound's Studded Gauntlets",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848,
+            13987,
+            10835
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268256,
+          "name": "Sash of the Forlorn Vessel",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271535,
+          "name": "Abyssal Doomhound's Jaws",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268246,
+          "source": "Catalyst from Vashnik"
+        },
+        {
+          "slot": "Legs",
+          "id": 271536,
+          "name": "Abyssal Doomhound's Legwraps",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268225,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 159327,
+          "name": "Sand-Shined Snakeskin Sandals",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Chest",
+          "id": 271540,
+          "name": "Abyssal Doomhound's Coreguard",
+          "bonusIDs": [
+            12854,
+            14049
+          ],
+          "catalystSourceID": 281236,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270168,
+          "name": "Font of Venomous Rage",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268209,
+          "name": "Aman'muso, Warlord's Vengeance",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 237840,
+          "name": "Spellbreaker's Warglaive",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13771,
+            8791,
+            13852
+          ],
+          "source": "Crafted by Blacksmithing"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271537,
+          "name": "Abyssal Doomhound's Relentless Stare",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239033,
+          "source": "Catalyst from Temple of Sethraliss"
+        },
+        {
+          "slot": "Hands",
+          "id": 271538,
+          "name": "Abyssal Doomhound's Studded Gauntlets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 159312,
+          "source": "Catalyst from King's Rest"
+        },
+        {
+          "slot": "Neck",
+          "id": 251234,
+          "name": "Graft of the Domanaar",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Waist",
+          "id": 159301,
+          "name": "Primal Dinomancer's Belt",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271535,
+          "name": "Abyssal Doomhound's Jaws",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251223,
+          "source": "Catalyst from Voidscar Arena"
+        },
+        {
+          "slot": "Legs",
+          "id": 271536,
+          "name": "Abyssal Doomhound's Legwraps",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251130,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251132,
+          "name": "Speakeasy Shroud",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Feet",
+          "id": 159327,
+          "name": "Sand-Shined Snakeskin Sandals",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Chest",
+          "id": 271540,
+          "name": "Abyssal Doomhound's Coreguard",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239048,
+          "source": "Catalyst from King's Rest"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 251136,
+          "name": "Signet of Snarling Servitude",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250225,
+          "name": "Void Execution Mandate",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250228,
+          "name": "Resonant Bellowstone",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 251186,
+          "name": "Thorntalon Edge",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 237840,
+          "name": "Spellbreaker's Warglaive",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13771,
+            8791,
+            13852
+          ],
+          "source": "Crafted by Blacksmithing"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271537,
+          "name": "Abyssal Doomhound's Relentless Stare",
+          "bonusIDs": [
+            13848,
+            13847
+          ],
+          "catalystSourceID": 271875,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271538,
+          "name": "Abyssal Doomhound's Studded Gauntlets",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848,
+            13987,
+            10835
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268256,
+          "name": "Sash of the Forlorn Vessel",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271535,
+          "name": "Abyssal Doomhound's Jaws",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268246,
+          "source": "Catalyst from Vashnik"
+        },
+        {
+          "slot": "Legs",
+          "id": 271536,
+          "name": "Abyssal Doomhound's Legwraps",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268225,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 268261,
+          "name": "Bespittled Slitherslippers",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Twin Fangs"
+        },
+        {
+          "slot": "Chest",
+          "id": 271540,
+          "name": "Abyssal Doomhound's Coreguard",
+          "bonusIDs": [
+            12854,
+            14049
+          ],
+          "catalystSourceID": 281236,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270168,
+          "name": "Font of Venomous Rage",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268209,
+          "name": "Aman'muso, Warlord's Vengeance",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 237840,
+          "name": "Spellbreaker's Warglaive",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13771,
+            8791,
+            13852
+          ],
+          "source": "Crafted by Blacksmithing"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinket": {
+      "S Tier": [
+        {
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12856
+          ]
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 250225,
+          "name": "Void Execution Mandate",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 270165,
+          "name": "Keeper's Seething Core",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 270166,
+          "name": "Vashnik's Sanguine Rancor",
+          "bonusIDs": [
+            12856
+          ]
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 250228,
+          "name": "Resonant Bellowstone",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 159617,
+          "name": "Lustrous Golden Plumage",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 248583,
+          "name": "Drum of Renewed Bonds",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 251792,
+          "name": "Glorious Crusader's Keepsake",
+          "bonusIDs": [
+            12848
+          ]
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 265657,
+          "name": "Fiber of Living Agony",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 158374,
+          "name": "Tiny Electromental in a Jar",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 251785,
+          "name": "Void-Reaper's Libram",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 274493,
+          "name": "Effigy of Ula'tek's Faithful",
+          "bonusIDs": [
+            12848
+          ]
+        }
+      ],
+      "D Tier": [
+        {
+          "id": 274497,
+          "name": "Spirit-Rending Poison",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 251784,
+          "name": "Sylvan Wakrapuku",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 246304,
+          "name": "Darkmoon Dominion: Hunt",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 246305,
+          "name": "Darkmoon Dominion: Blood",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 246306,
+          "name": "Darkmoon Dominion: Rot",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 246307,
+          "name": "Darkmoon Dominion: Void",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 241340,
+          "name": "Magister's Alchemist Stone",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 251783,
+          "name": "Lost Idol of the Hash'ey",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 274496,
+          "name": "Ophidian Bone Whistle",
+          "bonusIDs": [
+            12848
+          ]
+        }
+      ]
+    }
+  }
+}

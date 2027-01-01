@@ -1,0 +1,648 @@
+{
+  "class": "death-knight",
+  "spec": "frost",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/frost-death-knight-pve-dps-stat-priority",
+      "title": "Frost Death Knight DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Taeznak"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/frost-death-knight-pve-dps-gear-best-in-slot",
+      "title": "Frost Death Knight DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Taeznak"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Rider of the Apocalypse",
+      "subTreeID": 32
+    },
+    {
+      "name": "Deathbringer",
+      "subTreeID": 33
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Critical Strike and Haste work together through critical auto attacks."
+    },
+    {
+      "heroTree": "Deathbringer",
+      "note": "Haste is slightly less valuable than in the general list."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 281239,
+          "name": "Corroded Hulk's Skullcap",
+          "bonusIDs": [
+            12854,
+            14049
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Hands",
+          "id": 271475,
+          "name": "Baleful Grave-Knight's Deathgrips",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268259,
+          "name": "Girdle of Toxic Regret",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271472,
+          "name": "Baleful Grave-Knight's Gibbets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251138,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Legs",
+          "id": 271473,
+          "name": "Baleful Grave-Knight's Greaves",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 271878,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271477,
+          "name": "Baleful Grave-Knight's Breastplate",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268222,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268209,
+          "name": "Aman'muso, Warlord's Vengeance",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 268202,
+          "name": "Jaw of the Shackled Goddess",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271474,
+          "name": "Baleful Grave-Knight's Casque",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251126,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Hands",
+          "id": 271475,
+          "name": "Baleful Grave-Knight's Deathgrips",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 159413,
+          "source": "Catalyst from King's Rest"
+        },
+        {
+          "slot": "Neck",
+          "id": 251234,
+          "name": "Graft of the Domanaar",
+          "bonusIDs": [
+            13708,
+            12856
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Waist",
+          "id": 159418,
+          "name": "Girdle of Pestilent Purification",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271472,
+          "name": "Baleful Grave-Knight's Gibbets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251138,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Legs",
+          "id": 271473,
+          "name": "Baleful Grave-Knight's Greaves",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 273776,
+          "source": "Catalyst from Altar of Fangs"
+        },
+        {
+          "slot": "Cloak",
+          "id": 239656,
+          "name": "Adherent's Silken Shroud",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Tailoring"
+        },
+        {
+          "slot": "Feet",
+          "id": 159412,
+          "name": "Auric Puddle Stompers",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Chest",
+          "id": 271477,
+          "name": "Baleful Grave-Knight's Breastplate",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 193753,
+          "source": "Catalyst from Ruby Life Pools"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Ring",
+          "id": 252258,
+          "name": "Sickening Signet of Atroxus",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Trinket",
+          "id": 273797,
+          "name": "Tattered Amani War Banner",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250228,
+          "name": "Resonant Bellowstone",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 158373,
+          "name": "Resonating Crystal Scimitar",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 158373,
+          "name": "Resonating Crystal Scimitar",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Temple of Sethraliss"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 281239,
+          "name": "Corroded Hulk's Skullcap",
+          "bonusIDs": [
+            12854,
+            14049
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Hands",
+          "id": 271475,
+          "name": "Baleful Grave-Knight's Deathgrips",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268259,
+          "name": "Girdle of Toxic Regret",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271472,
+          "name": "Baleful Grave-Knight's Gibbets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268226,
+          "source": "Catalyst from Nymrissa Wavecaller"
+        },
+        {
+          "slot": "Legs",
+          "id": 271473,
+          "name": "Baleful Grave-Knight's Greaves",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 271878,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271477,
+          "name": "Baleful Grave-Knight's Breastplate",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268222,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Ring",
+          "id": 268249,
+          "name": "Vile Alchemist's Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Vashnik the Malignant"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8791
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268209,
+          "name": "Aman'muso, Warlord's Vengeance",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Off Hand",
+          "id": 268202,
+          "name": "Jaw of the Shackled Goddess",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinkets": {
+      "S Tier": [
+        {
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek"
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot"
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag"
+        },
+        {
+          "id": 246304,
+          "name": "Darkmoon Dominion: Hunt"
+        },
+        {
+          "id": 270165,
+          "name": "Keeper's Seething Core"
+        },
+        {
+          "id": 249343,
+          "name": "Gaze of the Alnseer"
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 246305,
+          "name": "Darkmoon Dominion: Blood"
+        },
+        {
+          "id": 250238,
+          "name": "Seed of the Devouring Wild"
+        },
+        {
+          "id": 250228,
+          "name": "Resonant Bellowstone"
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom"
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 193762,
+          "name": "Blazebinder's Hoof",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981
+          ]
+        },
+        {
+          "id": 250229,
+          "name": "Idol of the War Loa"
+        },
+        {
+          "id": 193757,
+          "name": "Ruby Whelp Shell",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981
+          ]
+        },
+        {
+          "id": 273797,
+          "name": "Tattered Amani War Banner"
+        },
+        {
+          "id": 270163,
+          "name": "Sszorak's Ferocity"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "class": "monk",
+  "spec": "windwalker",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/windwalker-monk-pve-dps-stat-priority",
+      "title": "Windwalker Monk DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Babylonius"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/windwalker-monk-pve-dps-gear-best-in-slot",
+      "title": "Windwalker Monk DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Babylonius"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Conduit of the Celestials",
+      "subTreeID": 64
+    },
+    {
+      "name": "Shado-Pan",
+      "subTreeID": 65
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Agility",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Haste, Critical Strike and Mastery are very close and can swap places depending on your gear."
+    },
+    {
+      "heroTree": null,
+      "note": "There are no caps or breakpoints."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271519,
+          "name": "Monkey King's Unyielding Visage",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 271875,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271520,
+          "name": "Monkey King's Fighting Fists",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 251124,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268256,
+          "name": "Sash of the Forlorn Vessel",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271517,
+          "name": "Tassels of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 271517,
+          "source": "Catalyst from The Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271518,
+          "name": "Pantaloons of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 268225,
+          "source": "Catalyst from The Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 244569,
+          "name": "Silvermoon Agent's Sneakers",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Leatherworking"
+        },
+        {
+          "slot": "Chest",
+          "id": 271522,
+          "name": "Battle Gi of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 281236,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268215,
+          "name": "Abyssal Broodfiend's Bardiche",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Ula'tek"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271519,
+          "name": "Monkey King's Unyielding Visage",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 251140,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Hands",
+          "id": 271520,
+          "name": "Monkey King's Fighting Fists",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 251124,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Neck",
+          "id": 251142,
+          "name": "Pendant of Malefic Fury",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Waist",
+          "id": 159301,
+          "name": "Primal Dinomancer's Belt",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Nexus King Salhadaar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271517,
+          "name": "Tassels of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 251223,
+          "source": "Catalyst from Voidscar Arena"
+        },
+        {
+          "slot": "Legs",
+          "id": 271518,
+          "name": "Pantaloons of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 251130,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Cloak",
+          "id": 239656,
+          "name": "Adherent's Silken Shroud",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Tailoring"
+        },
+        {
+          "slot": "Feet",
+          "id": 251153,
+          "name": "Arctic Explorer's Legwraps",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Den of Nalorakk"
+        },
+        {
+          "slot": "Chest",
+          "id": 271522,
+          "name": "Battle Gi of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 251159,
+          "source": "Catalyst from Den of Nalorakk"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Ring",
+          "id": 252258,
+          "name": "Sickening Signet of Atroxus",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Trinket",
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Blinding Vale"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 273783,
+          "name": "Toxin-Coated Warstaff",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Altar of Fangs"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271519,
+          "name": "Monkey King's Unyielding Visage",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 271875,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271520,
+          "name": "Monkey King's Fighting Fists",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 268234,
+          "source": "Catalyst from Sszorak"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268256,
+          "name": "Sash of the Forlorn Vessel",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271517,
+          "name": "Tassels of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 271517,
+          "source": "Catalyst from The Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271518,
+          "name": "Pantaloons of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 268225,
+          "source": "Catalyst from The Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 244569,
+          "name": "Silvermoon Agent's Sneakers",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Leatherworking"
+        },
+        {
+          "slot": "Chest",
+          "id": 271522,
+          "name": "Battle Gi of the Monkey King",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "catalystSourceID": 281236,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "The Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268215,
+          "name": "Abyssal Broodfiend's Bardiche",
+          "bonusIDs": [
+            12806,
+            13367,
+            20374
+          ],
+          "source": "Ula'tek"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Shado-Pan and Conduit of the Celestials": {
+      "S Tier": [
+        {
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek"
+        },
+        {
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique"
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask"
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom"
+        },
+        {
+          "id": 250225,
+          "name": "Void Execution Mandate"
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag"
+        },
+        {
+          "id": 270165,
+          "name": "Keeper's Seething Core"
+        },
+        {
+          "id": 281215,
+          "name": "Twisted Horror's Tendril"
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot"
+        },
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage"
+        },
+        {
+          "id": 159617,
+          "name": "Lustrous Golden Plumage"
+        }
+      ],
+      "D Tier": [
+        {
+          "id": 250214,
+          "name": "Lightspire Core"
+        },
+        {
+          "id": 241340,
+          "name": "Magister's Alchemist Stone"
+        },
+        {
+          "id": 273797,
+          "name": "Tattered Amani War Banner"
+        },
+        {
+          "id": 270166,
+          "name": "Vashnik's Sanguine Rancor"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,813 @@
+{
+  "class": "druid",
+  "spec": "feral",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/feral-druid-pve-dps-stat-priority",
+      "title": "Feral Druid DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Wordup"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/feral-druid-pve-dps-gear-best-in-slot",
+      "title": "Feral Druid DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Wordup"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Druid of the Claw",
+      "subTreeID": 21
+    },
+    {
+      "name": "Wildstalker",
+      "subTreeID": 22
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": "single-target",
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Agility",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    },
+    {
+      "heroTree": null,
+      "content": "aoe",
+      "goal": null,
+      "default": false,
+      "priority": [
+        {
+          "stat": "Agility",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Item level drives most choices because Agility is very valuable."
+    },
+    {
+      "heroTree": null,
+      "note": "Mastery, Haste and Critical Strike are close in value. Keep them balanced with Mastery highest."
+    },
+    {
+      "heroTree": null,
+      "note": "Keep Versatility as low as possible."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271528,
+          "name": "Enigmatic Dreamwatcher's Somnolent Stare",
+          "bonusIDs": [
+            13848,
+            13847
+          ],
+          "catalystSourceID": 271875,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271529,
+          "name": "Enigmatic Dreamwatcher's Gauntlets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268234,
+          "source": "Catalyst from Sszorak"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848,
+            13987,
+            10835
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268256,
+          "name": "Sash of the Forlorn Vessel",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271526,
+          "name": "Enigmatic Dreamwatcher's Plumage",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271527,
+          "name": "Enigmatic Dreamwatcher's Leggings",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268225,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 244569,
+          "name": "Silvermoon Agent's Sneakers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8793
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Chest",
+          "id": 271531,
+          "name": "Enigmatic Dreamwatcher's Lunar Raiment",
+          "bonusIDs": [
+            12854,
+            14049
+          ],
+          "catalystSourceID": 281236,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8793
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268215,
+          "name": "Abyssal Broodfiend's Bardiche",
+          "bonusIDs": [
+            13848,
+            13846
+          ],
+          "source": "Ula'tek"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271528,
+          "name": "Enigmatic Dreamwatcher's Somnolent Stare",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251140,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Hands",
+          "id": 271529,
+          "name": "Enigmatic Dreamwatcher's Gauntlets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251124,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Neck",
+          "id": 251142,
+          "name": "Pendant of Malefic Fury",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Waist",
+          "id": 159317,
+          "name": "Whirling Dervish Sash",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271526,
+          "name": "Enigmatic Dreamwatcher's Plumage",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251223,
+          "source": "Catalyst from Voidscar Arena"
+        },
+        {
+          "slot": "Legs",
+          "id": 271527,
+          "name": "Enigmatic Dreamwatcher's Leggings",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251130,
+          "source": "Catalyst from Murder Row"
+        },
+        {
+          "slot": "Cloak",
+          "id": 251190,
+          "name": "Bloodthorn Burnous",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Blinding Vale"
+        },
+        {
+          "slot": "Feet",
+          "id": 244569,
+          "name": "Silvermoon Agent's Sneakers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8793
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Chest",
+          "id": 271531,
+          "name": "Enigmatic Dreamwatcher's Lunar Raiment",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251159,
+          "source": "Catalyst from Den of Nalorakk"
+        },
+        {
+          "slot": "Ring",
+          "id": 252258,
+          "name": "Sickening Signet of Atroxus",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Voidscar Arena"
+        },
+        {
+          "slot": "Ring",
+          "id": 158366,
+          "name": "Charged Sandstone Band",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Temple of Sethraliss"
+        },
+        {
+          "slot": "Trinket",
+          "id": 159617,
+          "name": "Lustrous Golden Plumage",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8793
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250228,
+          "name": "Resonant Bellowstone",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 251149,
+          "name": "Victor's Flashfrozen Blade",
+          "bonusIDs": [
+            12856
+          ],
+          "source": "Den of Nalorakk"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271528,
+          "name": "Enigmatic Dreamwatcher's Somnolent Stare",
+          "bonusIDs": [
+            13848,
+            13847
+          ],
+          "catalystSourceID": 271875,
+          "source": "Catalyst from Ula'tek"
+        },
+        {
+          "slot": "Hands",
+          "id": 271529,
+          "name": "Enigmatic Dreamwatcher's Gauntlets",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 268234,
+          "source": "Catalyst from Sszorak"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848,
+            13987,
+            10835
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268256,
+          "name": "Sash of the Forlorn Vessel",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271526,
+          "name": "Enigmatic Dreamwatcher's Plumage",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Lost Explorers"
+        },
+        {
+          "slot": "Legs",
+          "id": 271527,
+          "name": "Enigmatic Dreamwatcher's Leggings",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268225,
+          "source": "Catalyst from Coiled Altar"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 244569,
+          "name": "Silvermoon Agent's Sneakers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8793
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Chest",
+          "id": 271531,
+          "name": "Enigmatic Dreamwatcher's Lunar Raiment",
+          "bonusIDs": [
+            12854,
+            14049
+          ],
+          "catalystSourceID": 281236,
+          "source": "Catalyst from Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Bracers",
+          "id": 244576,
+          "name": "Silvermoon Agent's Deflectors",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            12384,
+            8793
+          ],
+          "source": "Crafted by Leatherworking"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268215,
+          "name": "Abyssal Broodfiend's Bardiche",
+          "bonusIDs": [
+            13848,
+            13846
+          ],
+          "source": "Ula'tek"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Trinket": {
+      "S Tier": [
+        {
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 281215,
+          "name": "Twisted Horror's Tendril",
+          "bonusIDs": [
+            12856
+          ]
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 270165,
+          "name": "Keeper's Seething Core",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 159617,
+          "name": "Lustrous Golden Plumage",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 250228,
+          "name": "Resonant Bellowstone",
+          "bonusIDs": [
+            12856
+          ]
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 250225,
+          "name": "Void Execution Mandate",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 250214,
+          "name": "Lightspire Core",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 270166,
+          "name": "Vashnik's Sanguine Rancor",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 248583,
+          "name": "Drum of Renewed Bonds",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 250215,
+          "name": "Freightrunner's Flask",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 265657,
+          "name": "Fiber of Living Agony",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 251792,
+          "name": "Glorious Crusader's Keepsake",
+          "bonusIDs": [
+            12848
+          ]
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage",
+          "bonusIDs": [
+            13848
+          ]
+        },
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 274493,
+          "name": "Effigy of Ula'tek's Faithful",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 158374,
+          "name": "Tiny Electromental in a Jar",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 251785,
+          "name": "Void-Reaper's Libram",
+          "bonusIDs": [
+            12848
+          ]
+        }
+      ],
+      "D Tier": [
+        {
+          "id": 273797,
+          "name": "Tattered Amani War Banner",
+          "bonusIDs": [
+            12856
+          ]
+        },
+        {
+          "id": 246304,
+          "name": "Darkmoon Dominion: Hunt",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 246305,
+          "name": "Darkmoon Dominion: Blood",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 246306,
+          "name": "Darkmoon Dominion: Rot",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 246307,
+          "name": "Darkmoon Dominion: Void",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 241340,
+          "name": "Magister's Alchemist Stone",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836,
+            13852
+          ]
+        },
+        {
+          "id": 251783,
+          "name": "Lost Idol of the Hash'ey",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 274496,
+          "name": "Ophidian Bone Whistle",
+          "bonusIDs": [
+            12848
+          ]
+        },
+        {
+          "id": 274497,
+          "name": "Spirit-Rending Poison",
+          "bonusIDs": [
+            12848
+          ]
+        }
+      ]
+    }
+  }
+}

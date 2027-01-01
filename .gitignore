@@ -1,0 +1,22 @@
+# Saved guide pages (source material, not redistributed)
+/scraped/
+
+# Build output
+/.release/
+*.zip
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+
+# Python and Lua tooling
+__pycache__/
+.venv/
+luacov.*
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

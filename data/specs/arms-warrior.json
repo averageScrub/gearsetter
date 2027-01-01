@@ -1,0 +1,618 @@
+{
+  "class": "warrior",
+  "spec": "arms",
+  "role": "dps",
+  "attribution": {
+    "site": "Icy Veins",
+    "stats": {
+      "url": "https://www.icy-veins.com/wow/arms-warrior-pve-dps-stat-priority",
+      "title": "Arms Warrior DPS Stat Priority — 12.1.7",
+      "authors": [
+        "Archimtiros"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    },
+    "gear": {
+      "url": "https://www.icy-veins.com/wow/arms-warrior-pve-dps-gear-best-in-slot",
+      "title": "Arms Warrior DPS Gear and Best in Slot — 12.1.7",
+      "authors": [
+        "Archimtiros"
+      ],
+      "patch": "12.1.7",
+      "updated": "2026-11-30",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "heroTrees": [
+    {
+      "name": "Colossus",
+      "subTreeID": 62
+    },
+    {
+      "name": "Slayer",
+      "subTreeID": 60
+    }
+  ],
+  "statPriorities": [
+    {
+      "heroTree": null,
+      "content": null,
+      "goal": null,
+      "default": true,
+      "priority": [
+        {
+          "stat": "Item Level",
+          "next": ">"
+        },
+        {
+          "stat": "Critical Strike",
+          "next": ">"
+        },
+        {
+          "stat": "Haste",
+          "next": ">"
+        },
+        {
+          "stat": "Mastery",
+          "next": ">"
+        },
+        {
+          "stat": "Versatility"
+        }
+      ]
+    }
+  ],
+  "statTargets": [],
+  "notes": [
+    {
+      "heroTree": null,
+      "note": "Item level for Strength comes first. The list is the same for both hero trees."
+    },
+    {
+      "heroTree": null,
+      "note": "At the highest gear levels all four secondaries end up with similar value."
+    }
+  ],
+  "bis": [
+    {
+      "name": "Overall",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271456,
+          "name": "Tempered Horns of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 281239,
+          "source": "Kith'ix Catalyst"
+        },
+        {
+          "slot": "Hands",
+          "id": 271457,
+          "name": "Jeweled Gauntlets of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268259,
+          "name": "Girdle of Toxic Regret",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271454,
+          "name": "Raging Pauldrons of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239037,
+          "source": "Temple of Sethraliss Catalyst"
+        },
+        {
+          "slot": "Legs",
+          "id": 271878,
+          "name": "Chausses of Unbound Rancor",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271459,
+          "name": "Cuirass of the Jade Warlord",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268222,
+          "source": "Coiled Altar Catalyst"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268213,
+          "name": "Maze-roa, Warlord's Fury",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        }
+      ]
+    },
+    {
+      "name": "Mythic+",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271456,
+          "name": "Tempered Horns of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251229,
+          "source": "Voidscar Arena Catalyst"
+        },
+        {
+          "slot": "Hands",
+          "id": 271457,
+          "name": "Jeweled Gauntlets of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251214,
+          "source": "Den of Nalorakk Catalyst"
+        },
+        {
+          "slot": "Neck",
+          "id": 273781,
+          "name": "Strand of Warding Fangs",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Waist",
+          "id": 159418,
+          "name": "Girdle of Pestilent Purification",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "King's Rest"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271454,
+          "name": "Raging Pauldrons of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 239037,
+          "source": "Temple of Sethraliss Catalyst"
+        },
+        {
+          "slot": "Legs",
+          "id": 271455,
+          "name": "Greaves of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 273776,
+          "source": "Altar of Fangs Catalyst"
+        },
+        {
+          "slot": "Cloak",
+          "id": 193763,
+          "name": "Fireproof Drape",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981,
+            12854
+          ],
+          "source": "Ruby Life Pools"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271459,
+          "name": "Cuirass of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 251151,
+          "source": "Den of Nalorakk Catalyst"
+        },
+        {
+          "slot": "Ring",
+          "id": 251136,
+          "name": "Signet of Snarling Servitude",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Murder Row"
+        },
+        {
+          "slot": "Ring",
+          "id": 273792,
+          "name": "Band of the Amani Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Trinket",
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 250229,
+          "name": "Idol of the War Loa",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Den of Nalorakk"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 273782,
+          "name": "Vile Writhefang Glaive",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Altar of Fangs"
+        }
+      ]
+    },
+    {
+      "name": "Raid",
+      "heroTree": null,
+      "items": [
+        {
+          "slot": "Helm",
+          "id": 271456,
+          "name": "Tempered Horns of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "catalystSourceID": 281239,
+          "source": "Kith'ix Catalyst"
+        },
+        {
+          "slot": "Hands",
+          "id": 271457,
+          "name": "Jeweled Gauntlets of the Jade Warlord",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Entombed Sentinels"
+        },
+        {
+          "slot": "Neck",
+          "id": 268265,
+          "name": "Aqirbane Reliquary",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Waist",
+          "id": 268259,
+          "name": "Girdle of Toxic Regret",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Shoulders",
+          "id": 271444,
+          "name": "Pauldrons of the Forgotten Sacrifice",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "BoE Trash Drop"
+        },
+        {
+          "slot": "Legs",
+          "id": 271455,
+          "name": "Greaves of the Jade Warlord",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 271878,
+          "source": "Ula'tek Catalyst"
+        },
+        {
+          "slot": "Cloak",
+          "id": 268253,
+          "name": "Silken Voodoo Drape",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Feet",
+          "id": 237828,
+          "name": "Spellbreaker's March",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Chest",
+          "id": 271459,
+          "name": "Cuirass of the Jade Warlord",
+          "bonusIDs": [
+            13848
+          ],
+          "catalystSourceID": 268222,
+          "source": "Coiled Altar Catalyst"
+        },
+        {
+          "slot": "Ring",
+          "id": 281029,
+          "name": "Band of the Swarmcaller",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Kith'ix"
+        },
+        {
+          "slot": "Ring",
+          "id": 268252,
+          "name": "Apex Brute's Claw Ring",
+          "bonusIDs": [
+            12854
+          ],
+          "source": "Sszorak"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        },
+        {
+          "slot": "Bracers",
+          "id": 237834,
+          "name": "Spellbreaker's Bracers",
+          "bonusIDs": [
+            13751,
+            12497,
+            13836
+          ],
+          "source": "Crafted by Blacksmithing"
+        },
+        {
+          "slot": "Trinket",
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Ula'tek"
+        },
+        {
+          "slot": "Main Hand",
+          "id": 268213,
+          "name": "Maze-roa, Warlord's Fury",
+          "bonusIDs": [
+            13848
+          ],
+          "source": "Coiled Altar"
+        }
+      ]
+    }
+  ],
+  "trinketTiers": {
+    "Both Heroes": {
+      "S Tier": [
+        {
+          "id": 270173,
+          "name": "Zul'jin's Guillotine Technique"
+        },
+        {
+          "id": 270175,
+          "name": "Voracious Heart of Ula'tek"
+        },
+        {
+          "id": 270164,
+          "name": "Gebbo's Bottomless Bag"
+        }
+      ],
+      "A Tier": [
+        {
+          "id": 273796,
+          "name": "Vile Vial of Volatile Venom"
+        },
+        {
+          "id": 250229,
+          "name": "Idol of the War Loa"
+        },
+        {
+          "id": 270165,
+          "name": "Keeper's Seething Core"
+        },
+        {
+          "id": 250238,
+          "name": "Seed of the Devouring Wild"
+        },
+        {
+          "id": 250259,
+          "name": "Sapling of the Dawnroot"
+        }
+      ],
+      "B Tier": [
+        {
+          "id": 193757,
+          "name": "Ruby Whelp Shell",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981
+          ]
+        },
+        {
+          "id": 250228,
+          "name": "Resonant Bellowstone"
+        },
+        {
+          "id": 193762,
+          "name": "Blazebinder's Hoof",
+          "bonusIDs": [
+            657,
+            10358,
+            5871,
+            7981
+          ]
+        },
+        {
+          "id": 270168,
+          "name": "Font of Venomous Rage"
+        }
+      ],
+      "C Tier": [
+        {
+          "id": 273797,
+          "name": "Tattered Amani War Banner"
+        },
+        {
+          "id": 270163,
+          "name": "Sszorak's Ferocity"
+        },
+        {
+          "id": 273795,
+          "name": "Coiled Fangstone"
+        },
+        {
+          "id": 158367,
+          "name": "Merektha's Fang"
+        }
+      ]
+    }
+  }
+}
