@@ -97,8 +97,8 @@ Rules, all in `Core/` with their numbers at the top of each file:
 - Weapons: whole setups are compared, using each spec's allowed setups in `Core/Weapons.lua`. At
   equal item level a two-hander and a pair count as even. An unsuitable setup is only used when
   there is nothing else.
-- Tier sets: each 2- or 4-piece bonus is worth 5% of everything worn. That covers active bonuses,
-  and at max level the spec's current tier set. Ending a bonus is always announced.
+- Tier sets: a 2-piece bonus is worth 12.5 item levels on each of its 2 slots, and a 4-piece 17.5 on
+  each of its 4. That covers active bonuses, and at max level the spec's current tier set. Ending a bonus is always announced.
 - Crafted embellishments and other limited categories: respect the limit.
 - Armour type: another type than the class's own counts for 60%, since it loses the 5% bonus.
 - Trinkets while levelling: take the higher item level.

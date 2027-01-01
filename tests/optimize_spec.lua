@@ -151,6 +151,30 @@ describe("limits and sets", function()
         assert.same({ 9 }, result.brokenSets)
     end)
 
+    -- Wears this many pieces of a set, with a non-set item this much higher in each of those slots.
+    local function upgrades(pieces, lead)
+        local slots =
+            { { "INVTYPE_HEAD", 1 }, { "INVTYPE_CHEST", 5 }, { "INVTYPE_LEGS", 7 }, { "INVTYPE_HAND", 10 } }
+        local items = {}
+        for i = 1, pieces do
+            local loc, slot = slots[i][1], slots[i][2]
+            local better = 1.0072 ^ lead
+            items[#items + 1] = item(loc, 270, { agi = 100, haste = 150 }, { worn = slot, setID = 9 })
+            items[#items + 1] = item(loc, 270 + lead, { agi = 100 * better, haste = 150 * better })
+        end
+        return #select(2, plan(items)).changes
+    end
+
+    it("trades a 2-piece bonus for about 15 item levels on both slots", function()
+        assert.equal(0, upgrades(2, 10))
+        assert.equal(2, upgrades(2, 20))
+    end)
+
+    it("trades a 4-piece bonus for about 20 item levels on all four slots", function()
+        assert.equal(0, upgrades(4, 15))
+        assert.equal(4, upgrades(4, 25))
+    end)
+
     it("says when a weaker item was picked to keep a bonus", function()
         -- From a real Windwalker: the chest was part of the set, and its upgrade is not.
         local items = {
