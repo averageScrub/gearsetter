@@ -90,6 +90,14 @@ The slot in the bind events is an index for the pending equip (0 when tested on 
 inventory slot [confirmed]. Blizzard's popup does not name the item, and Cancel leaves it on the
 cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back on Cancel [confirmed].
 
+### Equipment sets
+
+After a run finishes, `Equip.SaveSet` saves the worn gear to the equipment set tied to the spec [test].
+Without one it uses a set named after the spec, or makes it with the main hand's icon, leaving out
+shirt and tabard. A set the player made is only changed after they agree once, and keeps its icon and
+ignored slots. A run stopped by combat saves nothing; one that finishes as a fight starts saves after it. Choices are kept per character by set name.
+`/gearsetter sets` turns it off. `C_EquipmentSet` calls follow Blizzard's equipment manager [source].
+
 ## Choosing gear
 
 `C_Item.GetItemStats(link)` gives stats per item, with the primary stat already matched to the

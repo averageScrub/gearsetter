@@ -19,6 +19,10 @@ sim, and it never sells or destroys anything.
 
 It asks before equipping anything that would bind, and can't change gear in combat.
 
+Each time it equips, it also saves your gear to the equipment set tied to your spec, so switching sets
+never brings back old gear. It makes the set if you have none, and asks once before changing a set you
+made yourself. `/gearsetter sets` turns this off or on.
+
 ## Development
 
 Link the `Gearsetter` folder into `World of Warcraft/_retail_/Interface/AddOns`, then restart the game.

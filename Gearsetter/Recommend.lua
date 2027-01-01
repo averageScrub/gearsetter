@@ -211,6 +211,7 @@ local function stop(result)
             ns.Print("You are already wearing the best gear you have.")
         end
         printSuggestions(result)
+        ns.Equip.SaveSet()
     end
     run = nil
 end

@@ -164,6 +164,87 @@ describe("addon", function()
             SlashCmdList = {},
             CreateFrame = frame,
             UIParent = {},
+            YES = "Yes",
+            NO = "No",
+            INVSLOT_MAINHAND = 16,
+            MAX_EQUIPMENT_SETS_PER_PLAYER = 10,
+            UnitGUID = function()
+                return "Player-1"
+            end,
+            GetInventoryItemID = function(_, slot)
+                return game.worn[slot] and info(game.worn[slot]).id
+            end,
+            StaticPopupDialogs = {},
+            StaticPopup_Show = function(which, name, _, data)
+                game.question = { dialog = StaticPopupDialogs[which], name = name, data = data }
+            end,
+            C_EquipmentSet = {
+                CanUseEquipmentSets = function()
+                    return true
+                end,
+                GetNumEquipmentSets = function()
+                    return #game.sets
+                end,
+                GetEquipmentSetForSpec = function(spec)
+                    for setID, set in ipairs(game.sets) do
+                        if set.spec == spec then
+                            return setID
+                        end
+                    end
+                end,
+                GetEquipmentSetID = function(name)
+                    for setID, set in ipairs(game.sets) do
+                        if set.name == name then
+                            return setID
+                        end
+                    end
+                end,
+                GetEquipmentSetInfo = function(setID)
+                    local set = game.sets[setID]
+                    local same = true
+                    for slot = 1, 19 do
+                        same = same and (set.ignored[slot] or set.items[slot] == game.worn[slot])
+                    end
+                    return set.name, set.icon, setID, same
+                end,
+                GetIgnoredSlots = function(setID)
+                    return game.sets[setID].ignored
+                end,
+                IsSlotIgnoredForSave = function(slot)
+                    return game.ignored[slot] or false
+                end,
+                ClearIgnoredSlotsForSave = function()
+                    game.ignored = {}
+                end,
+                IgnoreSlotForSave = function(slot)
+                    game.ignored[slot] = true
+                end,
+                AssignSpecToEquipmentSet = function(setID, spec)
+                    game.sets[setID].spec = spec
+                end,
+                SaveEquipmentSet = function(setID, icon)
+                    local set = game.sets[setID]
+                    set.icon, set.items, set.ignored = icon, {}, {}
+                    for slot = 1, 19 do
+                        set.ignored[slot] = game.ignored[slot]
+                        set.items[slot] = not game.ignored[slot] and game.worn[slot] or nil
+                    end
+                end,
+                -- The game makes the set a moment later, with what is worn and ignored now.
+                CreateEquipmentSet = function(name, icon)
+                    local set = { name = name, icon = icon, items = {}, ignored = game.ignored }
+                    for slot, item in pairs(game.worn) do
+                        set.items[slot] = not game.ignored[slot] and item or nil
+                    end
+                    table.insert(game.timers, {
+                        at = game.now + 0.1,
+                        func = function()
+                            table.insert(game.sets, set)
+                            fire("EQUIPMENT_SETS_CHANGED")
+                        end,
+                    })
+                end,
+            },
             Minimap = {
                 GetWidth = function()
                     return 190
@@ -337,8 +418,8 @@ describe("addon", function()
                 GetItemSpecInfo = function(link)
                     return info(link).specs
                 end,
-                GetItemIconByID = function()
-                    return 1
+                GetItemIconByID = function(itemID)
+                    return itemID
                 end,
                 GetItemSetInfo = function()
                     return "Test Set"
@@ -372,6 +453,7 @@ describe("addon", function()
         game =
             { timers = {}, handlers = {}, frames = {}, items = {}, worn = {}, bag = {}, nextID = 0, now = 0 }
         game.combat, game.specID, game.heroTree = false, 269, 65
+        game.sets, game.ignored = {}, {}
         printed, real = {}, {}
         for name, value in pairs(fakes()) do
             real[name] = rawget(_G, name) or false
@@ -684,6 +766,125 @@ describe("addon", function()
             assert.is_truthy(withText("Choose a spec"))
             choices().Spec269()
             assert.equal("HCMV", order())
+        end)
+    end)
+
+    describe("equipment sets", function()
+        local function equip()
+            slash("equip")
+            runTimers()
+        end
+
+        local function own(extra)
+            local set =
+                { name = "Mine", icon = 7, spec = 1, items = { [1] = "Gone" }, ignored = { [2] = true } }
+            for key, value in pairs(extra or {}) do
+                set[key] = value
+            end
+            game.sets[#game.sets + 1] = set
+            return set
+        end
+
+        before_each(function()
+            game.bag[1] = define("Helm", "INVTYPE_HEAD", 250, 80)
+            game.worn[16] = define("Staff", "INVTYPE_2HWEAPON", 250, 80)
+            game.worn[4] = define("Shirt", "INVTYPE_BODY", 1)
+        end)
+
+        it("makes a set for the spec with the weapon's icon, without the shirt", function()
+            equip()
+            assert.equal(1, #game.sets)
+            local set = game.sets[1]
+            assert.equal("Spec269", set.name)
+            assert.equal(1, set.spec)
+            assert.equal(game.items.Staff.id, set.icon)
+            assert.same({ [1] = "Helm", [16] = "Staff" }, set.items)
+            assert.same({}, game.ignored)
+        end)
+
+        it("updates its own set after later upgrades without asking", function()
+            equip()
+            game.bag[1] = define("Better", "INVTYPE_HEAD", 280, 120)
+            game.bag[2] = define("NewStaff", "INVTYPE_2HWEAPON", 280, 120)
+            equip()
+            assert.equal(1, #game.sets)
+            assert.same({ [1] = "Better", [16] = "NewStaff" }, game.sets[1].items)
+            assert.equal(game.items.NewStaff.id, game.sets[1].icon)
+            assert.is_nil(game.question)
+            assert.equal(1, count("Updated your Spec269 equipment set"))
+            equip()
+            assert.equal(1, count("Updated your Spec269 equipment set"))
+        end)
+
+        it("asks once before changing a set the player made, and keeps its icon and ignored slots", function()
+            local set = own()
+            game.ignored = { [5] = true } -- marked by the player in the equipment manager
+            equip()
+            assert.same({ [1] = "Gone" }, set.items)
+            assert.equal("Mine", game.question.name)
+            game.question.dialog.OnAccept(nil, game.question.data)
+            assert.equal("Helm", set.items[1])
+            assert.equal(7, set.icon)
+            assert.same({ [2] = true }, set.ignored)
+            assert.same({ [5] = true }, game.ignored)
+            game.question = nil
+            game.bag[1] = define("Better", "INVTYPE_HEAD", 280, 120)
+            equip()
+            assert.is_nil(game.question)
+            assert.equal("Better", set.items[1])
+        end)
+
+        it("leaves a refused set alone until sets are turned off and on", function()
+            local set = own()
+            equip()
+            game.question.dialog.OnCancel(nil, game.question.data, "clicked")
+            game.question = nil
+            equip()
+            assert.is_nil(game.question)
+            assert.same({ [1] = "Gone" }, set.items)
+            slash("sets")
+            slash("sets")
+            equip()
+            assert.is_table(game.question)
+        end)
+
+        it("does not save another spec's gear when the question is answered late", function()
+            local set = own({ spec = 2, name = "Spec269" })
+            equip()
+            game.question.data.specIndex = 2 -- the player is in spec 1 by now
+            game.question.dialog.OnAccept(nil, game.question.data)
+            assert.same({ [1] = "Gone" }, set.items)
+        end)
+
+        it("waits for a fight to end if it starts right after the last item", function()
+            slash("equip")
+            game.combat = true
+            runTimers()
+            assert.equal("Helm", game.worn[1])
+            assert.same({}, game.sets)
+            game.combat = false
+            fire("PLAYER_REGEN_ENABLED")
+            runTimers()
+            assert.equal("Helm", game.sets[1].items[1])
+        end)
+
+        it("saves nothing when turned off, when stopped by combat, or when there is no room", function()
+            slash("sets")
+            equip()
+            slash("sets")
+            game.bag[1] = define("Better", "INVTYPE_HEAD", 280, 120)
+            game.bag[2] = define("Legs", "INVTYPE_LEGS", 280, 120)
+            slash("equip")
+            game.combat = true
+            runTimers()
+            assert.same({}, game.sets)
+            game.combat = false
+            for i = 1, 10 do
+                own({ name = "Set" .. i, spec = 5 })
+            end
+            equip()
+            assert.equal(10, #game.sets)
+            assert.matches("no room for another equipment set", output(), 1, true)
         end)
     end)
 
