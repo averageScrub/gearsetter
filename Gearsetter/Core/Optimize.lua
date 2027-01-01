@@ -14,8 +14,11 @@ ns.Optimize = Optimize
 
 -- A change must beat the worn item by this much, so small gains do not cause constant swapping.
 local KEEP_WORN = 1.02
--- Each 2- or 4-piece bonus counts as this share of everything worn.
-local SET_BONUS = 0.05
+-- A set bonus is worth wearing each piece of it this many item levels lower.
+local TWO_PIECE_LEVELS, FOUR_PIECE_LEVELS = 12.5, 17.5
+-- How much an item's score grows per item level. Measured on the same items at two item levels.
+local GROWTH_PER_LEVEL = 0.0072
+local TIER_SLOTS = { 1, 3, 5, 7, 10 }
 -- Wearing another armour type loses 5% primary stat overall, which is about half of one slot.
 local OFF_TYPE = 0.6
 -- At max level a trinket must lead by this many item levels to be an obvious upgrade.
@@ -42,12 +45,29 @@ local function clash(a, b)
     return a.itemID == b.itemID and (a.unique or b.unique)
 end
 
--- An option is one way to fill a group of slots: { score, [slot] = item }.
 local function baseScore(item, context)
     local score = ns.Score.Item(item, context.weights)
     return item.offType and score * OFF_TYPE or score
 end
 
+-- How many set bonuses this many pieces give.
+local function bonuses(count)
+    return count >= 4 and 2 or count >= 2 and 1 or 0
+end
+
+-- The score each number of bonuses adds, based on the gear worn in tier slots.
+local function setValues(worn, context)
+    local total, count = 0, 0
+    for _, slot in ipairs(TIER_SLOTS) do
+        if worn[slot] then
+            total, count = total + baseScore(worn[slot], context), count + 1
+        end
+    end
+    local perLevel = count > 0 and total / count * GROWTH_PER_LEVEL or 0
+    return { [0] = 0, 2 * TWO_PIECE_LEVELS * perLevel, 4 * FOUR_PIECE_LEVELS * perLevel }
+end
+
+-- An option is one way to fill a group of slots: { score, [slot] = item }.
 local function bonus(item, slot)
     return item.worn == slot and KEEP_WORN or 1
 end
@@ -207,8 +227,7 @@ local function combine(groups, context)
     for _, state in pairs(states) do
         for key, count in pairs(state.counts) do
             if key:find("^set") then
-                local bonuses = (count >= 2 and 1 or 0) + (count >= 4 and 1 or 0)
-                state.score = state.score + bonuses * context.setValue
+                state.score = state.score + context.setValues[bonuses(count)]
             end
         end
         if not best or state.score > best.score then
@@ -316,8 +335,22 @@ local function trinkets(items, context, chosen, suggestions)
     end
 end
 
+-- Why an item was picked when that is not obvious from its item level, or nil.
+local function reasonFor(item, old, counts, wornCounts, context)
+    if not old then
+        return nil
+    end
+    local weaker = baseScore(item, context) < baseScore(old, context)
+    local setBonuses = item.setID and context.sets[item.setID] and bonuses(counts[item.setID]) or 0
+    if weaker and setBonuses > 0 then
+        return setBonuses > bonuses(wornCounts[item.setID] or 0) and "addsSet" or "keepsSet"
+    elseif item.itemLevel < old.itemLevel then
+        return weaker and "overall" or "stats"
+    end
+end
+
 -- context: specID, primary, weights, maxLevel, tank, bestInSlot and trinketRank (both by itemID).
--- Returns { changes = { { slot, item, old } }, suggestions = { { item, old } }, brokenSets }.
+-- Returns { changes = { { slot, item, old, reason } }, suggestions = { { item, old } }, brokenSets }.
 function Optimize.Plan(items, context)
     local worn = {}
     for _, item in ipairs(items) do
@@ -328,11 +361,7 @@ function Optimize.Plan(items, context)
     context.worn = worn
     local wornCounts
     context.sets, wornCounts = valuedSets(items, worn, context)
-    local total = 0
-    for _, item in pairs(worn) do
-        total = total + baseScore(item, context)
-    end
-    context.setValue = total * SET_BONUS
+    context.setValues = setValues(worn, context)
 
     local groups, suggestions = {}, {}
     singleGroups(items, context, groups)
@@ -351,10 +380,13 @@ function Optimize.Plan(items, context)
             counts[item.setID] = (counts[item.setID] or 0) + 1
         end
     end
+    for _, change in ipairs(changes) do
+        change.reason = reasonFor(change.item, change.old, counts, wornCounts, context)
+    end
     local brokenSets = {}
     for setID, count in pairs(wornCounts) do
         local now = counts[setID] or 0
-        if (count >= 4 and now < 4) or (count >= 2 and now < 2) then
+        if bonuses(now) < bonuses(count) then
             brokenSets[#brokenSets + 1] = setID
         end
     end

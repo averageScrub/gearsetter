@@ -8,8 +8,13 @@ button:SetText("Equip")
 -- The middle of the space between the weapon slots and the panel's right edge.
 button:SetPoint("CENTER", CharacterSecondaryHandSlot, "RIGHT", 62, -14)
 
-button:SetScript("OnClick", function()
-    ns.Recommend.Equip()
+button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+button:SetScript("OnClick", function(_, mouseButton)
+    if mouseButton == "RightButton" then
+        ns.PlanWindow.Toggle()
+    else
+        ns.Recommend.Equip()
+    end
 end)
 button:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")

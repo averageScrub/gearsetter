@@ -3,10 +3,10 @@ max_line_length = 120
 files["Gearsetter/Data"] = { max_line_length = false }
 files["tests"] = {
     std = "+busted",
-    read_globals = { "SlashCmdList", "ItemLocation", "EquipPendingItem", "CancelPendingEquip" },
+    read_globals = { "SlashCmdList", "GameTooltip", "ItemLocation", "EquipPendingItem", "CancelPendingEquip" },
 }
 
-globals = { "GearsetterDB", "SLASH_GEARSETTER1", "SlashCmdList" }
+globals = { "GearsetterDB", "SLASH_GEARSETTER1", "SlashCmdList", "UISpecialFrames" }
 
 -- WoW API. Add names here as they are used, so typos are caught.
 read_globals = {
@@ -25,6 +25,7 @@ read_globals = {
     "GameTooltip",
     "GetCursorInfo",
     "GetInventoryItemLink",
+    "HandleModifiedItemClick",
     "InCombatLockdown",
     "IsItemPreferredArmorType",
     "ItemLocation",

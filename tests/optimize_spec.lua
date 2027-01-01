@@ -95,9 +95,10 @@ describe("rings", function()
         local a = item("INVTYPE_FINGER", 280, { mastery = 200 }, { worn = 11 })
         local b = item("INVTYPE_FINGER", 280, { haste = 210 }, { worn = 12 })
         local new = item("INVTYPE_FINGER", 276, { haste = 200 })
-        local slots = plan({ a, b, new })
+        local slots, result = plan({ a, b, new })
         assert.equal(new, slots[11])
         assert.is_nil(slots[12])
+        assert.equal("stats", result.changes[1].reason)
     end)
 
     it("never pairs two of the same unique ring, and replaces the worn copy", function()
@@ -150,6 +151,50 @@ describe("limits and sets", function()
         assert.same({ 9 }, result.brokenSets)
     end)
 
+    -- Wears this many pieces of a set, with a non-set item this much higher in each of those slots.
+    local function upgrades(pieces, lead)
+        local slots =
+            { { "INVTYPE_HEAD", 1 }, { "INVTYPE_CHEST", 5 }, { "INVTYPE_LEGS", 7 }, { "INVTYPE_HAND", 10 } }
+        local items = {}
+        for i = 1, pieces do
+            local loc, slot = slots[i][1], slots[i][2]
+            local better = 1.0072 ^ lead
+            items[#items + 1] = item(loc, 270, { agi = 100, haste = 150 }, { worn = slot, setID = 9 })
+            items[#items + 1] = item(loc, 270 + lead, { agi = 100 * better, haste = 150 * better })
+        end
+        return #select(2, plan(items)).changes
+    end
+
+    it("trades a 2-piece bonus for about 15 item levels on both slots", function()
+        assert.equal(0, upgrades(2, 10))
+        assert.equal(2, upgrades(2, 20))
+    end)
+
+    it("trades a 4-piece bonus for about 20 item levels on all four slots", function()
+        assert.equal(0, upgrades(4, 15))
+        assert.equal(4, upgrades(4, 25))
+    end)
+
+    it("says when a weaker item was picked to keep a bonus", function()
+        -- From a real Windwalker: the chest was part of the set, and its upgrade is not.
+        local items = {
+            item("INVTYPE_HEAD", 250, { agi = 90, haste = 60 }, { worn = 1, setID = 9 }),
+            item("INVTYPE_CHEST", 250, { agi = 90, haste = 60 }, { worn = 5, setID = 9 }),
+            item("INVTYPE_SHOULDER", 256, { agi = 68, mastery = 90 }, { worn = 3 }),
+            item("INVTYPE_LEGS", 305, { agi = 144, haste = 170 }, { worn = 7 }),
+            item("INVTYPE_CHEST", 311, { agi = 152, mastery = 126 }),
+            item("INVTYPE_SHOULDER", 237, { agi = 57, mastery = 80 }, { setID = 9 }),
+        }
+        local _, result = plan(items)
+        assert.equal(2, #result.changes)
+        assert.equal("keepsSet", result.changes[1].reason)
+        assert.is_nil(result.changes[2].reason)
+        assert.same({}, result.brokenSets)
+        -- Without the set, the higher item level wins.
+        items[6].setID = nil
+        assert.equal(1, #select(2, plan(items)).changes)
+    end)
+
     it("completes the current tier set, but not some other set", function()
         local items = {
             item("INVTYPE_HEAD", 280, { agi = 100 }, { worn = 1 }),
@@ -158,7 +203,9 @@ describe("limits and sets", function()
             item("INVTYPE_LEGS", 280, { agi = 99 }, { setID = 9 }),
         }
         assert.equal(0, #select(2, plan(items)).changes)
-        assert.equal(2, #select(2, plan(items, { bestInSlot = { [5000] = true } })).changes)
+        local _, result = plan(items, { bestInSlot = { [5000] = true } })
+        assert.equal(2, #result.changes)
+        assert.equal("addsSet", result.changes[1].reason)
     end)
 end)
 

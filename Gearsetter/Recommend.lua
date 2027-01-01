@@ -30,7 +30,7 @@ local SLOT_NAMES = {
     SECONDARYHANDSLOT,
 }
 
--- Binds the player turned down. Not asked about again until the next login or /reload.
+-- Binds the player turned down. Only the plan window asks about them again before a /reload.
 local declined = {}
 -- The equip run in progress, or nil.
 local run
@@ -57,8 +57,7 @@ local function context()
     local specID, subTreeID = ns.PlayerSpec()
     local spec = ns.specs[specID]
     if not spec then
-        ns.Print("No guide for this character yet. Choose a specialization first.")
-        return nil
+        return nil, "No guide for this character yet. Choose a specialization first."
     end
     local index = C_SpecializationInfo.GetSpecialization()
     local primary = PRIMARY[select(6, C_SpecializationInfo.GetSpecializationInfo(index))] or "Intellect"
@@ -74,16 +73,15 @@ local function context()
     }
 end
 
--- skip(item) leaves an item out. Returns nil, after telling the player why, if there is no plan.
+-- skip(item) leaves an item out. Returns nil and a reason if there is no plan.
 local function plan(skip)
-    local settings = context()
+    local settings, reason = context()
     if not settings then
-        return nil
+        return nil, reason
     end
     local items, complete = ns.Gear.Collect(settings.specID)
     if not complete then
-        ns.Print("The game is still loading some of your items. Try again in a moment.")
-        return nil
+        return nil, "The game is still loading some of your items. Try again in a moment."
     end
     local kept = {}
     for _, item in ipairs(items) do
@@ -98,25 +96,32 @@ local function describe(item)
     return ("%s (%d)"):format(item.link, item.itemLevel)
 end
 
+-- Short enough for the plan window's last column.
+local REASONS = {
+    addsSet = "Adds set bonus",
+    keepsSet = "Keeps set bonus",
+    overall = "Better overall",
+    stats = "Better stats",
+}
+
 local function describeChange(change)
     local text = ("%s: %s"):format(SLOT_NAMES[change.slot], describe(change.item))
     if change.old then
         text = text .. " replaces " .. describe(change.old)
-        if change.item.itemLevel < change.old.itemLevel then
-            text = text .. ", for better stats"
+        if change.reason then
+            text = ("%s (%s)"):format(text, REASONS[change.reason]:lower())
         end
     end
     return text
 end
 
-local function printNotes(result)
-    for _, setID in ipairs(result.brokenSets) do
-        ns.Print(
-            ("This ends a %s set bonus. The new gear looks better anyway."):format(
-                C_Item.GetItemSetInfo(setID)
-            )
-        )
-    end
+local function setNote(setID)
+    return ("This ends a %s set bonus. The new gear looks better anyway."):format(
+        C_Item.GetItemSetInfo(setID)
+    )
+end
+
+local function printSuggestions(result)
     for _, suggestion in ipairs(result.suggestions) do
         ns.Print(
             ("Worth a look: your guide ranks %s above %s."):format(
@@ -127,22 +132,32 @@ local function printNotes(result)
     end
 end
 
-function Recommend.ShowPlan()
-    local result = plan(function()
+-- What the plan window shows. Returns nil and a reason if there is no plan yet, otherwise
+--   changes, suggestions   lists of { slotName, item, old, note }
+--   notes                  lines of text
+function Recommend.Preview()
+    local result, reason = plan(function()
         return false
     end)
     if not result then
-        return
+        return nil, reason
     end
-    for _, change in ipairs(result.changes) do
-        ns.Print(
-            describeChange(change) .. (change.item.binds and ". You would be asked before it binds" or "")
-        )
+    local preview = { changes = {}, suggestions = {}, notes = {} }
+    for i, change in ipairs(result.changes) do
+        preview.changes[i] = {
+            slotName = SLOT_NAMES[change.slot],
+            item = change.item,
+            old = change.old,
+            note = change.item.binds and "Asks to bind" or REASONS[change.reason],
+        }
     end
-    if #result.changes == 0 then
-        ns.Print("You are already wearing the best gear you have.")
+    for i, suggestion in ipairs(result.suggestions) do
+        preview.suggestions[i] = { slotName = TRINKET0SLOT, item = suggestion.item, old = suggestion.old }
     end
-    printNotes(result)
+    for i, setID in ipairs(result.brokenSets) do
+        preview.notes[i] = setNote(setID)
+    end
+    return preview
 end
 
 local function failures(item)
@@ -152,12 +167,13 @@ end
 -- The next change to make. Gear that is already bound comes first, so a player who turns down
 -- every bind still ends up in their best bound gear.
 local function nextChange()
-    local result
+    local result, reason
     for _, allowBinds in ipairs({ false, true }) do
-        result = plan(function(item)
+        result, reason = plan(function(item)
             return declined[item.link] or failures(item) >= MAX_FAILURES or (item.binds and not allowBinds)
         end)
         if not result then
+            ns.Print(reason)
             return nil, nil
         end
         -- Ask about binds before anything that only makes sense alongside them, and leave items
@@ -192,7 +208,7 @@ local function stop(result)
         else
             ns.Print("You are already wearing the best gear you have.")
         end
-        printNotes(result)
+        printSuggestions(result)
     end
     run = nil
 end
@@ -207,7 +223,7 @@ function step()
     for _, setID in ipairs(result.brokenSets) do
         if not run.warned[setID] then
             run.warned[setID] = true
-            printNotes({ brokenSets = { setID }, suggestions = {} })
+            ns.Print(setNote(setID))
         end
     end
     local item = change.item
@@ -218,7 +234,9 @@ function step()
         elseif outcome == "cancelled" then
             declined[item.link] = true
             ns.Print(
-                "Kept " .. item.link .. " in your bags. You won't be asked again until you log in or /reload."
+                "Kept "
+                    .. item.link
+                    .. " in your bags. To be asked again, equip from the /gearsetter plan window."
             )
         else
             run.failed[item.link] = failures(item) + 1
@@ -230,10 +248,14 @@ function step()
     end
 end
 
-function Recommend.Equip()
+-- askAgain: also ask about binds the player turned down earlier.
+function Recommend.Equip(askAgain)
     if run then
         ns.Print("Still working on it. If the game is asking about an item, answer that first.")
         return
+    end
+    if askAgain then
+        declined = {}
     end
     run = { failed = {}, warned = {}, changed = 0, steps = 0 }
     step()

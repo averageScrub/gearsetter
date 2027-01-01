@@ -30,4 +30,5 @@ Main.lua
 Gear.lua
 Equip.lua
 Recommend.lua
+UI\PlanWindow.lua
 UI\EquipButton.lua

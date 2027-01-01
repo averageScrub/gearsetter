@@ -32,8 +32,8 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
 
-Plan window, in its own PR: shows what `/gearsetter plan` prints, with item names that show their
-tooltips on mouseover.
+Plan window (`UI/PlanWindow.lua`): one row per change, worn item on the left (blank if the slot is empty)
+and its replacement on the right, with tooltips on mouseover. Its Equip button also asks again about binds the player turned down.
 
 GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
 
@@ -49,7 +49,8 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
 6. Split out items that would bind. `isBound` from `GetContainerItemInfo` is not enough:
    warbound-until-equipped items report `isBound = true` [confirmed]. Use `Equip.WouldBind`.
 7. Equip the already-bound items, then ask about binding ones one at a time through the game's own
-   popup. Never auto-accept a bind. A declined item is not asked about again until /reload.
+   popup. Never auto-accept a bind. A declined item is not asked about again
+   until /reload, unless the player equips from the plan window.
 8. Report what changed, what was skipped and why.
 
 `C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in
@@ -96,8 +97,8 @@ Rules, all in `Core/` with their numbers at the top of each file:
 - Weapons: whole setups are compared, using each spec's allowed setups in `Core/Weapons.lua`. At
   equal item level a two-hander and a pair count as even. An unsuitable setup is only used when
   there is nothing else.
-- Tier sets: each 2- or 4-piece bonus is worth 5% of everything worn. That covers active bonuses,
-  and at max level the spec's current tier set. Ending a bonus is always announced.
+- Tier sets: a 2-piece bonus is worth 12.5 item levels on each of its 2 slots, and a 4-piece 17.5 on
+  each of its 4. That covers active bonuses, and at max level the spec's current tier set. Ending a bonus is always announced.
 - Crafted embellishments and other limited categories: respect the limit.
 - Armour type: another type than the class's own counts for 60%, since it loses the 5% bonus.
 - Trinkets while levelling: take the higher item level.
