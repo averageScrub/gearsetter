@@ -90,7 +90,7 @@ describe("addon", function()
             end,
             EquipCursorItem = function()
                 if game.combat then
-                    return
+                    error("blocked by the game")
                 elseif game.bound and not game.warbound then
                     game.worn, game.bag, game.cursor = game.cursor, game.worn, nil
                     fire("PLAYER_EQUIPMENT_CHANGED", 1)
@@ -240,12 +240,16 @@ describe("addon", function()
         assert.matches("Swapped and restored", output(), 1, true)
     end)
 
-    it("swap leaves gear and cursor alone when the game refuses", function()
+    it("refuses to equip in combat without calling the blocked function", function()
         game.combat = true
         slash("test swap")
         runTimers()
         assert.equal(OLD, game.worn)
         assert.is_nil(game.cursor)
+        assert.matches("Can't change gear in combat", output(), 1, true)
+        for _, entry in ipairs(GearsetterProbeDB.runs[1].entries) do
+            assert.not_equal("error", entry.kind)
+        end
     end)
 
     it("swap never touches an unbound item", function()

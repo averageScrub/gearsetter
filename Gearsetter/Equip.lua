@@ -24,6 +24,11 @@ end
 
 -- Starts equipping a bag item into an inventory slot. Returns false if it could not start.
 function Equip.FromBag(bag, slot, target)
+    -- The game blocks addons from equipping anything in combat, and shows an error if they try.
+    if InCombatLockdown() then
+        ns.Print("Can't change gear in combat. Try again when the fight is over.")
+        return false
+    end
     if pending and pending.popup and StaticPopup_Visible(pending.popup) then
         ns.Print("Answer the question about " .. pending.link .. " first.")
         return false

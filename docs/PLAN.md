@@ -56,19 +56,20 @@ Two sibling events cover items that are still refundable or tradeable:
 answers all three with `EquipPendingItem(slot)` or `CancelPendingEquip(slot)` [source].
 Warbound-until-equipped items are found with `C_Item.IsBoundToAccountUntilEquip(itemLocation)`
 [source] and need the same confirmation.
-Out of combat, no key press or click is needed [confirmed]. Behaviour in combat is not recorded
-yet [test]. Equip by bag position (pickup, then `EquipCursorItem(slot)`), which works [confirmed]
+Out of combat, no key press or click is needed [confirmed]. In combat the game blocks addons from
+calling `EquipCursorItem` and shows the player an error [confirmed], so check first. Equip by bag position (pickup, then `EquipCursorItem(slot)`), which works [confirmed]
 and tells apart two copies of one item.
 
 The slot in the bind events is an index for the pending equip (0 when tested on gloves), not an
 inventory slot [confirmed]. Blizzard's popup does not name the item, and Cancel leaves it on the
-cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back on Cancel [test].
+cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back on Cancel [confirmed].
 
 ## Choosing gear
 
 `C_Item.GetItemStats(link)` gives stats per item, with the primary stat already matched to the
-current spec on items that adapt [confirmed]. Whether it includes gems and enchants is unknown, as
-no scanned item had any [test]; the aim is to compare base items so an enchanted old item is not favoured.
+current spec on items that adapt [confirmed]. It leaves out gems and enchants
+[confirmed], so an enchanted old item is not favoured. Sockets show as `EMPTY_SOCKET_PRISMATIC`,
+filled or not [confirmed].
 
 Score = sum of stat amount x weight. Guides give an order, not weights, so weights are a house rule:
 primary stat highest, then secondaries stepping down by rank, with equal weights for ties. Exact
