@@ -30,9 +30,9 @@ function Guide.DefaultPriority(spec, subTreeID)
 end
 
 -- "Haste (until 25%) > Mastery >= Versatility"
-function Guide.FormatPriority(entry)
+function Guide.FormatPriority(priority)
     local parts = {}
-    for _, step in ipairs(entry.priority) do
+    for _, step in ipairs(priority) do
         local limit = step["until"]
         local suffix = limit
             and (" (until %d%s)"):format(limit.value, limit.unit == "percent" and "%" or " rating")

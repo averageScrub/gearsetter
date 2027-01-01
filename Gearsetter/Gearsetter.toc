@@ -23,6 +23,7 @@ Data\Warlock.lua
 Data\Warrior.lua
 
 Core\Guide.lua
+Core\Priorities.lua
 Core\Score.lua
 Core\Weapons.lua
 Core\Optimize.lua
@@ -30,5 +31,7 @@ Main.lua
 Gear.lua
 Equip.lua
 Recommend.lua
-UI\PlanWindow.lua
+UI\Window.lua
+UI\GearPage.lua
+UI\StatsPage.lua
 UI\EquipButton.lua

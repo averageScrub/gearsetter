@@ -11,7 +11,7 @@ button:SetPoint("CENTER", CharacterSecondaryHandSlot, "RIGHT", 62, -14)
 button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 button:SetScript("OnClick", function(_, mouseButton)
     if mouseButton == "RightButton" then
-        ns.PlanWindow.Toggle()
+        ns.Window.Toggle(ns.GearPage)
     else
         ns.Recommend.Equip()
     end
