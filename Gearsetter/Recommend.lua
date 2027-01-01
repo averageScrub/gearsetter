@@ -75,7 +75,7 @@ local function context()
     }
 end
 
--- skip(item) leaves an item out. Returns nil and a reason if there is no plan.
+-- skip(item) leaves an item out, on top of the blacklist. Returns nil and a reason if there is no plan.
 local function plan(skip)
     local settings, reason = context()
     if not settings then
@@ -87,7 +87,7 @@ local function plan(skip)
     end
     local kept = {}
     for _, item in ipairs(items) do
-        if item.worn or not skip(item) then
+        if item.worn or not (ns.Blacklist.Has(item.itemID) or skip(item)) then
             kept[#kept + 1] = item
         end
     end

@@ -81,6 +81,7 @@ describe("addon", function()
             end
             self.SetScript = function(_, script, handler)
                 scripts[script] = handler
+                self.receivesDrag = self.receivesDrag or script == "OnReceiveDrag"
                 if script == "OnEvent" then
                     table.insert(game.handlers, handler)
                 end
@@ -131,6 +132,9 @@ describe("addon", function()
             self.CreateTexture = self.CreateFontString
             for _, method in ipairs({ "Normal", "Pushed", "Disabled", "Highlight" }) do
                 self["Get" .. method .. "Texture"] = self.CreateFontString
+            end
+            if kind == "ScrollFrame" then
+                self.ScrollBar = frame()
             end
             if kind == "Frame" then
                 self.TitleContainer = { TitleText = frame() }
@@ -303,8 +307,8 @@ describe("addon", function()
                 end,
             },
             C_Item = {
-                IsEquippableItem = function()
-                    return true
+                IsEquippableItem = function(link)
+                    return info(link).equipLoc ~= ""
                 end,
                 IsBoundToAccountUntilEquip = function(location)
                     return info(location.link).warbound or false
@@ -677,6 +681,88 @@ describe("addon", function()
             assert.is_truthy(withText("Choose a spec"))
             choices().Spec269()
             assert.equal("HCMV", order())
+        end)
+    end)
+
+    describe("blacklist", function()
+        local function listed()
+            local found = {}
+            for _, row in ipairs(game.frames) do
+                if rawget(row, "remove") and row.shown then
+                    found[#found + 1] = row
+                end
+            end
+            return found
+        end
+
+        local function dropZone()
+            for _, frame in ipairs(game.frames) do
+                if frame.receivesDrag then
+                    return frame
+                end
+            end
+        end
+
+        local function drag(slot)
+            game.cursor = { link = game.bag[slot], from = slot }
+            dropZone():Run("OnReceiveDrag")
+        end
+
+        before_each(function()
+            game.worn[1] = define("Old", "INVTYPE_HEAD", 200, 50)
+            game.bag[1] = define("Best", "INVTYPE_HEAD", 250, 80)
+            game.bag[2] = define("Second", "INVTYPE_HEAD", 230, 70)
+        end)
+
+        it("takes a dragged item, puts it back in the bag, and never equips it", function()
+            slash("blacklist")
+            drag(1)
+            assert.is_nil(game.cursor)
+            assert.equal("Best", game.bag[1])
+            assert.equal(1, #listed())
+            slash("equip")
+            runTimers()
+            assert.equal("Second", game.worn[1])
+        end)
+
+        it("equips the item again once it is removed from the list", function()
+            slash("blacklist")
+            drag(1)
+            listed()[1].remove:Run("OnClick")
+            assert.same({}, listed())
+            slash("equip")
+            runTimers()
+            assert.equal("Best", game.worn[1])
+        end)
+
+        it("takes an item by right-click on the gear page, and suggests the next best", function()
+            slash("plan")
+            local row
+            for _, frame in ipairs(game.frames) do
+                row = row or rawget(frame, "slot") and frame
+            end
+            row.old:Run("OnClick", "RightButton")
+            assert.same({}, ns.Blacklist.Items())
+            row.new:Run("OnClick", "RightButton")
+            assert.equal("Best", ns.Blacklist.Items()[1].link)
+            assert.equal("Second", row.new.link)
+        end)
+
+        it("leaves a listed item alone while it is worn", function()
+            ns.Blacklist.Add("Old")
+            game.bag = { define("Worse", "INVTYPE_HEAD", 100, 10) }
+            slash("equip")
+            runTimers()
+            assert.equal("Old", game.worn[1])
+        end)
+
+        it("refuses things that cannot be worn, and ignores an empty cursor", function()
+            slash("blacklist")
+            dropZone():Run("OnReceiveDrag")
+            game.bag[3] = define("Potion", "", 1)
+            drag(3)
+            assert.same({}, listed())
+            assert.matches("not something you can wear", output(), 1, true)
         end)
     end)
 

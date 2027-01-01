@@ -6,6 +6,7 @@ ns.Window = Window
 
 local MIN_HEIGHT = 380 -- keeps the tabs still when switching between short pages
 local REFRESH_DELAY = 0.1
+local ITEM_HEIGHT, ICON = 24, 20
 
 local frame = CreateFrame("Frame", "GearsetterFrame", UIParent, "DefaultPanelFlatTemplate")
 frame:Hide()
@@ -84,6 +85,48 @@ function Window.CreateText(parent, font, width)
     text:SetWordWrap(false)
     text:SetWidth(width)
     return text
+end
+
+-- An icon and text that show the item's tooltip on mouseover. Fill it with button:SetItem().
+--   button.hint           optional line to add to the tooltip
+--   button.onRightClick   optional, called with the item's link
+function Window.CreateItem(parent, width)
+    local button = CreateFrame("Button", nil, parent)
+    button:SetSize(width, ITEM_HEIGHT)
+    button.icon = button:CreateTexture(nil, "ARTWORK")
+    button.icon:SetSize(ICON, ICON)
+    button.icon:SetPoint("LEFT")
+    button.text = Window.CreateText(button, "GameFontHighlight", width - ICON - 10)
+    button.text:SetPoint("LEFT", button.icon, "RIGHT", 5, 0)
+    function button:SetItem(itemID, link, text)
+        self.link = link
+        self.icon:SetTexture(C_Item.GetItemIconByID(itemID))
+        self.text:SetText(text)
+    end
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetHyperlink(self.link)
+        if self.hint then
+            GameTooltip:AddLine(self.hint, 0.5, 0.8, 1)
+        end
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    button:SetScript("OnClick", function(self, mouseButton)
+        if mouseButton == "RightButton" then
+            if self.onRightClick then
+                GameTooltip:Hide()
+                self.onRightClick(self.link)
+            end
+        else
+            -- Shift-click links the item in chat and Ctrl-click tries it on, as in the bags.
+            HandleModifiedItemClick(self.link)
+        end
+    end)
+    return button
 end
 
 frame:SetScript("OnHide", function()

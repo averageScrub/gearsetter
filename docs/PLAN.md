@@ -1,6 +1,6 @@
 # Gearsetter plan
 
-Status: scoring, equip command, button, and the Gear and Stats pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
+Status: scoring, equip command, button, and the Gear, Stats and Blacklist pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
 2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
@@ -48,7 +48,11 @@ round minimap, so no library is bundled.
 
 For the design pass: split class and spec into two menus, so a player's other specs are one click away.
 
-Still to come: Blacklist, BiS and Credits pages.
+Blacklist page (`UI/BlacklistPage.lua`): drag an item in, or right-click a replacement on the Gear page.
+Kept for the whole account and by item ID, so every version of the item counts. Gear already worn
+is left alone.
+
+Still to come: BiS and Credits pages.
 
 ## Equip flow
 
@@ -123,7 +127,7 @@ Rules, all in `Core/` with their numbers at the top of each file:
 - Small gains: a change must beat the worn item by 2%.
 
 Not handled yet: diminishing returns, thresholds such as "Haste until 25%" (the stat keeps its first
-place), Shadow Priest's rating ranges, the value of sockets, and the blacklist.
+place), Shadow Priest's rating ranges, and the value of sockets.
 
 ## Guide data
 
