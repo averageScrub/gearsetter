@@ -140,8 +140,12 @@ describe("addon", function()
             CursorHasItem = function()
                 return game.cursor ~= nil
             end,
+            -- Dropping an item the game is asking about cancels its pending equip again.
             ClearCursor = function()
-                game.cursor = nil
+                if game.cursor then
+                    game.cursor = nil
+                    CancelPendingEquip(0)
+                end
             end,
             GetCursorInfo = function()
                 if game.cursor then

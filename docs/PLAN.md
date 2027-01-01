@@ -1,6 +1,6 @@
 # Gearsetter plan
 
-Status: scoring, equip command and button built, waiting for a first in-game run. API facts marked [wiki] were read on warcraft.wiki.gg, and
+Status: scoring, equip command and button built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
 2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
@@ -31,6 +31,9 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 | Item tooltips, bag overlays | Later, optional | Bag addons vary, so not in v1 |
 
 Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
+
+Plan window, in its own PR: shows what `/gearsetter plan` prints, with item names that show their
+tooltips on mouseover.
 
 GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
 

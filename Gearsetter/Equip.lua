@@ -27,25 +27,25 @@ function Equip.WouldBind(bag, slot, info)
 end
 
 local function finish(result)
+    -- Forget the item first: ClearCursor makes the game call CancelPendingEquip again.
     local done = pending
     pending = nil
     tooltip:Hide()
-    done.onDone(result)
-end
-
--- Puts the item back in the bags, unless the player has since picked up something else.
-local function clearCursor(link)
-    local kind, _, held = GetCursorInfo()
-    if kind == "item" and held == link then
-        ClearCursor()
+    if result ~= "equipped" then
+        -- The game leaves the item on the cursor. Put it back, unless the player has since picked
+        -- up something else.
+        local kind, _, held = GetCursorInfo()
+        if kind == "item" and held == done.link then
+            ClearCursor()
+        end
     end
+    done.onDone(result)
 end
 
 local function startTimeout()
     local waitingFor = pending
     C_Timer.After(TIMEOUT, function()
         if pending == waitingFor and not pending.popup then
-            clearCursor(pending.link)
             finish("failed")
         end
     end)
@@ -122,12 +122,9 @@ end)
 -- The popup calls this on Cancel, on Escape, and again whenever it closes. After OK, the hook
 -- above has already cleared pending.popup, so that last call does nothing here.
 hooksecurefunc("CancelPendingEquip", function()
-    if not pending or not pending.popup then
-        return
+    if pending and pending.popup then
+        finish("cancelled")
     end
-    -- The game leaves the item on the cursor.
-    clearCursor(pending.link)
-    finish("cancelled")
 end)
 
 local events = CreateFrame("Frame")
