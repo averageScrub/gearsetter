@@ -1,6 +1,6 @@
 # Gearsetter plan
 
-Status: scoring, equip command, button, and the Gear, Stats and Blacklist pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
+Status: scoring, equip command, button, and all the GUI pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
 2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
@@ -52,7 +52,12 @@ Blacklist page (`UI/BlacklistPage.lua`): drag an item in, or right-click a repla
 Kept for the whole account and by item ID, so every version of the item counts. Gear already worn
 is left alone.
 
-Still to come: BiS and Credits pages.
+Best in Slot page (`UI/BisPage.lua`): a spec's lists and trinket tiers, with sources and a tick on items
+the player has. For looking only.
+
+Credits page (`UI/CreditsPage.lua`): every spec's writers, with guide links in a box to copy from.
+
+New files need a full game restart. Edits to existing ones only need `/reload`.
 
 ## Equip flow
 

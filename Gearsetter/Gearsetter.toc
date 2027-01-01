@@ -36,7 +36,10 @@ Blacklist.lua
 Recommend.lua
 UI\Window.lua
 UI\GearPage.lua
+UI\SpecMenu.lua
 UI\StatsPage.lua
+UI\BisPage.lua
 UI\BlacklistPage.lua
+UI\CreditsPage.lua
 UI\EquipButton.lua
 UI\MinimapButton.lua

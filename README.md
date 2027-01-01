@@ -11,7 +11,9 @@ sim, and it never sells or destroys anything.
 | `/gearsetter equip` | Wears the best gear from your bags. Use this as a macro on any character. The Equip button on the character panel does the same |
 | `/gearsetter plan` | Opens a window showing what that would change. Right-clicking the Equip button opens it too |
 | `/gearsetter stats` | Opens the same window on your stat priorities, where you can reorder them or pick another of the guide's lists |
+| `/gearsetter bis` | Opens the same window on a spec's best in slot lists and trinket tiers |
 | `/gearsetter blacklist` | Opens the same window on the items to never equip. Drag items in, or right-click one on the Gear tab |
+| `/gearsetter credits` | Opens the same window on the guide writers, with links to copy |
 | `/gearsetter minimap` | Shows or hides the minimap button. Left-click it to open the window, right-click to equip, drag to move |
 | `/gearsetter` | Shows your spec's stat priority |
 

@@ -51,13 +51,19 @@ SlashCmdList.GEARSETTER = function(message)
         ns.Window.Toggle(ns.StatsPage)
     elseif command == "blacklist" then
         ns.Window.Toggle(ns.BlacklistPage)
+    elseif command == "bis" then
+        ns.Window.Toggle(ns.BisPage)
+    elseif command == "credits" then
+        ns.Window.Toggle(ns.CreditsPage)
     elseif command == "minimap" then
         ns.MinimapButton.Toggle()
     else
         ns.Print("/gearsetter equip: wear the best gear from your bags")
         ns.Print("/gearsetter plan: show what that would change, without changing it")
         ns.Print("/gearsetter stats: choose or reorder your stat priorities")
+        ns.Print("/gearsetter bis: look at best in slot lists and trinket tiers")
         ns.Print("/gearsetter blacklist: choose items to never equip")
+        ns.Print("/gearsetter credits: see who wrote the guides, with links")
         ns.Print("/gearsetter minimap: show or hide the minimap button")
         ns.Print("/gearsetter: show your spec's stat priority")
     end

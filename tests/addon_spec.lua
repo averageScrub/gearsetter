@@ -317,10 +317,13 @@ describe("addon", function()
                     return info(link).id, "", "", info(link).equipLoc, 0, 4, 2
                 end,
                 GetItemInfo = function(link)
-                    if info(link).loading then
+                    if not info(link) or info(link).loading then
                         return nil
                     end
                     return link, link, 4, 1, info(link).minLevel or 1
+                end,
+                GetItemCount = function(itemID)
+                    return itemID == game.owned and 1 or 0
                 end,
                 GetItemUniquenessByID = function()
                     return false
@@ -681,6 +684,101 @@ describe("addon", function()
             assert.is_truthy(withText("Choose a spec"))
             choices().Spec269()
             assert.equal("HCMV", order())
+        end)
+    end)
+
+    describe("best in slot and credits pages", function()
+        local function shownRows(field)
+            local found = {}
+            for _, row in ipairs(game.frames) do
+                if rawget(row, field) and row.shown then
+                    found[#found + 1] = row
+                end
+            end
+            return found
+        end
+
+        local function pick(name)
+            local root = {}
+            root.CreateButton = function()
+                return root
+            end
+            root.CreateRadio = function(_, text, _, choose, data)
+                if text == name then
+                    choose(data)
+                end
+            end
+            for _, frame in ipairs(game.frames) do
+                if rawget(frame, "build") then
+                    frame.build(frame, root)
+                end
+            end
+        end
+
+        it("opens every list of every spec", function()
+            slash("bis")
+            for specID, spec in pairs(ns.specs) do
+                pick("Spec" .. specID)
+                assert.equal(#spec.bis[1].items, #shownRows("mark"))
+                assert.equal(spec.bis[1].items[1].name, shownRows("mark")[1].item.text.text)
+            end
+        end)
+
+        it("ticks items the player has, and links the guide's version of an item", function()
+            local first = ns.specs[269].bis[1].items[1]
+            game.owned = first.id
+            slash("bis")
+            local rows = shownRows("mark")
+            assert.is_true(rows[1].mark.shown)
+            assert.is_false(rows[2].mark.shown)
+            local bonuses = ":" .. #first.bonusIDs .. ":" .. table.concat(first.bonusIDs, ":")
+            assert.equal("item:" .. first.id .. ":0:0:0:0:0:0:0:90:269:0:0" .. bonuses, rows[1].item.link)
+        end)
+
+        it("shows trinket tiers, and the list for the player's own hero tree", function()
+            slash("bis")
+            pick("Trinket tiers")
+            assert.matches("Tier", shownRows("mark")[1].label.text)
+            slash("bis")
+            game.frames.GearsetterFrame:Run("OnHide")
+            game.specID = 256
+            for _, tree in ipairs(ns.specs[256].heroTrees) do
+                game.heroTree = tree.subTreeID
+                slash("bis")
+                local found = false
+                for _, frame in ipairs(game.frames) do
+                    found = found or rawget(frame, "text") == tree.name .. ": Overall"
+                end
+                assert.is_true(found)
+                slash("bis")
+            end
+        end)
+
+        it("keeps the chosen spec when changing tabs", function()
+            slash("stats")
+            pick("Spec268")
+            slash("bis")
+            assert.equal(ns.specs[268].bis[1].items[1].name, shownRows("mark")[1].item.text.text)
+        end)
+
+        it("credits all 40 specs, and puts a guide's link in the box", function()
+            slash("credits")
+            local rows, box = shownRows("writers"), nil
+            assert.equal(40, #rows)
+            for _, frame in ipairs(game.frames) do
+                if rawget(frame, "text") == "https://www.icy-veins.com/wow/" then
+                    box = frame
+                end
+            end
+            for _, row in ipairs(rows) do
+                assert.is_true(#row.writers.text > 0)
+                row.gear:Run("OnClick")
+                assert.matches("^https://www%.icy%-veins%.com/wow/.+gear", box.text)
+            end
+            local link = box.text
+            box.text = "typed over"
+            box:Run("OnTextChanged", true)
+            assert.equal(link, box.text)
         end)
     end)
 

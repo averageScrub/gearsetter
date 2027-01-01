@@ -7,6 +7,7 @@ ns.Window = Window
 local MIN_HEIGHT = 380 -- keeps the tabs still when switching between short pages
 local REFRESH_DELAY = 0.1
 local ITEM_HEIGHT, ICON = 24, 20
+local SCROLL_BAR = 24
 
 local frame = CreateFrame("Frame", "GearsetterFrame", UIParent, "DefaultPanelFlatTemplate")
 frame:Hide()
@@ -127,6 +128,43 @@ function Window.CreateItem(parent, width)
         end
     end)
     return button
+end
+
+-- A scrolling list as wide as the window.
+--   createRow(row, width)    adds what a row shows, once per row
+--   list:Fill(entries, fill) shows one row per entry, calling fill(row, entry)
+function Window.CreateList(parent, height, rowHeight, createRow)
+    local width = Window.WIDTH - 2 * Window.MARGIN - SCROLL_BAR
+    local list = CreateFrame("ScrollFrame", nil, parent, "ScrollFrameTemplate")
+    list:SetSize(width, height)
+    list.ScrollBar:SetHideIfUnscrollable(true)
+    local content = CreateFrame("Frame", nil, list)
+    content:SetSize(width, 1)
+    list:SetScrollChild(content)
+
+    local rows = {} -- reused, since frames cannot be deleted
+    function list.Fill(_, entries, fill)
+        for index, entry in ipairs(entries) do
+            local row = rows[index]
+            if not row then
+                row = CreateFrame("Frame", nil, content)
+                row:SetSize(width, rowHeight)
+                row:SetPoint("TOPLEFT", 0, -(index - 1) * rowHeight)
+                createRow(row, width)
+                rows[index] = row
+            end
+            fill(row, entry)
+            row:Show()
+        end
+        for index = #entries + 1, #rows do
+            rows[index]:Hide()
+        end
+        content:SetHeight(math.max(1, #entries * rowHeight))
+    end
+    function list.ScrollToTop()
+        list:SetVerticalScroll(0)
+    end
+    return list
 end
 
 frame:SetScript("OnHide", function()
