@@ -1,9 +1,12 @@
 std = "lua51"
 max_line_length = 120
 files["Gearsetter/Data"] = { max_line_length = false }
-files["tests"] = { std = "+busted", read_globals = { "SlashCmdList", "GearsetterProbeDB", "EquipPendingItem", "CancelPendingEquip" } }
+files["tests"] = {
+    std = "+busted",
+    read_globals = { "SlashCmdList", "ItemLocation", "EquipPendingItem", "CancelPendingEquip" },
+}
 
-globals = { "GearsetterDB", "GearsetterProbeDB", "SLASH_GEARSETTER1", "SlashCmdList" }
+globals = { "GearsetterDB", "SLASH_GEARSETTER1", "SlashCmdList" }
 
 -- WoW API. Add names here as they are used, so typos are caught.
 read_globals = {
@@ -18,18 +21,38 @@ read_globals = {
     "CreateFrame",
     "CursorHasItem",
     "EquipCursorItem",
-    "GetBuildInfo",
+    "GameRulesUtil",
+    "GameTooltip",
     "GetCursorInfo",
     "GetInventoryItemLink",
-    "GetTime",
     "InCombatLockdown",
+    "IsItemPreferredArmorType",
     "ItemLocation",
+    "LE_UNIT_STAT_AGILITY",
+    "LE_UNIT_STAT_STRENGTH",
     "PaperDollFrame",
     "PaperDollItemsFrame",
     "StaticPopup_Visible",
     "UIParent",
-    "UnitClass",
     "UnitLevel",
-    "date",
     "hooksecurefunc",
+    "strtrim",
+    "tContains",
+    -- Slot names, already translated by the game.
+    "BACKSLOT",
+    "CHESTSLOT",
+    "FEETSLOT",
+    "FINGER0SLOT",
+    "FINGER1SLOT",
+    "HANDSSLOT",
+    "HEADSLOT",
+    "LEGSSLOT",
+    "MAINHANDSLOT",
+    "NECKSLOT",
+    "SECONDARYHANDSLOT",
+    "SHOULDERSLOT",
+    "TRINKET0SLOT",
+    "TRINKET1SLOT",
+    "WAISTSLOT",
+    "WRISTSLOT",
 }

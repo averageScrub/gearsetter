@@ -9,6 +9,5 @@ ignore:
   - docs
   - tests
   - tools
-  - Gearsetter/Dev
   - README.md
   - stylua.toml

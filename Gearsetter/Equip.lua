@@ -11,7 +11,11 @@ local POPUPS = {
     EQUIP_BIND_TRADEABLE_CONFIRM = "EQUIP_BIND_TRADEABLE",
 }
 
--- The item being equipped: bag, slot, target, link and worn, plus popup while the game is asking.
+-- How long to wait for the game to equip an item before giving up on it.
+local TIMEOUT = 2
+
+-- The item being equipped: bag, slot, target, link, worn and onDone, plus popup while the game is
+-- asking about it.
 local pending
 
 local tooltip = CreateFrame("GameTooltip", "GearsetterBindTooltip", UIParent, "GameTooltipTemplate")
@@ -22,18 +26,42 @@ function Equip.WouldBind(bag, slot, info)
     return not info.isBound or C_Item.IsBoundToAccountUntilEquip(ItemLocation:CreateFromBagAndSlot(bag, slot))
 end
 
--- Starts equipping a bag item into an inventory slot. Returns false if it could not start.
-function Equip.FromBag(bag, slot, target)
+local function finish(result)
+    local done = pending
+    pending = nil
+    tooltip:Hide()
+    done.onDone(result)
+end
+
+-- Puts the item back in the bags, unless the player has since picked up something else.
+local function clearCursor(link)
+    local kind, _, held = GetCursorInfo()
+    if kind == "item" and held == link then
+        ClearCursor()
+    end
+end
+
+local function startTimeout()
+    local waitingFor = pending
+    C_Timer.After(TIMEOUT, function()
+        if pending == waitingFor and not pending.popup then
+            clearCursor(pending.link)
+            finish("failed")
+        end
+    end)
+end
+
+-- Starts equipping a bag item into an inventory slot, and returns false if it could not start.
+-- Otherwise calls onDone later with "equipped", "cancelled" or "failed".
+function Equip.FromBag(bag, slot, target, onDone)
     -- The game blocks addons from equipping anything in combat, and shows an error if they try.
     if InCombatLockdown() then
         ns.Print("Can't change gear in combat. Try again when the fight is over.")
         return false
     end
-    if pending and pending.popup and StaticPopup_Visible(pending.popup) then
-        ns.Print("Answer the question about " .. pending.link .. " first.")
+    if pending then
         return false
     end
-    pending = nil
     ClearCursor()
     local info = C_Container.GetContainerItemInfo(bag, slot)
     if not info then
@@ -49,7 +77,9 @@ function Equip.FromBag(bag, slot, target)
         target = target,
         link = info.hyperlink,
         worn = GetInventoryItemLink("player", target),
+        onDone = onDone,
     }
+    startTimeout()
     EquipCursorItem(target)
     return true
 end
@@ -73,8 +103,10 @@ local function onBindQuestion(event, location)
         return
     end
     pending.popup = POPUPS[event]
+    local effect = event == "EQUIP_BIND_CONFIRM" and " will bind it to you."
+        or " means you can no longer trade or refund it."
     local replaces = pending.worn and (" It replaces " .. pending.worn .. ".") or ""
-    ns.Print("Equipping " .. pending.link .. " will bind it to you." .. replaces)
+    ns.Print("Equipping " .. pending.link .. effect .. replaces)
     -- Wait a frame, since the game may not have shown its popup yet.
     C_Timer.After(0, showTooltip)
 end
@@ -83,6 +115,7 @@ hooksecurefunc("EquipPendingItem", function()
     if pending and pending.popup then
         pending.popup = nil
         tooltip:Hide()
+        startTimeout()
     end
 end)
 
@@ -92,15 +125,9 @@ hooksecurefunc("CancelPendingEquip", function()
     if not pending or not pending.popup then
         return
     end
-    local link = pending.link
-    pending = nil
-    tooltip:Hide()
-    -- The game leaves the item on the cursor. Put it back, unless the player now holds another.
-    local kind, _, held = GetCursorInfo()
-    if kind == "item" and held == link then
-        ClearCursor()
-    end
-    ns.Print("Cancelled. " .. link .. " is still in your bags.")
+    -- The game leaves the item on the cursor.
+    clearCursor(pending.link)
+    finish("cancelled")
 end)
 
 local events = CreateFrame("Frame")
@@ -112,7 +139,6 @@ events:SetScript("OnEvent", function(_, event, first, second)
     if POPUPS[event] then
         onBindQuestion(event, second)
     elseif pending and not pending.popup and first == pending.target then
-        ns.Print("Equipped " .. pending.link .. ".")
-        pending = nil
+        finish("equipped")
     end
 end)

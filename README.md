@@ -4,8 +4,15 @@ A World of Warcraft (retail) addon that equips the best gear in your bags for yo
 hero tree, using the stat priorities from class guides. PvE only. It is a general guideline, not a
 sim, and it never sells or destroys anything.
 
-**Status: early development.** It can't equip gear yet. `/gearsetter` shows your spec's stat priority.
-See [the plan](docs/PLAN.md).
+**Status: early development.** See [the plan](docs/PLAN.md).
+
+| Command | Does |
+|---|---|
+| `/gearsetter equip` | Wears the best gear from your bags. Use this as a macro on any character. The Equip button on the character panel does the same |
+| `/gearsetter plan` | Shows what that would change, without changing it |
+| `/gearsetter` | Shows your spec's stat priority |
+
+It asks before equipping anything that would bind, and can't change gear in combat.
 
 ## Development
 
