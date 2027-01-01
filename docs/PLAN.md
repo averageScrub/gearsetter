@@ -39,8 +39,14 @@ and its replacement on the right, with tooltips on mouseover. Its Equip button a
 
 Stats page (`UI/StatsPage.lua`): opens on the player's spec and the list in use. Any spec can be viewed
 and edited. Arrows reorder the four secondary stats; an edited order drops the guide's ties and
-thresholds, and returning to the guide's order restores them. Hero tree lists follow the player's
+thresholds (shown beside each stat), and returning to the guide's order restores them. Hero tree lists follow the player's
 talents unless they pick another list, such as Mythic+. Scoring uses whatever is chosen here.
+
+Minimap button (`UI/MinimapButton.lua`): left-click opens the window, right-click equips, drag to move,
+`/gearsetter minimap` to hide. The same clicks work from the game's addon menu. Written by hand for a
+round minimap, so no library is bundled.
+
+For the design pass: split class and spec into two menus, so a player's other specs are one click away.
 
 Still to come: Blacklist, BiS and Credits pages.
 

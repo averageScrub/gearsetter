@@ -4,6 +4,8 @@
 ## Author: averageScrub
 ## Version: @project-version@
 ## SavedVariables: GearsetterDB
+## IconTexture: Interface\Icons\INV_Chest_Chain
+## AddonCompartmentFunc: Gearsetter_OnAddonCompartmentClick
 ## AllowLoadGameType: standard
 ## X-License: MIT (code only, guide data belongs to Icy Veins and its authors)
 
@@ -35,3 +37,4 @@ UI\Window.lua
 UI\GearPage.lua
 UI\StatsPage.lua
 UI\EquipButton.lua
+UI\MinimapButton.lua

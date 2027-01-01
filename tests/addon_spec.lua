@@ -88,8 +88,8 @@ describe("addon", function()
             self.Run = function(_, script, ...)
                 scripts[script](self, ...)
             end
-            self.SetPoint = function(_, _, x)
-                self.x = x
+            self.SetPoint = function(_, ...)
+                self.x, self.point = select(2, ...), { ... }
             end
             self.GetFrameLevel = function()
                 return 1
@@ -160,6 +160,20 @@ describe("addon", function()
             SlashCmdList = {},
             CreateFrame = frame,
             UIParent = {},
+            Minimap = {
+                GetWidth = function()
+                    return 190
+                end,
+                GetCenter = function()
+                    return 100, 100
+                end,
+                GetEffectiveScale = function()
+                    return 2
+                end,
+            },
+            GetCursorPosition = function()
+                return unpack(game.mouse)
+            end,
             PanelTemplates_SetNumTabs = function() end,
             PanelTemplates_SetTab = function() end,
             GetSpecializationNameForSpecID = function(specID)
@@ -612,6 +626,25 @@ describe("addon", function()
             assert.equal("HasteNeck", game.worn[2])
         end)
 
+        it("names the player's hero tree and shows ties", function()
+            slash("stats")
+            local function says(text)
+                for _, frame in ipairs(game.frames) do
+                    local own = rawget(frame, "text")
+                    if own and own:find(text, 1, true) then
+                        return true
+                    end
+                end
+                return false
+            end
+            assert.is_true(says("Your hero tree: |cffffd100Shado-Pan|r. This guide uses the same stats"))
+            choices().Spec258()
+            assert.is_false(says("Your hero tree"))
+            assert.equal(">= Mastery (about equal)", rows()[1].remark.text)
+            choices().Spec250()
+            assert.is_true(says("separate stats for each hero tree"))
+        end)
+
         it("uses another list only when told to", function()
             game.specID, game.heroTree = 268, nil
             slash("stats")
@@ -644,6 +677,52 @@ describe("addon", function()
             assert.is_truthy(withText("Choose a spec"))
             choices().Spec269()
             assert.equal("HCMV", order())
+        end)
+    end)
+
+    describe("minimap button", function()
+        local button
+
+        before_each(function()
+            fire("PLAYER_LOGIN")
+            button = game.frames.GearsetterMinimapButton
+        end)
+
+        it("opens the last page looked at, and closes it", function()
+            slash("stats")
+            slash("stats")
+            button:Run("OnClick", "LeftButton")
+            assert.is_true(ns.StatsPage.frame.shown)
+            button:Run("OnClick", "LeftButton")
+            assert.is_false(game.frames.GearsetterFrame.shown)
+        end)
+
+        it("equips on a right-click, also from the game's addon menu", function()
+            game.bag[1] = define("Helm", "INVTYPE_HEAD", 250, 80)
+            button:Run("OnClick", "RightButton")
+            runTimers()
+            assert.equal("Helm", game.worn[1])
+            Gearsetter_OnAddonCompartmentClick("Gearsetter", "RightButton")
+            assert.matches("already wearing the best", output(), 1, true)
+        end)
+
+        it("follows the mouse around the edge while dragged", function()
+            button:Run("OnDragStart")
+            game.mouse = { 200, 400 } -- straight above the minimap's centre, at twice its scale
+            button:Run("OnUpdate")
+            button:Run("OnDragStop")
+            assert.is_true(math.abs(button.point[4]) < 0.001)
+            assert.is_true(math.abs(button.point[5] - 100) < 0.001)
+        end)
+
+        it("stays hidden after being turned off", function()
+            assert.is_true(button.shown)
+            slash("minimap")
+            assert.is_false(button.shown)
+            fire("PLAYER_LOGIN")
+            assert.is_false(button.shown)
+            slash("minimap")
+            assert.is_true(button.shown)
         end)
     end)
 

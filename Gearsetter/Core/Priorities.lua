@@ -51,6 +51,21 @@ function Priorities.Order(entry, saved)
     return own or guideOrder(entry), own ~= nil
 end
 
+-- What the guide adds about each stat beyond its place, by stat: "until 22%", or a tie with the
+-- next one. Empty once the player has their own order, where neither applies.
+function Priorities.Remarks(entry, saved)
+    local remarks = {}
+    if select(2, Priorities.Order(entry, saved)) then
+        return remarks
+    end
+    for i = #entry.priority, 1, -1 do -- backwards, so a repeated stat ends on its first place
+        local step, following = entry.priority[i], entry.priority[i + 1]
+        remarks[step.stat] = step.next == ">=" and (">= %s (about equal)"):format(following.stat)
+            or ns.Guide.FormatLimit(step)
+    end
+    return remarks
+end
+
 -- The list in the same form as the guide data, for scoring and printing.
 function Priorities.Steps(entry, saved)
     local order, changed = Priorities.Order(entry, saved)

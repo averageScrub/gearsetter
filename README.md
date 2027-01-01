@@ -11,6 +11,7 @@ sim, and it never sells or destroys anything.
 | `/gearsetter equip` | Wears the best gear from your bags. Use this as a macro on any character. The Equip button on the character panel does the same |
 | `/gearsetter plan` | Opens a window showing what that would change. Right-clicking the Equip button opens it too |
 | `/gearsetter stats` | Opens the same window on your stat priorities, where you can reorder them or pick another of the guide's lists |
+| `/gearsetter minimap` | Shows or hides the minimap button. Left-click it to open the window, right-click to equip, drag to move |
 | `/gearsetter` | Shows your spec's stat priority |
 
 It asks before equipping anything that would bind, and can't change gear in combat.

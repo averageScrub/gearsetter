@@ -20,7 +20,7 @@ local LIST_NAMES = {
 -- What the player chose to look at. nil follows their own spec, and the list in use.
 local viewedSpec, viewedList
 
-local specMenu, listMenu, status, useButton, resetButton, intro, details
+local specMenu, listMenu, status, useButton, resetButton, heroTree, intro, details
 local rows = {}
 local menusReady = false
 
@@ -144,13 +144,16 @@ do
     useButton:SetPoint("LEFT", listMenu, "RIGHT", 12, 0)
 
     y = y - 25 - GAP
+    heroTree = Window.CreateText(page.frame, "GameFontHighlight", TEXT_WIDTH)
+    heroTree:SetPoint("TOPLEFT", left, y)
+    y = y - 14 - GAP
     intro = Window.CreateText(page.frame, "GameFontHighlight", TEXT_WIDTH)
     intro:SetPoint("TOPLEFT", left, y)
     y = y - 14 - GAP
 
     for i = 1, STATS do
         local row = CreateFrame("Frame", nil, page.frame)
-        row:SetSize(260, ROW_HEIGHT)
+        row:SetSize(500, ROW_HEIGHT)
         row:SetPoint("TOPLEFT", left, y)
         row.stat = Window.CreateText(row, "GameFontNormalLarge", 190)
         row.stat:SetPoint("LEFT")
@@ -160,6 +163,8 @@ do
         row.down = createArrow(row, "Down", 224, function()
             move(i, i + 1)
         end)
+        row.remark = Window.CreateText(row, "GameFontDisable", 240)
+        row.remark:SetPoint("LEFT", 256, 0)
         row.up:SetEnabled(i > 1)
         row.down:SetEnabled(i < STATS)
         rows[i] = row
@@ -178,6 +183,22 @@ do
     details:SetSpacing(4)
     details:SetPoint("TOPLEFT", left, y - GAP)
     page.detailsTop = GAP - y
+end
+
+-- Names the hero tree, and says whether it changes the stats.
+local function describeHeroTree(spec, own)
+    local split = false
+    for _, entry in ipairs(spec.statPriorities) do
+        split = split or entry.heroTree ~= nil
+    end
+    local effect = split and "This guide has separate stats for each hero tree."
+        or "This guide uses the same stats for every hero tree."
+    if own then
+        local _, subTreeID = ns.PlayerSpec()
+        local tree = ns.Guide.FindHeroTree(spec, subTreeID)
+        return ("Your hero tree: |cffffd100%s|r. %s"):format(tree and tree.name or "none yet", effect)
+    end
+    return effect
 end
 
 -- The guide's own list, its notes that apply here, and who wrote it.
@@ -214,7 +235,7 @@ function page.refresh()
         spec and ("%s %s"):format(GetSpecializationNameForSpecID(id), className(spec)) or "Choose a spec"
     )
 
-    for _, region in ipairs({ status, resetButton, details, unpack(rows) }) do
+    for _, region in ipairs({ status, heroTree, resetButton, details, unpack(rows) }) do
         region:SetShown(spec ~= nil)
     end
     listMenu:SetShown(spec ~= nil and #spec.statPriorities > 1)
@@ -224,6 +245,7 @@ function page.refresh()
         return 0
     end
 
+    heroTree:SetText(describeHeroTree(spec, own))
     intro:SetText("Best first. This decides between items once item level and main stat are counted.")
     listMenu:OverrideText(listName(entry))
     if #spec.statPriorities == 1 then
@@ -238,8 +260,10 @@ function page.refresh()
     end
 
     local order, changed = Priorities.Order(entry, saved)
+    local remarks = Priorities.Remarks(entry, saved)
     for i, row in ipairs(rows) do
         row.stat:SetText(("%d. %s"):format(i, order[i]))
+        row.remark:SetText(remarks[order[i]] or "")
     end
     resetButton:SetEnabled(changed)
     details:SetText(describe(spec, entry))

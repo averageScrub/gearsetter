@@ -49,10 +49,13 @@ SlashCmdList.GEARSETTER = function(message)
         ns.Window.Toggle(ns.GearPage)
     elseif command == "stats" then
         ns.Window.Toggle(ns.StatsPage)
+    elseif command == "minimap" then
+        ns.MinimapButton.Toggle()
     else
         ns.Print("/gearsetter equip: wear the best gear from your bags")
         ns.Print("/gearsetter plan: show what that would change, without changing it")
         ns.Print("/gearsetter stats: choose or reorder your stat priorities")
+        ns.Print("/gearsetter minimap: show or hide the minimap button")
         ns.Print("/gearsetter: show your spec's stat priority")
     end
 end

@@ -52,6 +52,21 @@ describe("Priorities", function()
         assert.equal(one, Priorities.Active(spec, 1, saved))
     end)
 
+    it("remarks on ties and limits until the order is changed", function()
+        one.priority[3].next = ">="
+        one.priority[2].next = ">"
+        two.priority = {
+            { stat = "Haste", next = ">=" },
+            { stat = "Mastery", next = ">" },
+            { stat = "Critical Strike", next = ">" },
+            { stat = "Versatility" },
+        }
+        assert.equal("until 22%", Priorities.Remarks(one, saved).Haste)
+        assert.same({ Haste = ">= Mastery (about equal)" }, Priorities.Remarks(two, saved))
+        Priorities.Move(two, saved, 1, 2)
+        assert.same({}, Priorities.Remarks(two, saved))
+    end)
+
     it("moves a stat without changing the guide or other lists", function()
         Priorities.Move(one, saved, 4, 1)
         local order, changed = Priorities.Order(one, saved)

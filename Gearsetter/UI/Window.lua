@@ -67,8 +67,10 @@ function Window.AddPage(title)
     return page
 end
 
--- Opens the window on a page, or closes it if that page is already showing.
+-- Opens the window on a page, or closes it if that page is already showing. Without a page, this
+-- is the last one the player looked at.
 function Window.Toggle(page)
+    page = page or current or pages[1]
     if frame:IsShown() and current == page then
         frame:Hide()
     else
