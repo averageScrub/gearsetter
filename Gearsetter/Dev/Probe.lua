@@ -249,30 +249,20 @@ local function bindOnEquip(text)
     end)
 end
 
--- Shows lettered sample buttons at each candidate spot on the character panel.
-local samples
+-- Shows a sample equip button in the strip along the bottom of the character panel.
+local sample
 local function buttons()
-    if samples then
-        samples:SetShown(not samples:IsShown())
+    if sample then
+        sample:SetShown(not sample:IsShown())
         return
     end
-    samples = CreateFrame("Frame", nil, PaperDollFrame)
-    samples:SetAllPoints()
-    samples:SetFrameLevel(PaperDollItemsFrame:GetFrameLevel() + 10)
-    local spots = {
-        { "A", "RIGHT", CharacterMainHandSlot, "LEFT", -12, 0 },
-        { "B", "LEFT", CharacterSecondaryHandSlot, "RIGHT", 12, 0 },
-        { "C", "TOP", CharacterFrame.Inset, "TOP", 0, -6 },
-        { "D", "TOPRIGHT", CharacterFrame, "BOTTOMRIGHT", -8, -2 },
-        { "E", "BOTTOM", CharacterFrame.InsetRight, "BOTTOM", 0, 6 },
-    }
-    for _, spot in ipairs(spots) do
-        local button = CreateFrame("Button", nil, samples, "UIPanelButtonTemplate")
-        button:SetSize(70, 22)
-        button:SetText("Equip " .. spot[1])
-        button:SetPoint(unpack(spot, 2, 6))
-    end
-    ns.Print("Open your character panel (C) and take a screenshot. Run this again to hide the buttons.")
+    sample = CreateFrame("Button", nil, PaperDollFrame, "UIPanelButtonTemplate")
+    sample:SetFrameLevel(PaperDollItemsFrame:GetFrameLevel() + 10)
+    sample:SetSize(70, 20)
+    sample:SetText("Equip")
+    -- The strip is about 26 high and the weapon slots sit partly above it, hence the drop.
+    sample:SetPoint("LEFT", CharacterSecondaryHandSlot, "RIGHT", 12, -20)
+    ns.Print("Open your character panel (C) to see the button. Run this again to hide it.")
 end
 
 function ns.Probe(message)

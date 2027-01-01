@@ -23,7 +23,7 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 | Surface | Use | Notes |
 |---|---|---|
-| Button on the character panel | Main "equip" button | Natural home, next to the gear. Exact anchor needs checking [test] |
+| Button on the character panel | Main "equip" button | Right of the weapon slots, in the strip along the bottom. Exact offset needs checking [test] |
 | Addon compartment (minimap dropdown) | Open the GUI | Declared in the TOC with `AddonCompartmentFunc` [wiki] |
 | Standalone movable window | Main GUI | Full layout control |
 | Settings > AddOns | Entry that opens the GUI | `Settings.RegisterCanvasLayoutCategory` + `RegisterAddOnCategory` [wiki] |
@@ -168,7 +168,7 @@ Branches: feature branches PR into `release`, with CI required. Tag from `releas
 | `/gearsetter test scan` | Hero tree IDs, item stats with and without gems and enchants, uniqueness, bind flags |
 | `/gearsetter test swap` | Equipping by bag position, and by link without a key press. Run in and out of combat |
 | `/gearsetter test boe [item]` | Which bind event fires. Never confirms the bind |
-| `/gearsetter test buttons` | Sample buttons on the character panel |
+| `/gearsetter test buttons` | Sample equip button on the character panel |
 
 ## Order of work
 

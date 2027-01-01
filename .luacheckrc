@@ -13,8 +13,6 @@ read_globals = {
     "C_PlayerInfo",
     "C_SpecializationInfo",
     "C_Timer",
-    "CharacterFrame",
-    "CharacterMainHandSlot",
     "CharacterSecondaryHandSlot",
     "ClearCursor",
     "CreateFrame",
