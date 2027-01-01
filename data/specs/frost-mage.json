@@ -1,6 +1,7 @@
 {
   "class": "mage",
   "spec": "frost",
+  "specID": 64,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

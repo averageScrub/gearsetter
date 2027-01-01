@@ -1,6 +1,7 @@
 {
   "class": "rogue",
   "spec": "assassination",
+  "specID": 259,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

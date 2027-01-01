@@ -1,6 +1,7 @@
 {
   "class": "warrior",
   "spec": "protection",
+  "specID": 73,
   "role": "tank",
   "attribution": {
     "site": "Icy Veins",

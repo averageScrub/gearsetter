@@ -1,6 +1,7 @@
 {
   "class": "druid",
   "spec": "feral",
+  "specID": 103,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

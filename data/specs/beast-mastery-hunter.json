@@ -1,6 +1,7 @@
 {
   "class": "hunter",
   "spec": "beast-mastery",
+  "specID": 253,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

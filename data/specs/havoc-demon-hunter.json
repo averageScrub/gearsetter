@@ -1,6 +1,7 @@
 {
   "class": "demon-hunter",
   "spec": "havoc",
+  "specID": 577,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

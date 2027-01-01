@@ -1,6 +1,7 @@
 {
   "class": "monk",
   "spec": "mistweaver",
+  "specID": 270,
   "role": "healing",
   "attribution": {
     "site": "Icy Veins",

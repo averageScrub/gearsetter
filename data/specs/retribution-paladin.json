@@ -1,6 +1,7 @@
 {
   "class": "paladin",
   "spec": "retribution",
+  "specID": 70,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

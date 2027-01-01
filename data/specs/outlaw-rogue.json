@@ -1,6 +1,7 @@
 {
   "class": "rogue",
   "spec": "outlaw",
+  "specID": 260,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

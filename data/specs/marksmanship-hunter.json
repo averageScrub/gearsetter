@@ -1,6 +1,7 @@
 {
   "class": "hunter",
   "spec": "marksmanship",
+  "specID": 254,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

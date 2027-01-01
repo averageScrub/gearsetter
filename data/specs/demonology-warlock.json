@@ -1,6 +1,7 @@
 {
   "class": "warlock",
   "spec": "demonology",
+  "specID": 266,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

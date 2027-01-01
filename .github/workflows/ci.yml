@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate guide data and check the generated Lua matches it
+        run: python3 tools/build_data.py --check
+
+  lint:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install luacheck and StyLua
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP/bin"
+          gh release download v1.2.0 -R lunarmodules/luacheck -p luacheck
+          gh release download v2.7.0 -R JohnnyMorganz/StyLua -p stylua-linux-x86_64.zip
+          unzip -q stylua-linux-x86_64.zip
+          chmod +x luacheck stylua
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: luacheck Gearsetter tests
+      - run: stylua --check Gearsetter tests
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leafo/gh-actions-lua@v13
+        with:
+          luaVersion: "5.1.5"
+      - uses: leafo/gh-actions-luarocks@v6
+      - run: luarocks install busted 2.3.0-1
+      - run: busted

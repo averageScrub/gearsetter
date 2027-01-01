@@ -1,6 +1,7 @@
 {
   "class": "paladin",
   "spec": "holy",
+  "specID": 65,
   "role": "healing",
   "attribution": {
     "site": "Icy Veins",

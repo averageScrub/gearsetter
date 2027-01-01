@@ -1,6 +1,7 @@
 {
   "class": "demon-hunter",
   "spec": "devourer",
+  "specID": 1480,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",
@@ -34,7 +35,7 @@
     },
     {
       "name": "Void-Scarred",
-      "subTreeID": null
+      "subTreeID": 126
     }
   ],
   "statPriorities": [

@@ -1,6 +1,7 @@
 {
   "class": "demon-hunter",
   "spec": "vengeance",
+  "specID": 581,
   "role": "tank",
   "attribution": {
     "site": "Icy Veins",

@@ -1,0 +1,32 @@
+## Interface: 120107
+## Title: Gearsetter
+## Notes: Equips the gear from your bags that your spec's guide recommends.
+## Author: averageScrub
+## Version: @project-version@
+## SavedVariables: GearsetterDB, GearsetterProbeDB
+## AllowLoadGameType: standard
+## X-License: MIT (code only, guide data belongs to Icy Veins and its authors)
+
+Data\Shared.lua
+Data\DeathKnight.lua
+Data\DemonHunter.lua
+Data\Druid.lua
+Data\Evoker.lua
+Data\Hunter.lua
+Data\Mage.lua
+Data\Monk.lua
+Data\Paladin.lua
+Data\Priest.lua
+Data\Rogue.lua
+Data\Shaman.lua
+Data\Warlock.lua
+Data\Warrior.lua
+
+Core\Guide.lua
+Core\ItemLink.lua
+Main.lua
+Equip.lua
+
+#@debug@
+Dev\Probe.lua
+#@end-debug@

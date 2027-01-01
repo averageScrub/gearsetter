@@ -1,6 +1,7 @@
 {
   "class": "death-knight",
   "spec": "blood",
+  "specID": 250,
   "role": "tank",
   "attribution": {
     "site": "Icy Veins",

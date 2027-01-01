@@ -1,6 +1,7 @@
 {
   "class": "shaman",
   "spec": "elemental",
+  "specID": 262,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

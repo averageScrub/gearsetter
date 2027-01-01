@@ -1,7 +1,8 @@
 # Gearsetter plan
 
-Status: planning. No addon code yet. API facts marked [wiki] were read on warcraft.wiki.gg
-on 2027-01-01. Items marked [test] still need checking in the game client.
+Status: skeleton and in-game probe. API facts marked [wiki] were read on warcraft.wiki.gg, and
+[source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
+2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
 ## Goal
 
@@ -22,7 +23,7 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 | Surface | Use | Notes |
 |---|---|---|
-| Button on the character panel | Main "equip" button | Natural home, next to the gear. Exact anchor needs checking [test] |
+| Button on the character panel | Main "equip" button | Right of the weapon slots, centred in the strip along the bottom: `CENTER` at 62, -14 from the off hand slot's `RIGHT` [confirmed] |
 | Addon compartment (minimap dropdown) | Open the GUI | Declared in the TOC with `AddonCompartmentFunc` [wiki] |
 | Standalone movable window | Main GUI | Full layout control |
 | Settings > AddOns | Entry that opens the GUI | `Settings.RegisterCanvasLayoutCategory` + `RegisterAddOnCategory` [wiki] |
@@ -37,26 +38,38 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
 
 1. Refuse in combat and say why. Do not queue silently.
 2. Detect spec and hero tree. `C_ClassTalents.GetActiveHeroTalentSpec()` returns a SubTreeID or
-   nil [wiki]. On nil (low level), fall back to the spec's default priority. Void-Scarred has no
-   ID listed on the wiki, and may share 34 with Fel-Scarred [test].
+   nil [wiki]. On nil (low level), fall back to the spec's default priority. Void-Scarred is
+   126, which the wiki does not list [confirmed].
 3. Collect equipped items and bags 0-4. Banks are excluded.
 4. Drop blacklisted items and anything the character cannot equip.
 5. Score the candidates and choose the best legal set.
-6. Split out items that would bind. `GetContainerItemInfo` exposes `isBound` [wiki].
+6. Split out items that would bind. `isBound` from `GetContainerItemInfo` is not enough:
+   warbound-until-equipped items report `isBound = true` [confirmed]. Use `Equip.WouldBind`.
 7. Equip the already-bound items. Show one confirmation listing the binding items, each with its
    own accept or skip. Never auto-accept a bind.
 8. Report what changed, what was skipped and why.
 
 `C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in
 12.1.5 [wiki]. The game fires `EQUIP_BIND_CONFIRM(slot, itemLocation)` for BoE items [wiki].
-The wiki does not state the combat or hardware-event rules for these calls [test].
-Two copies of one item at different item levels must be told apart, so equipping by
-bag position (pickup, then `EquipCursorItem(slot)`) may be safer than by link [test].
+Two sibling events cover items that are still refundable or tradeable:
+`EQUIP_BIND_REFUNDABLE_CONFIRM` and `EQUIP_BIND_TRADEABLE_CONFIRM` [source]. Blizzard's own popup
+answers all three with `EquipPendingItem(slot)` or `CancelPendingEquip(slot)` [source].
+Warbound-until-equipped items are found with `C_Item.IsBoundToAccountUntilEquip(itemLocation)`
+[source] and need the same confirmation.
+Out of combat, no key press or click is needed [confirmed]. In combat the game blocks addons from
+calling `EquipCursorItem` and shows the player an error [confirmed], so check first. Equip by bag position (pickup, then `EquipCursorItem(slot)`), which works [confirmed]
+and tells apart two copies of one item.
+
+The slot in the bind events is an index for the pending equip (0 when tested on gloves), not an
+inventory slot [confirmed]. Blizzard's popup does not name the item, and Cancel leaves it on the
+cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back on Cancel [confirmed].
 
 ## Choosing gear
 
-`C_Item.GetItemStats(link)` gives stats per item [wiki]. Whether it includes gems and enchants is
-not documented [test]; the aim is to compare base items so an enchanted old item is not favoured.
+`C_Item.GetItemStats(link)` gives stats per item, with the primary stat already matched to the
+current spec on items that adapt [confirmed]. It leaves out gems and enchants
+[confirmed], so an enchanted old item is not favoured. Sockets show as `EMPTY_SOCKET_PRISMATIC`,
+filled or not [confirmed].
 
 Score = sum of stat amount x weight. Guides give an order, not weights, so weights are a house rule:
 primary stat highest, then secondaries stepping down by rank, with equal weights for ties. Exact
@@ -120,7 +133,7 @@ every refresh, since the parser cannot tell when a note has gone stale.
 ## Repo
 
 ```
-Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated)
+Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated), Dev/ (not released)
 data/specs/        JSON source of truth
 tools/             parser, validator, Lua generator
 tests/             busted specs and item fixtures
@@ -145,6 +158,18 @@ Release on tag: `BigWigsMods/packager@v2` with `fetch-depth: 0` [wiki]. It can p
 CurseForge, Wago, WoWInterface and GitHub Releases. Needs API tokens as repo secrets.
 
 Branches: feature branches PR into `release`, with CI required. Tag from `release`.
+
+## In-game probe
+
+`Gearsetter/Dev/Probe.lua` answers the [test] items, then gets deleted. Results are saved in
+`GearsetterProbeDB`.
+
+| Command | Checks |
+|---|---|
+| `/gearsetter test scan` | Hero tree IDs, item stats with and without gems and enchants, uniqueness, bind flags |
+| `/gearsetter test swap` | Equipping by bag position, and by link without a key press. Run in and out of combat |
+| `/gearsetter test boe [item]` | Which bind event fires. Never confirms the bind |
+| `/gearsetter test buttons` | Sample equip button on the character panel |
 
 ## Order of work
 

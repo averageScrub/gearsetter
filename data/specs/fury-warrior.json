@@ -1,6 +1,7 @@
 {
   "class": "warrior",
   "spec": "fury",
+  "specID": 72,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

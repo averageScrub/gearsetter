@@ -1,6 +1,7 @@
 {
   "class": "hunter",
   "spec": "survival",
+  "specID": 255,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

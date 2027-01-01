@@ -1,6 +1,7 @@
 {
   "class": "death-knight",
   "spec": "unholy",
+  "specID": 252,
   "role": "dps",
   "attribution": {
     "site": "Icy Veins",

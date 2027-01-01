@@ -1,6 +1,7 @@
 {
   "class": "shaman",
   "spec": "restoration",
+  "specID": 264,
   "role": "healing",
   "attribution": {
     "site": "Icy Veins",
