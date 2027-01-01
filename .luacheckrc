@@ -6,7 +6,13 @@ files["tests"] = {
     read_globals = { "SlashCmdList", "GameTooltip", "ItemLocation", "EquipPendingItem", "CancelPendingEquip" },
 }
 
-globals = { "GearsetterDB", "SLASH_GEARSETTER1", "SlashCmdList", "UISpecialFrames" }
+globals = {
+    "GearsetterDB",
+    "Gearsetter_OnAddonCompartmentClick",
+    "SLASH_GEARSETTER1",
+    "SlashCmdList",
+    "UISpecialFrames",
+}
 
 -- WoW API. Add names here as they are used, so typos are caught.
 read_globals = {
@@ -24,13 +30,19 @@ read_globals = {
     "GameRulesUtil",
     "GameTooltip",
     "GetCursorInfo",
+    "GetCursorPosition",
     "GetInventoryItemLink",
     "HandleModifiedItemClick",
     "InCombatLockdown",
     "IsItemPreferredArmorType",
     "ItemLocation",
+    "GetSpecializationNameForSpecID",
     "LE_UNIT_STAT_AGILITY",
     "LE_UNIT_STAT_STRENGTH",
+    "LOCALIZED_CLASS_NAMES_MALE",
+    "Minimap",
+    "PanelTemplates_SetNumTabs",
+    "PanelTemplates_SetTab",
     "PaperDollFrame",
     "PaperDollItemsFrame",
     "StaticPopup_Visible",

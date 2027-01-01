@@ -1,46 +1,24 @@
 -- Shows what equipping would change, one row per slot, before anything is changed.
 local _, ns = ...
 
-local PlanWindow = {}
-ns.PlanWindow = PlanWindow
+local Window = ns.Window
+local page = Window.AddPage("Gear")
+ns.GearPage = page
 
-local WIDTH, MARGIN = 740, 16
-local TOP, BOTTOM = 32, 44 -- space for the title bar, and for the Equip button
+local WIDTH, MARGIN = Window.WIDTH, Window.MARGIN
+local BOTTOM = 44 -- space for the Equip button
 local ROW_HEIGHT, ICON = 24, 20
 local SLOT_WIDTH, ITEM_WIDTH, NOTE_WIDTH = 80, 260, 105
-local REFRESH_DELAY = 0.1
 
-local frame = CreateFrame("Frame", "GearsetterPlanFrame", UIParent, "DefaultPanelFlatTemplate")
-frame:Hide()
-frame:SetSize(WIDTH, 200)
-frame:SetPoint("CENTER")
-frame:SetFrameStrata("HIGH")
-frame:SetClampedToScreen(true)
-frame:SetMovable(true)
-frame:EnableMouse(true)
-frame:RegisterForDrag("LeftButton")
-frame:SetScript("OnDragStart", frame.StartMoving)
-frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
-frame.TitleContainer.TitleText:SetText("Gearsetter")
-CreateFrame("Button", nil, frame, "UIPanelCloseButtonDefaultAnchors")
--- Lets Escape close the window.
-table.insert(UISpecialFrames, "GearsetterPlanFrame")
+local createText = Window.CreateText
 
-local equipButton = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+local equipButton = CreateFrame("Button", nil, page.frame, "UIPanelButtonTemplate")
 equipButton:SetSize(100, 22)
 equipButton:SetPoint("BOTTOM", 0, 12)
 equipButton:SetText("Equip")
 equipButton:SetScript("OnClick", function()
     ns.Recommend.Equip(true)
 end)
-
-local function createText(parent, font, width)
-    local text = parent:CreateFontString(nil, "ARTWORK", font)
-    text:SetJustifyH("LEFT")
-    text:SetWordWrap(false)
-    text:SetWidth(width)
-    return text
-end
 
 -- An icon, item level and name that show the item's tooltip on mouseover.
 local function createItem(row, x)
@@ -82,7 +60,7 @@ local rows, lines = {}, {}
 local function getRow(index)
     local row = rows[index]
     if not row then
-        row = CreateFrame("Frame", nil, frame)
+        row = CreateFrame("Frame", nil, page.frame)
         row:SetSize(WIDTH - 2 * MARGIN, ROW_HEIGHT)
         row.slot = createText(row, "GameFontNormal", SLOT_WIDTH)
         row.slot:SetPoint("LEFT")
@@ -96,13 +74,13 @@ local function getRow(index)
 end
 
 local function getLine(index)
-    lines[index] = lines[index] or createText(frame, "GameFontNormal", WIDTH - 2 * MARGIN)
+    lines[index] = lines[index] or createText(page.frame, "GameFontNormal", WIDTH - 2 * MARGIN)
     return lines[index]
 end
 
-local function refresh()
+function page.refresh()
     local preview, reason = ns.Recommend.Preview()
-    local y, rowCount, lineCount = TOP, 0, 0
+    local y, rowCount, lineCount = Window.TOP, 0, 0
 
     local function place(region)
         region:ClearAllPoints()
@@ -153,40 +131,5 @@ local function refresh()
         lines[index]:Hide()
     end
     equipButton:SetEnabled(preview ~= nil and #preview.changes > 0)
-    frame:SetHeight(y + BOTTOM)
+    return y + BOTTOM
 end
-
-function PlanWindow.Toggle()
-    if frame:IsShown() then
-        frame:Hide()
-    else
-        refresh()
-        frame:Show()
-    end
-end
-
--- Keep an open window up to date. Several of these fire together, so wait and refresh once.
-local waiting = false
-local events = CreateFrame("Frame")
-for _, event in ipairs({
-    "BAG_UPDATE_DELAYED",
-    "GET_ITEM_INFO_RECEIVED",
-    "PLAYER_EQUIPMENT_CHANGED",
-    "PLAYER_LEVEL_UP",
-    "PLAYER_SPECIALIZATION_CHANGED",
-    "TRAIT_CONFIG_UPDATED",
-}) do
-    events:RegisterEvent(event)
-end
-events:SetScript("OnEvent", function()
-    if waiting or not frame:IsShown() then
-        return
-    end
-    waiting = true
-    C_Timer.After(REFRESH_DELAY, function()
-        waiting = false
-        if frame:IsShown() then
-            refresh()
-        end
-    end)
-end)

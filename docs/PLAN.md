@@ -1,6 +1,6 @@
 # Gearsetter plan
 
-Status: scoring, equip command and button built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
+Status: scoring, equip command, button, and the Gear and Stats pages built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
 2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
@@ -32,10 +32,23 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
 
-Plan window (`UI/PlanWindow.lua`): one row per change, worn item on the left (blank if the slot is empty)
+The window (`UI/Window.lua`) has one tab per page.
+
+Gear page (`UI/GearPage.lua`): one row per change, worn item on the left (blank if the slot is empty)
 and its replacement on the right, with tooltips on mouseover. Its Equip button also asks again about binds the player turned down.
 
-GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
+Stats page (`UI/StatsPage.lua`): opens on the player's spec and the list in use. Any spec can be viewed
+and edited. Arrows reorder the four secondary stats; an edited order drops the guide's ties and
+thresholds (shown beside each stat), and returning to the guide's order restores them. Hero tree lists follow the player's
+talents unless they pick another list, such as Mythic+. Scoring uses whatever is chosen here.
+
+Minimap button (`UI/MinimapButton.lua`): left-click opens the window, right-click equips, drag to move,
+`/gearsetter minimap` to hide. The same clicks work from the game's addon menu. Written by hand for a
+round minimap, so no library is bundled.
+
+For the design pass: split class and spec into two menus, so a player's other specs are one click away.
+
+Still to come: Blacklist, BiS and Credits pages.
 
 ## Equip flow
 
@@ -50,7 +63,7 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
    warbound-until-equipped items report `isBound = true` [confirmed]. Use `Equip.WouldBind`.
 7. Equip the already-bound items, then ask about binding ones one at a time through the game's own
    popup. Never auto-accept a bind. A declined item is not asked about again
-   until /reload, unless the player equips from the plan window.
+   until /reload, unless the player equips from the Gear page.
 8. Report what changed, what was skipped and why.
 
 `C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in

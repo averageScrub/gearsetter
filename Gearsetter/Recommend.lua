@@ -30,7 +30,7 @@ local SLOT_NAMES = {
     SECONDARYHANDSLOT,
 }
 
--- Binds the player turned down. Only the plan window asks about them again before a /reload.
+-- Binds the player turned down. Only the Gear page asks about them again before a /reload.
 local declined = {}
 -- The equip run in progress, or nil.
 local run
@@ -62,10 +62,12 @@ local function context()
     local index = C_SpecializationInfo.GetSpecialization()
     local primary = PRIMARY[select(6, C_SpecializationInfo.GetSpecializationInfo(index))] or "Intellect"
     local bestInSlot, trinketRank = guideItems(spec)
+    local saved = ns.SavedPriorities(specID)
+    local list = ns.Priorities.Active(spec, subTreeID, saved)
     return {
         specID = specID,
         primary = primary,
-        weights = ns.Score.Weights(ns.Guide.DefaultPriority(spec, subTreeID).priority, primary),
+        weights = ns.Score.Weights(ns.Priorities.Steps(list, saved), primary),
         maxLevel = GameRulesUtil.IsPlayerAtEffectiveMaxLevel(),
         tank = spec.role == "tank",
         bestInSlot = bestInSlot,
@@ -96,7 +98,7 @@ local function describe(item)
     return ("%s (%d)"):format(item.link, item.itemLevel)
 end
 
--- Short enough for the plan window's last column.
+-- Short enough for the Gear page's last column.
 local REASONS = {
     addsSet = "Adds set bonus",
     keepsSet = "Keeps set bonus",
@@ -132,7 +134,7 @@ local function printSuggestions(result)
     end
 end
 
--- What the plan window shows. Returns nil and a reason if there is no plan yet, otherwise
+-- What the Gear page shows. Returns nil and a reason if there is no plan yet, otherwise
 --   changes, suggestions   lists of { slotName, item, old, note }
 --   notes                  lines of text
 function Recommend.Preview()
@@ -236,7 +238,7 @@ function step()
             ns.Print(
                 "Kept "
                     .. item.link
-                    .. " in your bags. To be asked again, equip from the /gearsetter plan window."
+                    .. " in your bags. To be asked again, use the Equip button in /gearsetter plan."
             )
         else
             run.failed[item.link] = failures(item) + 1

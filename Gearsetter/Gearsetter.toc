@@ -4,6 +4,8 @@
 ## Author: averageScrub
 ## Version: @project-version@
 ## SavedVariables: GearsetterDB
+## IconTexture: Interface\Icons\INV_Chest_Chain
+## AddonCompartmentFunc: Gearsetter_OnAddonCompartmentClick
 ## AllowLoadGameType: standard
 ## X-License: MIT (code only, guide data belongs to Icy Veins and its authors)
 
@@ -23,6 +25,7 @@ Data\Warlock.lua
 Data\Warrior.lua
 
 Core\Guide.lua
+Core\Priorities.lua
 Core\Score.lua
 Core\Weapons.lua
 Core\Optimize.lua
@@ -30,5 +33,8 @@ Main.lua
 Gear.lua
 Equip.lua
 Recommend.lua
-UI\PlanWindow.lua
+UI\Window.lua
+UI\GearPage.lua
+UI\StatsPage.lua
 UI\EquipButton.lua
+UI\MinimapButton.lua

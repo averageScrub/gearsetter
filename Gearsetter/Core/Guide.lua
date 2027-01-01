@@ -29,14 +29,18 @@ function Guide.DefaultPriority(spec, subTreeID)
     return fallback
 end
 
+-- "until 25%", or nil if the step has no limit.
+function Guide.FormatLimit(step)
+    local limit = step["until"]
+    return limit and ("until %d%s"):format(limit.value, limit.unit == "percent" and "%" or " rating")
+end
+
 -- "Haste (until 25%) > Mastery >= Versatility"
-function Guide.FormatPriority(entry)
+function Guide.FormatPriority(priority)
     local parts = {}
-    for _, step in ipairs(entry.priority) do
-        local limit = step["until"]
-        local suffix = limit
-            and (" (until %d%s)"):format(limit.value, limit.unit == "percent" and "%" or " rating")
-        parts[#parts + 1] = step.stat .. (suffix or "")
+    for _, step in ipairs(priority) do
+        local limit = Guide.FormatLimit(step)
+        parts[#parts + 1] = step.stat .. (limit and (" (%s)"):format(limit) or "")
         parts[#parts + 1] = step.next
     end
     return table.concat(parts, " ")

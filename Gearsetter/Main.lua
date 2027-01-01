@@ -11,6 +11,13 @@ function ns.PlayerSpec()
     return specID, C_ClassTalents.GetActiveHeroTalentSpec()
 end
 
+-- The player's stat choices for a spec. See Core/Priorities.lua for what is in it.
+function ns.SavedPriorities(specID)
+    local all = GearsetterDB.priorities
+    all[specID] = all[specID] or {}
+    return all[specID]
+end
+
 local function showGuide()
     local specID, subTreeID = ns.PlayerSpec()
     local spec = ns.specs[specID]
@@ -22,7 +29,12 @@ local function showGuide()
     local credit = spec.attribution.stats
     local name = (spec.spec .. " " .. spec.class):gsub("-", " ")
     ns.Print(name .. (tree and (", " .. tree.name) or ""))
-    ns.Print(ns.Guide.FormatPriority(ns.Guide.DefaultPriority(spec, subTreeID)))
+    local saved = ns.SavedPriorities(specID)
+    local list = ns.Priorities.Active(spec, subTreeID, saved)
+    local _, changed = ns.Priorities.Order(list, saved)
+    ns.Print(
+        ns.Guide.FormatPriority(ns.Priorities.Steps(list, saved)) .. (changed and " (your own order)" or "")
+    )
     ns.Print(("Guide by %s on Icy Veins: %s"):format(table.concat(credit.authors, ", "), credit.url))
 end
 
@@ -34,10 +46,16 @@ SlashCmdList.GEARSETTER = function(message)
     elseif command == "equip" then
         ns.Recommend.Equip()
     elseif command == "plan" then
-        ns.PlanWindow.Toggle()
+        ns.Window.Toggle(ns.GearPage)
+    elseif command == "stats" then
+        ns.Window.Toggle(ns.StatsPage)
+    elseif command == "minimap" then
+        ns.MinimapButton.Toggle()
     else
         ns.Print("/gearsetter equip: wear the best gear from your bags")
         ns.Print("/gearsetter plan: show what that would change, without changing it")
+        ns.Print("/gearsetter stats: choose or reorder your stat priorities")
+        ns.Print("/gearsetter minimap: show or hide the minimap button")
         ns.Print("/gearsetter: show your spec's stat priority")
     end
 end
@@ -47,6 +65,7 @@ loader:RegisterEvent("ADDON_LOADED")
 loader:SetScript("OnEvent", function(self, _, name)
     if name == ADDON then
         GearsetterDB = GearsetterDB or {}
+        GearsetterDB.priorities = GearsetterDB.priorities or {}
         self:UnregisterEvent("ADDON_LOADED")
     end
 end)

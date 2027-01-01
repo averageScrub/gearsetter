@@ -22,7 +22,7 @@ describe("guide data", function()
                     assert.is_true(entry.heroTree == nil or entry.heroTree == tree.name)
                 end
             end
-            assert.is_string(Guide.FormatPriority(Guide.DefaultPriority(spec, nil)))
+            assert.is_string(Guide.FormatPriority(Guide.DefaultPriority(spec, nil).priority))
         end
     end)
 
@@ -61,11 +61,9 @@ describe("Guide", function()
 
     it("writes a list out with its thresholds and ties", function()
         local text = Guide.FormatPriority({
-            priority = {
-                { stat = "Haste", ["until"] = { value = 25, unit = "percent" }, next = ">" },
-                { stat = "Critical Strike", ["until"] = { value = 1800, unit = "rating" }, next = ">=" },
-                { stat = "Mastery" },
-            },
+            { stat = "Haste", ["until"] = { value = 25, unit = "percent" }, next = ">" },
+            { stat = "Critical Strike", ["until"] = { value = 1800, unit = "rating" }, next = ">=" },
+            { stat = "Mastery" },
         })
         assert.equal("Haste (until 25%) > Critical Strike (until 1800 rating) >= Mastery", text)
     end)
