@@ -96,12 +96,20 @@ local function describe(item)
     return ("%s (%d)"):format(item.link, item.itemLevel)
 end
 
+-- Short enough for the plan window's last column.
+local REASONS = {
+    addsSet = "Adds set bonus",
+    keepsSet = "Keeps set bonus",
+    overall = "Better overall",
+    stats = "Better stats",
+}
+
 local function describeChange(change)
     local text = ("%s: %s"):format(SLOT_NAMES[change.slot], describe(change.item))
     if change.old then
         text = text .. " replaces " .. describe(change.old)
-        if change.item.itemLevel < change.old.itemLevel then
-            text = text .. ", for better stats"
+        if change.reason then
+            text = ("%s (%s)"):format(text, REASONS[change.reason]:lower())
         end
     end
     return text
@@ -136,12 +144,11 @@ function Recommend.Preview()
     end
     local preview = { changes = {}, suggestions = {}, notes = {} }
     for i, change in ipairs(result.changes) do
-        local lower = change.old and change.item.itemLevel < change.old.itemLevel
         preview.changes[i] = {
             slotName = SLOT_NAMES[change.slot],
             item = change.item,
             old = change.old,
-            note = change.item.binds and "Asks to bind" or lower and "Better stats" or nil,
+            note = change.item.binds and "Asks to bind" or REASONS[change.reason],
         }
     end
     for i, suggestion in ipairs(result.suggestions) do

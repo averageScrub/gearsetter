@@ -42,6 +42,11 @@ local function clash(a, b)
     return a.itemID == b.itemID and (a.unique or b.unique)
 end
 
+-- How many set bonuses this many pieces give.
+local function bonuses(count)
+    return count >= 4 and 2 or count >= 2 and 1 or 0
+end
+
 -- An option is one way to fill a group of slots: { score, [slot] = item }.
 local function baseScore(item, context)
     local score = ns.Score.Item(item, context.weights)
@@ -207,8 +212,7 @@ local function combine(groups, context)
     for _, state in pairs(states) do
         for key, count in pairs(state.counts) do
             if key:find("^set") then
-                local bonuses = (count >= 2 and 1 or 0) + (count >= 4 and 1 or 0)
-                state.score = state.score + bonuses * context.setValue
+                state.score = state.score + bonuses(count) * context.setValue
             end
         end
         if not best or state.score > best.score then
@@ -316,8 +320,22 @@ local function trinkets(items, context, chosen, suggestions)
     end
 end
 
+-- Why an item was picked when that is not obvious from its item level, or nil.
+local function reasonFor(item, old, counts, wornCounts, context)
+    if not old then
+        return nil
+    end
+    local weaker = baseScore(item, context) < baseScore(old, context)
+    local setBonuses = item.setID and context.sets[item.setID] and bonuses(counts[item.setID]) or 0
+    if weaker and setBonuses > 0 then
+        return setBonuses > bonuses(wornCounts[item.setID] or 0) and "addsSet" or "keepsSet"
+    elseif item.itemLevel < old.itemLevel then
+        return weaker and "overall" or "stats"
+    end
+end
+
 -- context: specID, primary, weights, maxLevel, tank, bestInSlot and trinketRank (both by itemID).
--- Returns { changes = { { slot, item, old } }, suggestions = { { item, old } }, brokenSets }.
+-- Returns { changes = { { slot, item, old, reason } }, suggestions = { { item, old } }, brokenSets }.
 function Optimize.Plan(items, context)
     local worn = {}
     for _, item in ipairs(items) do
@@ -351,10 +369,13 @@ function Optimize.Plan(items, context)
             counts[item.setID] = (counts[item.setID] or 0) + 1
         end
     end
+    for _, change in ipairs(changes) do
+        change.reason = reasonFor(change.item, change.old, counts, wornCounts, context)
+    end
     local brokenSets = {}
     for setID, count in pairs(wornCounts) do
         local now = counts[setID] or 0
-        if (count >= 4 and now < 4) or (count >= 2 and now < 2) then
+        if bonuses(now) < bonuses(count) then
             brokenSets[#brokenSets + 1] = setID
         end
     end

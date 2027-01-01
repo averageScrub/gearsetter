@@ -4,10 +4,10 @@ local _, ns = ...
 local PlanWindow = {}
 ns.PlanWindow = PlanWindow
 
-local WIDTH, MARGIN = 620, 16
+local WIDTH, MARGIN = 740, 16
 local TOP, BOTTOM = 32, 44 -- space for the title bar, and for the Equip button
 local ROW_HEIGHT, ICON = 24, 20
-local SLOT_WIDTH, ITEM_WIDTH, NOTE_WIDTH = 80, 210, 80
+local SLOT_WIDTH, ITEM_WIDTH, NOTE_WIDTH = 80, 260, 105
 local REFRESH_DELAY = 0.1
 
 local frame = CreateFrame("Frame", "GearsetterPlanFrame", UIParent, "DefaultPanelFlatTemplate")
