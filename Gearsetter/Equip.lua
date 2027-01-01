@@ -147,7 +147,9 @@ end)
 local MAX_NAME = 16
 local LAST_SLOT = 19
 -- Left out of sets made here, so that switching sets never changes a shirt or tabard.
-local SHIRT, TABARD = 4, 19
+local NEW_SET_IGNORES = { [4] = true, [19] = true }
+-- Longer than the game needs to save a set.
+local SAVE_TIME = 2
 
 local setEvents = CreateFrame("Frame")
 
@@ -178,24 +180,38 @@ local function weaponIcon()
     return itemID and C_Item.GetItemIconByID(itemID)
 end
 
--- Runs save with these slots left out of the set, then puts back any slots the player has marked
--- in the equipment manager.
-local function withIgnoredSlots(ignored, save)
-    local before = {}
+-- The slots the player had marked in the equipment manager before a save, until they are put back.
+local markedBefore
+
+local function markIgnored(slots)
+    C_EquipmentSet.ClearIgnoredSlotsForSave()
     for slot = 1, LAST_SLOT do
-        before[slot] = C_EquipmentSet.IsSlotIgnoredForSave(slot)
-    end
-    local function apply(slots)
-        C_EquipmentSet.ClearIgnoredSlotsForSave()
-        for slot = 1, LAST_SLOT do
-            if slots[slot] then
-                C_EquipmentSet.IgnoreSlotForSave(slot)
-            end
+        if slots[slot] then
+            C_EquipmentSet.IgnoreSlotForSave(slot)
         end
     end
-    apply(ignored)
+end
+
+-- Runs save with these slots left out of the set. The game reads them a moment after it is asked to
+-- save, so the player's own marks are only put back later.
+local function withIgnoredSlots(ignored, save)
+    if not markedBefore then
+        markedBefore = {}
+        for slot = 1, LAST_SLOT do
+            markedBefore[slot] = C_EquipmentSet.IsSlotIgnoredForSave(slot)
+        end
+    end
+    local marks = markedBefore
+    marks.saves = (marks.saves or 0) + 1
+    markIgnored(ignored)
     save()
-    apply(before)
+    C_Timer.After(SAVE_TIME, function()
+        marks.saves = marks.saves - 1
+        if marks.saves == 0 then
+            markIgnored(marks)
+            markedBefore = nil
+        end
+    end)
 end
 
 local function updateSet(setID)
@@ -231,7 +247,7 @@ local function createSet(name, specIndex)
         return
     end
     creating = { name = name, specIndex = specIndex }
-    withIgnoredSlots({ [SHIRT] = true, [TABARD] = true }, function()
+    withIgnoredSlots(NEW_SET_IGNORES, function()
         C_EquipmentSet.CreateEquipmentSet(name, weaponIcon())
     end)
     finishCreating()

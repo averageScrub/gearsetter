@@ -194,7 +194,7 @@ describe("addon", function()
                 end,
                 GetEquipmentSetID = function(name)
                     for setID, set in ipairs(game.sets) do
-                        if set.name == name then
+                        if set.name == name and not set.making then
                             return setID
                         end
                     end
@@ -222,27 +222,28 @@ describe("addon", function()
                 AssignSpecToEquipmentSet = function(setID, spec)
                     game.sets[setID].spec = spec
                 end,
+                -- The game saves and makes sets a moment later, with what is worn and ignored by then.
                 SaveEquipmentSet = function(setID, icon)
-                    local set = game.sets[setID]
-                    set.icon, set.items, set.ignored = icon, {}, {}
-                    for slot = 1, 19 do
-                        set.ignored[slot] = game.ignored[slot]
-                        set.items[slot] = not game.ignored[slot] and game.worn[slot] or nil
-                    end
-                end,
-                -- The game makes the set a moment later, with what is worn and ignored now.
-                CreateEquipmentSet = function(name, icon)
-                    local set = { name = name, icon = icon, items = {}, ignored = game.ignored }
-                    for slot, item in pairs(game.worn) do
-                        set.items[slot] = not game.ignored[slot] and item or nil
-                    end
                     table.insert(game.timers, {
                         at = game.now + 0.1,
                         func = function()
-                            table.insert(game.sets, set)
+                            local set = game.sets[setID]
+                            set.making = nil
+                            set.icon, set.items, set.ignored = icon, {}, {}
+                            for slot = 1, 19 do
+                                set.ignored[slot] = game.ignored[slot]
+                                set.items[slot] = not game.ignored[slot] and game.worn[slot] or nil
+                            end
                             fire("EQUIPMENT_SETS_CHANGED")
                         end,
                     })
+                end,
+                CreateEquipmentSet = function(name, icon)
+                    table.insert(
+                        game.sets,
+                        { name = name, icon = icon, items = {}, ignored = {}, making = true }
+                    )
+                    C_EquipmentSet.SaveEquipmentSet(#game.sets, icon)
                 end,
             },
             Minimap = {
@@ -823,6 +824,7 @@ describe("addon", function()
             assert.same({ [1] = "Gone" }, set.items)
             assert.equal("Mine", game.question.name)
             game.question.dialog.OnAccept(nil, game.question.data)
+            runTimers()
             assert.equal("Helm", set.items[1])
             assert.equal(7, set.icon)
             assert.same({ [2] = true }, set.ignored)
@@ -832,6 +834,24 @@ describe("addon", function()
             equip()
             assert.is_nil(game.question)
             assert.equal("Better", set.items[1])
+        end)
+
+        it("puts the player's marked slots back when two saves overlap", function()
+            game.ignored = { [5] = true }
+            slash("equip")
+            while #game.sets == 0 or game.sets[1].making do
+                table.sort(game.timers, function(a, b)
+                    return a.at < b.at
+                end)
+                local timer = table.remove(game.timers, 1)
+                game.now = timer.at
+                timer.func()
+            end
+            ns.Equip.SaveSet()
+            runTimers()
+            assert.is_true(game.sets[1].ignored[4])
+            assert.is_nil(game.sets[1].ignored[5])
+            assert.same({ [5] = true }, game.ignored)
         end)
 
         it("leaves a refused set alone until sets are turned off and on", function()
@@ -853,6 +873,7 @@ describe("addon", function()
             equip()
             game.question.data.specIndex = 2 -- the player is in spec 1 by now
             game.question.dialog.OnAccept(nil, game.question.data)
+            runTimers()
             assert.same({ [1] = "Gone" }, set.items)
         end)
 
