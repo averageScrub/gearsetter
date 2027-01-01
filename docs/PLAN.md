@@ -92,12 +92,14 @@ cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back
 
 ### Equipment sets
 
-After a run finishes, `Equip.SaveSet` saves the worn gear to the equipment set tied to the spec [confirmed].
-Without one it uses a set named after the spec, or makes it with the main hand's icon, leaving out
-shirt and tabard. A set the player made is only changed after they agree once, and keeps its icon and
-ignored slots. The game seems to read ignored slots a moment after the save call, so they stay marked for
-2 seconds [test]. A run stopped by combat saves nothing; one that finishes as a fight starts saves after it. Choices are kept per character by set name.
-`/gearsetter sets` turns it off. `C_EquipmentSet` calls follow Blizzard's equipment manager [source].
+After a run finishes, `Equip.SaveSet` saves the worn gear to the equipment set tied to the spec
+[confirmed]. Without one it uses a set named after the spec, or makes it with the main hand's icon,
+leaving out shirt and tabard. A set the player made is only changed after they agree once, and keeps
+its icon and ignored slots. `CreateEquipmentSet` saves ignored slots as empty, so equipping the set
+would take those items off; saving again straight away records them as ignored [confirmed]. A run
+stopped by combat saves nothing; one that finishes as a fight starts saves after it. Choices are
+kept per character by set name. `/gearsetter sets` turns it off. `C_EquipmentSet` calls follow
+Blizzard's equipment manager [source].
 
 ## Choosing gear
 

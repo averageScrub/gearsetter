@@ -194,7 +194,7 @@ describe("addon", function()
                 end,
                 GetEquipmentSetID = function(name)
                     for setID, set in ipairs(game.sets) do
-                        if set.name == name and not set.making then
+                        if set.name == name then
                             return setID
                         end
                     end
@@ -222,28 +222,23 @@ describe("addon", function()
                 AssignSpecToEquipmentSet = function(setID, spec)
                     game.sets[setID].spec = spec
                 end,
-                -- The game saves and makes sets a moment later, with what is worn and ignored by then.
                 SaveEquipmentSet = function(setID, icon)
-                    table.insert(game.timers, {
-                        at = game.now + 0.1,
-                        func = function()
-                            local set = game.sets[setID]
-                            set.making = nil
-                            set.icon, set.items, set.ignored = icon, {}, {}
-                            for slot = 1, 19 do
-                                set.ignored[slot] = game.ignored[slot]
-                                set.items[slot] = not game.ignored[slot] and game.worn[slot] or nil
-                            end
-                            fire("EQUIPMENT_SETS_CHANGED")
-                        end,
-                    })
+                    local set = game.sets[setID]
+                    set.icon, set.items, set.ignored = icon, {}, {}
+                    for slot = 1, 19 do
+                        set.ignored[slot] = game.ignored[slot]
+                        set.items[slot] = not game.ignored[slot] and game.worn[slot] or nil
+                    end
+                    fire("EQUIPMENT_SETS_CHANGED")
                 end,
+                -- As the real game does: ignored slots are left out, but not recorded as ignored.
                 CreateEquipmentSet = function(name, icon)
-                    table.insert(
-                        game.sets,
-                        { name = name, icon = icon, items = {}, ignored = {}, making = true }
-                    )
+                    table.insert(game.sets, { name = name })
                     C_EquipmentSet.SaveEquipmentSet(#game.sets, icon)
+                    game.sets[#game.sets].ignored = {}
+                end,
+                GetItemIDs = function(setID)
+                    return game.sets[setID].items
                 end,
             },
             Minimap = {
@@ -800,6 +795,7 @@ describe("addon", function()
             assert.equal(1, set.spec)
             assert.equal(game.items.Staff.id, set.icon)
             assert.same({ [1] = "Helm", [16] = "Staff" }, set.items)
+            assert.same({ [4] = true, [19] = true }, set.ignored)
             assert.same({}, game.ignored)
         end)
 
@@ -836,22 +832,20 @@ describe("addon", function()
             assert.equal("Better", set.items[1])
         end)
 
-        it("puts the player's marked slots back when two saves overlap", function()
-            game.ignored = { [5] = true }
-            slash("equip")
-            while #game.sets == 0 or game.sets[1].making do
-                table.sort(game.timers, function(a, b)
-                    return a.at < b.at
-                end)
-                local timer = table.remove(game.timers, 1)
-                game.now = timer.at
-                timer.func()
-            end
-            ns.Equip.SaveSet()
-            runTimers()
-            assert.is_true(game.sets[1].ignored[4])
-            assert.is_nil(game.sets[1].ignored[5])
-            assert.same({ [5] = true }, game.ignored)
+        it("repairs a set it made that would take off the shirt", function()
+            equip()
+            game.sets[1].ignored = {}
+            equip()
+            assert.same({ [4] = true, [19] = true }, game.sets[1].ignored)
+            assert.equal("Shirt", game.worn[4])
+        end)
+
+        it("keeps a shirt the player saved into a set it made", function()
+            equip()
+            game.sets[1].ignored, game.sets[1].items[4] = { [19] = true }, "Shirt"
+            equip()
+            assert.same({ [19] = true }, game.sets[1].ignored)
+            assert.equal("Shirt", game.sets[1].items[4])
         end)
 
         it("leaves a refused set alone until sets are turned off and on", function()
