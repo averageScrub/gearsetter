@@ -3,7 +3,7 @@
 ## Notes: Equips the gear from your bags that your spec's guide recommends.
 ## Author: averageScrub
 ## Version: @project-version@
-## SavedVariables: GearsetterDB, GearsetterProbeDB
+## SavedVariables: GearsetterDB
 ## AllowLoadGameType: standard
 ## X-License: MIT (code only, guide data belongs to Icy Veins and its authors)
 
@@ -23,10 +23,11 @@ Data\Warlock.lua
 Data\Warrior.lua
 
 Core\Guide.lua
-Core\ItemLink.lua
+Core\Score.lua
+Core\Weapons.lua
+Core\Optimize.lua
 Main.lua
+Gear.lua
 Equip.lua
-
-#@debug@
-Dev\Probe.lua
-#@end-debug@
+Recommend.lua
+UI\EquipButton.lua

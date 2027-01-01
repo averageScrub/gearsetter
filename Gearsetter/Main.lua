@@ -28,14 +28,17 @@ end
 
 SLASH_GEARSETTER1 = "/gearsetter"
 SlashCmdList.GEARSETTER = function(message)
-    local command, rest = message:match("^%s*(%S*)%s*(.-)%s*$")
-    command = command:lower()
+    local command = strtrim(message):lower()
     if command == "" then
         showGuide()
-    elseif command == "test" and ns.Probe then
-        ns.Probe(rest)
+    elseif command == "equip" then
+        ns.Recommend.Equip()
+    elseif command == "plan" then
+        ns.Recommend.ShowPlan()
     else
-        ns.Print("Unknown command. Type /gearsetter to see your spec's stat priority.")
+        ns.Print("/gearsetter equip: wear the best gear from your bags")
+        ns.Print("/gearsetter plan: show what that would change, without changing it")
+        ns.Print("/gearsetter: show your spec's stat priority")
     end
 end
 

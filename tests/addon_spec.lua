@@ -1,9 +1,8 @@
--- Runs the whole addon against a small fake of the WoW API. This catches load errors and the
--- probe's own logic. It says nothing about how the real client behaves.
+-- Runs the whole addon against a small fake of the WoW API. This catches load errors and mistakes
+-- in the equip run. It says nothing about how the real client behaves.
 local load = require("tests.load")
 
-local NEW = "|cnIQ4:|Hitem:100::::::::90:265:::::::::|h[New Helm]|h|r"
-local OLD = "|cnIQ3:|Hitem:200:7:8:::::::90:265:::::::::|h[Old Helm]|h|r"
+local AGI = "ITEM_MOD_AGILITY_SHORT"
 
 describe("addon", function()
     local game, printed, real
@@ -12,10 +11,33 @@ describe("addon", function()
         return table.concat(printed, "\n")
     end
 
+    local function count(text)
+        return select(2, output():gsub(text, ""))
+    end
+
     local function fire(...)
         for _, handler in ipairs(game.handlers) do
             handler({ UnregisterEvent = function() end }, ...)
         end
+    end
+
+    -- name -> what the game knows about the item. Links are just names.
+    local function define(name, equipLoc, level, agility, extra)
+        game.items[name] = { equipLoc = equipLoc, level = level, stats = { [AGI] = agility }, bound = true }
+        for key, value in pairs(extra or {}) do
+            game.items[name][key] = value
+        end
+        game.nextID = game.nextID + 1
+        game.items[name].id = game.nextID
+        return name
+    end
+
+    local function swapIn()
+        local from, target = game.cursor.from, game.pending
+        game.worn[target], game.bag[from] = game.bag[from], game.worn[target]
+        game.items[game.worn[target]].bound = true
+        game.cursor = nil
+        fire("PLAYER_EQUIPMENT_CHANGED", target)
     end
 
     -- What Blizzard's popup does for each button. Closing always cancels the pending equip.
@@ -28,24 +50,39 @@ describe("addon", function()
         game.popup = false
         CancelPendingEquip(0)
         if accept then
-            fire("PLAYER_EQUIPMENT_CHANGED", 1)
+            swapIn()
         end
     end
 
     local function runTimers()
-        while #game.timers > 0 do
-            table.remove(game.timers, 1)()
+        local limit = 500
+        while #game.timers > 0 and limit > 0 do
+            limit = limit - 1
+            table.sort(game.timers, function(a, b)
+                return a.at < b.at
+            end)
+            local timer = table.remove(game.timers, 1)
+            game.now = math.max(game.now, timer.at)
+            timer.func()
         end
+        assert(limit > 0, "timers never finished")
     end
 
     local function fakes()
+        local function info(link)
+            return game.items[link]
+        end
         local function frame()
             return setmetatable({
-                SetScript = function(_, _, handler)
-                    table.insert(game.handlers, handler)
+                SetScript = function(_, script, handler)
+                    if script == "OnEvent" then
+                        table.insert(game.handlers, handler)
+                    elseif script == "OnClick" then
+                        game.click = handler
+                    end
                 end,
-                GetBagAndSlot = function()
-                    return 0, 1
+                GetFrameLevel = function()
+                    return 1
                 end,
                 SetHyperlink = function(_, link)
                     game.tooltip = link
@@ -59,54 +96,77 @@ describe("addon", function()
                 end,
             })
         end
-        return {
+        local result = {
             print = function(text)
                 printed[#printed + 1] = text
             end,
-            date = os.date,
-            GetTime = os.clock,
+            strtrim = function(text)
+                return text:match("^%s*(.-)%s*$")
+            end,
+            tContains = function(list, value)
+                for _, entry in ipairs(list) do
+                    if entry == value then
+                        return true
+                    end
+                end
+                return false
+            end,
             SlashCmdList = {},
             CreateFrame = frame,
+            UIParent = {},
+            PaperDollFrame = {},
+            PaperDollItemsFrame = frame(),
+            CharacterSecondaryHandSlot = {},
+            GameTooltip = frame(),
+            LE_UNIT_STAT_STRENGTH = 1,
+            LE_UNIT_STAT_AGILITY = 2,
             InCombatLockdown = function()
                 return game.combat
-            end,
-            GetBuildInfo = function()
-                return "12.1.7", "71586", "", 120107
             end,
             UnitLevel = function()
                 return 90
             end,
-            UnitClass = function()
-                return "Warlock", "WARLOCK"
+            GameRulesUtil = {
+                IsPlayerAtEffectiveMaxLevel = function()
+                    return true
+                end,
+            },
+            IsItemPreferredArmorType = function()
+                return true
             end,
             GetInventoryItemLink = function(_, slot)
-                return slot == 1 and game.worn or nil
+                return game.worn[slot]
             end,
             CursorHasItem = function()
                 return game.cursor ~= nil
             end,
+            -- Dropping an item the game is asking about cancels its pending equip again.
             ClearCursor = function()
-                game.cursor = nil
-            end,
-            EquipCursorItem = function()
-                if game.combat then
-                    error("blocked by the game")
-                elseif game.bound and not game.warbound then
-                    game.worn, game.bag, game.cursor = game.cursor, game.worn, nil
-                    fire("PLAYER_EQUIPMENT_CHANGED", 1)
-                else
-                    game.popup = true
-                    fire("EQUIP_BIND_CONFIRM", 0, ItemLocation:CreateFromBagAndSlot(0, 1))
+                if game.cursor then
+                    game.cursor = nil
+                    CancelPendingEquip(0)
                 end
             end,
             GetCursorInfo = function()
                 if game.cursor then
-                    return "item", 100, game.cursor
+                    return "item", 1, game.cursor.link
                 end
             end,
-            EquipPendingItem = function()
-                game.worn, game.bag, game.cursor = game.cursor, game.worn, nil
+            EquipCursorItem = function(target)
+                assert(not game.combat, "blocked by the game")
+                local item = info(game.cursor.link)
+                game.pending = target
+                if item.stuck then
+                    return
+                elseif item.bound and not item.warbound then
+                    swapIn()
+                else
+                    game.popup = true
+                    local location = ItemLocation:CreateFromBagAndSlot(0, game.cursor.from)
+                    fire("EQUIP_BIND_CONFIRM", 0, location)
+                end
             end,
+            EquipPendingItem = function() end,
             CancelPendingEquip = function() end,
             StaticPopup_Visible = function(which)
                 if game.popup and which == "EQUIP_BIND" then
@@ -120,11 +180,22 @@ describe("addon", function()
                     hook(...)
                 end)
             end,
-            UIParent = {},
-            ItemLocation = { CreateFromBagAndSlot = frame },
+            ItemLocation = {
+                CreateFromBagAndSlot = function(_, bag, slot)
+                    return {
+                        link = game.bag[slot],
+                        GetBagAndSlot = function()
+                            return bag, slot
+                        end,
+                    }
+                end,
+                CreateFromEquipmentSlot = function(_, slot)
+                    return { link = game.worn[slot] }
+                end,
+            },
             C_Timer = {
-                After = function(_, func)
-                    table.insert(game.timers, func)
+                After = function(delay, func)
+                    table.insert(game.timers, { at = game.now + delay, func = func })
                 end,
             },
             C_SpecializationInfo = {
@@ -132,63 +203,90 @@ describe("addon", function()
                     return 1
                 end,
                 GetSpecializationInfo = function()
-                    return game.specID
+                    return game.specID, nil, nil, nil, nil, 2
                 end,
             },
             C_ClassTalents = {
                 GetActiveHeroTalentSpec = function()
-                    return 58
-                end,
-                GetHeroTalentSpecsForClassSpec = function()
-                    return { 57, 58 }, 71
+                    return 65
                 end,
             },
             C_Container = {
                 GetContainerNumSlots = function(bag)
-                    return bag == 0 and 1 or 0
+                    return bag == 0 and 10 or 0
                 end,
-                GetContainerItemInfo = function()
-                    return { hyperlink = game.bag, isBound = game.bound, isLocked = false }
+                GetContainerItemInfo = function(_, slot)
+                    local link = game.bag[slot]
+                    return link and { hyperlink = link, isBound = info(link).bound, isLocked = false }
                 end,
-                PickupContainerItem = function()
-                    game.cursor = game.bag
+                PickupContainerItem = function(_, slot)
+                    game.cursor = { link = game.bag[slot], from = slot }
                 end,
             },
             C_PlayerInfo = {
-                CanUseItem = function()
-                    return true
+                CanUseItem = function(itemID)
+                    return itemID ~= game.unusable
                 end,
             },
             C_Item = {
                 IsEquippableItem = function()
                     return true
                 end,
-                IsBoundToAccountUntilEquip = function()
-                    return game.warbound
+                IsBoundToAccountUntilEquip = function(location)
+                    return info(location.link).warbound or false
                 end,
                 GetItemInfoInstant = function(link)
-                    return tonumber(link:match("item:(%d+)")), "", "", "INVTYPE_HEAD"
+                    return info(link).id, "", "", info(link).equipLoc, 0, 4, 2
+                end,
+                GetItemInfo = function(link)
+                    if info(link).loading then
+                        return nil
+                    end
+                    return link, link, 4, 1, info(link).minLevel or 1
                 end,
                 GetItemUniquenessByID = function()
-                    error("not available")
+                    return false
                 end,
-                GetDetailedItemLevelInfo = function()
-                    return 700
+                GetDetailedItemLevelInfo = function(link)
+                    return info(link).level
                 end,
-                GetItemInfo = function() end,
-                GetItemStats = function()
-                    return { ITEM_MOD_HASTE_RATING_SHORT = 5 }
+                GetItemStats = function(link)
+                    return info(link).stats
                 end,
-                EquipItemByName = function(link)
-                    game.bag, game.worn = game.worn, link
+                GetItemSpecInfo = function(link)
+                    return info(link).specs
+                end,
+                GetItemSetInfo = function()
+                    return "Test Set"
                 end,
             },
         }
+        for name, text in pairs({
+            HEADSLOT = "Head",
+            NECKSLOT = "Neck",
+            SHOULDERSLOT = "Shoulders",
+            CHESTSLOT = "Chest",
+            WAISTSLOT = "Waist",
+            LEGSSLOT = "Legs",
+            FEETSLOT = "Feet",
+            WRISTSLOT = "Wrist",
+            HANDSSLOT = "Hands",
+            FINGER0SLOT = "Finger",
+            FINGER1SLOT = "Finger",
+            TRINKET0SLOT = "Trinket",
+            TRINKET1SLOT = "Trinket",
+            BACKSLOT = "Back",
+            MAINHANDSLOT = "Main Hand",
+            SECONDARYHANDSLOT = "Off Hand",
+        }) do
+            result[name] = text
+        end
+        return result
     end
 
     before_each(function()
-        game = { timers = {}, handlers = {}, worn = OLD, bag = NEW, bound = true, warbound = false }
-        game.combat, game.specID = false, 265
+        game = { timers = {}, handlers = {}, items = {}, worn = {}, bag = {}, nextID = 0, now = 0 }
+        game.combat, game.specID = false, 269
         printed, real = {}, {}
         for name, value in pairs(fakes()) do
             real[name] = rawget(_G, name) or false
@@ -201,7 +299,6 @@ describe("addon", function()
         for name, value in pairs(real) do
             rawset(_G, name, value or nil)
         end
-        rawset(_G, "GearsetterProbeDB", nil)
     end)
 
     local function slash(text)
@@ -210,111 +307,155 @@ describe("addon", function()
 
     it("shows the guide for the current spec with its credit", function()
         slash("")
-        assert.matches("affliction warlock, Hellcaller", output(), 1, true)
-        assert.matches("Motoko on Icy Veins: https://www.icy-veins.com/", output(), 1, true)
+        assert.matches("windwalker monk, Shado-Pan", output(), 1, true)
+        assert.matches("on Icy Veins: https://www.icy-veins.com/", output(), 1, true)
     end)
 
     it("explains itself when there is no spec yet", function()
-        game.specID = 1454
-        slash("")
+        game.specID = 1450
+        slash("equip")
         assert.matches("Choose a specialization first", output(), 1, true)
+        slash("equip")
+        assert.equal(2, count("Choose a specialization first"))
     end)
 
-    it("scan records every item and survives a failing call", function()
-        slash("test scan")
-        assert.matches("Recorded 2 items", output(), 1, true)
-        local items, errors = 0, 0
-        for _, entry in ipairs(GearsetterProbeDB.runs[1].entries) do
-            items = items + (entry.kind == "item" and 1 or 0)
-            errors = errors + (entry.kind == "error" and 1 or 0)
-        end
-        assert.equal(2, items)
-        assert.equal(2, errors)
-    end)
-
-    it("swap equips the new item and puts the old one back", function()
-        slash("test swap")
-        assert.equal(NEW, game.worn)
+    it("equips every upgrade, from the button or the command", function()
+        game.worn[1], game.worn[7] =
+            define("OldHelm", "INVTYPE_HEAD", 200, 50), define("OldLegs", "INVTYPE_LEGS", 200, 50)
+        game.bag[1], game.bag[2] =
+            define("NewHelm", "INVTYPE_HEAD", 250, 80), define("NewLegs", "INVTYPE_LEGS", 250, 80)
+        game.bag[3] = define("WorseHelm", "INVTYPE_HEAD", 100, 10)
+        game.click()
         runTimers()
-        assert.equal(OLD, game.worn)
-        assert.matches("Swapped and restored", output(), 1, true)
+        assert.equal("NewHelm", game.worn[1])
+        assert.equal("NewLegs", game.worn[7])
+        assert.equal("OldHelm", game.bag[1])
+        assert.matches("Head: NewHelm (250) replaces OldHelm (200)", output(), 1, true)
+        assert.matches("Changed 2 items", output(), 1, true)
+        slash("equip")
+        runTimers()
+        assert.matches("already wearing the best", output(), 1, true)
     end)
 
-    it("refuses to equip in combat without calling the blocked function", function()
-        game.combat = true
-        slash("test swap")
+    it("plan changes nothing", function()
+        game.worn[1], game.bag[1] =
+            define("Old", "INVTYPE_HEAD", 200, 50), define("New", "INVTYPE_HEAD", 250, 80)
+        slash("plan")
+        assert.equal("Old", game.worn[1])
+        assert.matches("Head: New (250) replaces Old (200)", output(), 1, true)
+    end)
+
+    it("refuses in combat without touching anything", function()
+        game.bag[1], game.combat = define("New", "INVTYPE_HEAD", 250, 80), true
+        slash("equip")
         runTimers()
-        assert.equal(OLD, game.worn)
         assert.is_nil(game.cursor)
         assert.matches("Can't change gear in combat", output(), 1, true)
-        for _, entry in ipairs(GearsetterProbeDB.runs[1].entries) do
-            assert.not_equal("error", entry.kind)
-        end
+        game.combat = false
+        slash("equip")
+        runTimers()
+        assert.equal("New", game.worn[1])
     end)
 
-    it("swap never touches an unbound item", function()
-        game.bound = false
-        slash("test swap")
-        assert.equal(0, #game.timers)
+    it("stops if combat starts part way through", function()
+        game.bag[1], game.bag[2] =
+            define("Helm", "INVTYPE_HEAD", 250, 80), define("Legs", "INVTYPE_LEGS", 250, 80)
+        slash("equip")
+        game.combat = true
+        runTimers()
+        assert.equal("Helm", game.worn[1])
+        assert.is_nil(game.worn[7])
+    end)
+
+    describe("with an item that would bind", function()
+        before_each(function()
+            game.worn[1] = define("Old", "INVTYPE_HEAD", 200, 50)
+            game.bag[1] = define("Bound", "INVTYPE_HEAD", 230, 70)
+            game.bag[2] = define("Boe", "INVTYPE_HEAD", 260, 90, { bound = false })
+            slash("equip")
+            runTimers()
+        end)
+
+        it("wears the best bound item first, then asks, naming the item", function()
+            assert.equal("Bound", game.worn[1])
+            assert.is_true(game.popup)
+            assert.matches("Equipping Boe will bind it to you. It replaces Bound.", output(), 1, true)
+            assert.equal("Boe", game.tooltip)
+        end)
+
+        it("does not start again while the game is asking", function()
+            slash("equip")
+            assert.matches("answer that first", output(), 1, true)
+        end)
+
+        it("puts it back on cancel and does not ask again", function()
+            answer(false)
+            runTimers()
+            assert.is_nil(game.cursor)
+            assert.is_nil(game.tooltip)
+            assert.equal("Bound", game.worn[1])
+            assert.equal(1, count("Kept Boe"))
+            slash("equip")
+            runTimers()
+            assert.is_false(game.popup)
+            assert.matches("already wearing the best", output(), 1, true)
+        end)
+
+        it("leaves the cursor alone on cancel if the player holds something else", function()
+            game.cursor = { link = "Old", from = 1 }
+            answer(false)
+            assert.equal("Old", game.cursor.link)
+        end)
+
+        it("equips it when the player agrees", function()
+            answer(true)
+            runTimers()
+            assert.equal("Boe", game.worn[1])
+            assert.is_nil(game.tooltip)
+            assert.equal(0, count("Kept Boe"))
+            assert.matches("Changed 2 items", output(), 1, true)
+        end)
+    end)
+
+    it("asks about warbound until equipped items even though they look bound", function()
+        game.bag[1] = define("Warbound", "INVTYPE_HEAD", 250, 80, { warbound = true })
+        game.bag[2] = define("Bound", "INVTYPE_HEAD", 230, 70)
+        slash("equip")
+        runTimers()
+        assert.is_true(game.popup)
+        assert.equal("Bound", game.worn[1])
+    end)
+
+    it("gives up on an item the game will not equip, and carries on", function()
+        game.bag[1] = define("Stuck", "INVTYPE_HEAD", 250, 80, { stuck = true })
+        game.bag[2] = define("Legs", "INVTYPE_LEGS", 250, 80)
+        slash("equip")
+        runTimers()
+        assert.equal("Legs", game.worn[7])
         assert.is_nil(game.cursor)
-        assert.matches("Nothing was changed", output(), 1, true)
+        assert.equal(1, count("would not equip Stuck"))
     end)
 
-    it("swap treats a warbound until equipped item as unbound", function()
-        game.warbound = true
-        slash("test swap")
-        assert.equal(0, #game.timers)
-        assert.matches("Nothing was changed", output(), 1, true)
-    end)
-
-    it("names the item that would bind, in chat and in a tooltip", function()
-        game.bound = false
-        slash("test boe " .. NEW)
+    it("skips items the character cannot use, and trinkets made for other specs", function()
+        game.bag[1] = define("TooHigh", "INVTYPE_HEAD", 250, 80, { minLevel = 91 })
+        game.bag[2] = define("Plate", "INVTYPE_LEGS", 250, 80)
+        game.unusable = game.items.Plate.id
+        game.bag[3] = define("TankTrinket", "INVTYPE_TRINKET", 250, 80, { specs = { 268 } })
+        game.bag[4] = define("MyTrinket", "INVTYPE_TRINKET", 250, 80, { specs = { 268, 269 } })
+        slash("equip")
         runTimers()
-        assert.matches("Equipping " .. NEW .. " will bind it to you. It replaces " .. OLD, output(), 1, true)
-        assert.equal(NEW, game.tooltip)
+        assert.same({ [13] = "MyTrinket" }, game.worn)
     end)
 
-    it("puts the item back when the player cancels the bind", function()
-        game.bound = false
-        slash("test boe " .. NEW)
+    it("waits for item details instead of guessing", function()
+        game.bag[1] = define("New", "INVTYPE_HEAD", 250, 80, { loading = true })
+        slash("equip")
         runTimers()
-        answer(false)
-        assert.is_nil(game.cursor)
-        assert.is_nil(game.tooltip)
-        assert.equal(OLD, game.worn)
-        assert.equal(NEW, game.bag)
-        local _, count = output():gsub("Cancelled", "")
-        assert.equal(1, count)
-    end)
-
-    it("leaves the cursor alone on cancel if the player is holding something else", function()
-        game.bound = false
-        slash("test boe " .. NEW)
-        game.cursor = OLD
-        answer(false)
-        assert.equal(OLD, game.cursor)
-    end)
-
-    it("equips the item when the player accepts the bind", function()
-        game.bound = false
-        slash("test boe " .. NEW)
+        assert.is_nil(game.worn[1])
+        assert.matches("still loading", output(), 1, true)
+        game.items.New.loading = nil
+        slash("equip")
         runTimers()
-        answer(true)
-        assert.equal(NEW, game.worn)
-        assert.is_nil(game.tooltip)
-        assert.matches("Equipped " .. NEW, output(), 1, true)
-        assert.is_nil(output():find("Cancelled", 1, true))
-    end)
-
-    it("boe only acts on an unbound item the player linked", function()
-        slash("test boe")
-        slash("test boe " .. NEW)
-        assert.is_nil(game.cursor)
-        game.bound = false
-        slash("test boe " .. NEW)
-        assert.equal(NEW, game.cursor)
-        runTimers()
-        assert.equal(OLD, game.worn)
+        assert.equal("New", game.worn[1])
     end)
 end)

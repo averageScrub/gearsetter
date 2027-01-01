@@ -1,6 +1,6 @@
 # Gearsetter plan
 
-Status: skeleton and in-game probe. API facts marked [wiki] were read on warcraft.wiki.gg, and
+Status: scoring, equip command and button built, and tried in game. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
 2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
@@ -32,6 +32,9 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 Recommendation for v1: character panel button, compartment entry, standalone window, slash command.
 
+Plan window, in its own PR: shows what `/gearsetter plan` prints, with item names that show their
+tooltips on mouseover.
+
 GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, BiS, Credits.
 
 ## Equip flow
@@ -45,8 +48,8 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
 5. Score the candidates and choose the best legal set.
 6. Split out items that would bind. `isBound` from `GetContainerItemInfo` is not enough:
    warbound-until-equipped items report `isBound = true` [confirmed]. Use `Equip.WouldBind`.
-7. Equip the already-bound items. Show one confirmation listing the binding items, each with its
-   own accept or skip. Never auto-accept a bind.
+7. Equip the already-bound items, then ask about binding ones one at a time through the game's own
+   popup. Never auto-accept a bind. A declined item is not asked about again until /reload.
 8. Report what changed, what was skipped and why.
 
 `C_Item.EquipItemByName(itemInfo, dstSlot)` is the equip call; the global version was removed in
@@ -72,8 +75,8 @@ current spec on items that adapt [confirmed]. It leaves out gems and enchants
 filled or not [confirmed].
 
 Score = sum of stat amount x weight. Guides give an order, not weights, so weights are a house rule:
-primary stat highest, then secondaries stepping down by rank, with equal weights for ties. Exact
-numbers get tuned against fixtures, and the GUI should call them approximate.
+primary stat 1, best secondary 0.6, then down 0.05 per rank (half that for `>=`). For Strength and
+Agility specs, weapon damage also counts. Call the numbers approximate wherever they are shown.
 
 What the 40 guides agree on, and the scoring must reproduce:
 
@@ -86,18 +89,27 @@ Some guides have several lists. The universal macro uses the one marked `default
 player pick another. Defaults are house choices: raid for healers, defensive for tanks, single
 target for Feral, and the Mythic+ list for Beast Mastery because its guide prefers it for all-round play.
 
-Needs explicit rules:
+Rules, all in `Core/` with their numbers at the top of each file:
 
-- Rings and trinkets: pick the best pair, respecting unique-equipped.
-- Weapons: compare whole setups (two-hander, main + off hand, dual wield) using spec rules.
-- Tier sets: never silently break an active 2- or 4-piece bonus.
-- Crafted embellishments: respect the equip limit.
-- Trinkets while levelling: treat like any other slot, comparing item level and stats.
-- Trinkets at max level: leave alone unless the upgrade is obvious: an empty slot, or a large item
-  level lead (threshold to be tuned). The guide's trinket tiers can veto a swap, so a listed
-  trinket is never replaced by an unlisted or lower-tier one. Otherwise only suggest.
+- The whole set is chosen together, which finds the true best under every limit.
+- Rings: the best pair, respecting unique-equipped.
+- Weapons: whole setups are compared, using each spec's allowed setups in `Core/Weapons.lua`. At
+  equal item level a two-hander and a pair count as even. An unsuitable setup is only used when
+  there is nothing else.
+- Tier sets: each 2- or 4-piece bonus is worth 5% of everything worn. That covers active bonuses,
+  and at max level the spec's current tier set. Ending a bonus is always announced.
+- Crafted embellishments and other limited categories: respect the limit.
+- Armour type: another type than the class's own counts for 60%, since it loses the 5% bonus.
+- Trinkets while levelling: take the higher item level.
+- Trinkets at max level: leave alone unless a slot is empty or the lead is 20 item levels. A
+  trinket in the guide's tiers is never replaced by an unlisted or lower-tier one. Better-ranked
+  trinkets that do not meet the lead are only suggested.
+- Trinkets made for other specs, or with only stamina (except for tanks), are skipped.
 - Shirt and tabard: never touched.
-- Small gains: ignore upgrades below a threshold to avoid churn.
+- Small gains: a change must beat the worn item by 2%.
+
+Not handled yet: diminishing returns, thresholds such as "Haste until 25%" (the stat keeps its first
+place), Shadow Priest's rating ranges, the value of sockets, and the blacklist.
 
 ## Guide data
 
@@ -133,7 +145,7 @@ every refresh, since the parser cannot tell when a note has gone stale.
 ## Repo
 
 ```
-Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated), Dev/ (not released)
+Gearsetter/        addon: TOC, Core/ (pure logic), UI/, Data/ (generated)
 data/specs/        JSON source of truth
 tools/             parser, validator, Lua generator
 tests/             busted specs and item fixtures
@@ -159,23 +171,11 @@ CurseForge, Wago, WoWInterface and GitHub Releases. Needs API tokens as repo sec
 
 Branches: feature branches PR into `release`, with CI required. Tag from `release`.
 
-## In-game probe
-
-`Gearsetter/Dev/Probe.lua` answers the [test] items, then gets deleted. Results are saved in
-`GearsetterProbeDB`.
-
-| Command | Checks |
-|---|---|
-| `/gearsetter test scan` | Hero tree IDs, item stats with and without gems and enchants, uniqueness, bind flags |
-| `/gearsetter test swap` | Equipping by bag position, and by link without a key press. Run in and out of combat |
-| `/gearsetter test boe [item]` | Which bind event fires. Never confirms the bind |
-| `/gearsetter test buttons` | Sample equip button on the character panel |
-
 ## Order of work
 
 1. Guide data, committed to `main`
 2. Repo scaffolding and CI
-3. Throwaway in-game probe for every [test] item
+3. Throwaway in-game probe for every [test] item (done)
 4. Scoring core with tests
 5. Equip flow, macro and BoE confirmation
 6. UI design, then the GUI
