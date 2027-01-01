@@ -25,6 +25,7 @@ Data\Warrior.lua
 Core\Guide.lua
 Core\ItemLink.lua
 Main.lua
+Equip.lua
 
 #@debug@
 Dev\Probe.lua

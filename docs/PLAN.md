@@ -2,7 +2,7 @@
 
 Status: skeleton and in-game probe. API facts marked [wiki] were read on warcraft.wiki.gg, and
 [source] in Blizzard's UI source for 12.1.7.71586 (github.com/Gethe/wow-ui-source), both on
-2027-01-01. Items marked [test] still need checking in the game client.
+2027-01-01. [confirmed] means seen in the game client, and [test] still needs checking there.
 
 ## Goal
 
@@ -38,12 +38,13 @@ GUI pages: Priorities (opens on current class, spec and hero tree), Blacklist, B
 
 1. Refuse in combat and say why. Do not queue silently.
 2. Detect spec and hero tree. `C_ClassTalents.GetActiveHeroTalentSpec()` returns a SubTreeID or
-   nil [wiki]. On nil (low level), fall back to the spec's default priority. Void-Scarred has no
-   ID listed on the wiki, and may share 34 with Fel-Scarred [test].
+   nil [wiki]. On nil (low level), fall back to the spec's default priority. Void-Scarred is
+   126, which the wiki does not list [confirmed].
 3. Collect equipped items and bags 0-4. Banks are excluded.
 4. Drop blacklisted items and anything the character cannot equip.
 5. Score the candidates and choose the best legal set.
-6. Split out items that would bind. `GetContainerItemInfo` exposes `isBound` [wiki].
+6. Split out items that would bind. `isBound` from `GetContainerItemInfo` is not enough:
+   warbound-until-equipped items report `isBound = true` [confirmed]. Use `Equip.WouldBind`.
 7. Equip the already-bound items. Show one confirmation listing the binding items, each with its
    own accept or skip. Never auto-accept a bind.
 8. Report what changed, what was skipped and why.
@@ -55,14 +56,19 @@ Two sibling events cover items that are still refundable or tradeable:
 answers all three with `EquipPendingItem(slot)` or `CancelPendingEquip(slot)` [source].
 Warbound-until-equipped items are found with `C_Item.IsBoundToAccountUntilEquip(itemLocation)`
 [source] and need the same confirmation.
-The wiki does not state the combat or hardware-event rules for these calls [test].
-Two copies of one item at different item levels must be told apart, so equipping by
-bag position (pickup, then `EquipCursorItem(slot)`) may be safer than by link [test].
+Out of combat, no key press or click is needed [confirmed]. Behaviour in combat is not recorded
+yet [test]. Equip by bag position (pickup, then `EquipCursorItem(slot)`), which works [confirmed]
+and tells apart two copies of one item.
+
+The slot in the bind events is an index for the pending equip (0 when tested on gloves), not an
+inventory slot [confirmed]. Blizzard's popup does not name the item, and Cancel leaves it on the
+cursor [confirmed]. `Equip.lua` names it in chat and a tooltip, and puts it back on Cancel [test].
 
 ## Choosing gear
 
-`C_Item.GetItemStats(link)` gives stats per item [wiki]. Whether it includes gems and enchants is
-not documented [test]; the aim is to compare base items so an enchanted old item is not favoured.
+`C_Item.GetItemStats(link)` gives stats per item, with the primary stat already matched to the
+current spec on items that adapt [confirmed]. Whether it includes gems and enchants is unknown, as
+no scanned item had any [test]; the aim is to compare base items so an enchanted old item is not favoured.
 
 Score = sum of stat amount x weight. Guides give an order, not weights, so weights are a house rule:
 primary stat highest, then secondaries stepping down by rank, with equal weights for ties. Exact

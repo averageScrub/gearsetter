@@ -12,6 +12,26 @@ describe("addon", function()
         return table.concat(printed, "\n")
     end
 
+    local function fire(...)
+        for _, handler in ipairs(game.handlers) do
+            handler({ UnregisterEvent = function() end }, ...)
+        end
+    end
+
+    -- What Blizzard's popup does for each button. Closing always cancels the pending equip.
+    local function answer(accept)
+        if accept then
+            EquipPendingItem(0)
+        else
+            CancelPendingEquip(0)
+        end
+        game.popup = false
+        CancelPendingEquip(0)
+        if accept then
+            fire("PLAYER_EQUIPMENT_CHANGED", 1)
+        end
+    end
+
     local function runTimers()
         while #game.timers > 0 do
             table.remove(game.timers, 1)()
@@ -20,7 +40,20 @@ describe("addon", function()
 
     local function fakes()
         local function frame()
-            return setmetatable({}, {
+            return setmetatable({
+                SetScript = function(_, _, handler)
+                    table.insert(game.handlers, handler)
+                end,
+                GetBagAndSlot = function()
+                    return 0, 1
+                end,
+                SetHyperlink = function(_, link)
+                    game.tooltip = link
+                end,
+                Hide = function()
+                    game.tooltip = nil
+                end,
+            }, {
                 __index = function()
                     return function() end
                 end,
@@ -56,10 +89,38 @@ describe("addon", function()
                 game.cursor = nil
             end,
             EquipCursorItem = function()
-                if not game.combat and game.bound then
+                if game.combat then
+                    return
+                elseif game.bound and not game.warbound then
                     game.worn, game.bag, game.cursor = game.cursor, game.worn, nil
+                    fire("PLAYER_EQUIPMENT_CHANGED", 1)
+                else
+                    game.popup = true
+                    fire("EQUIP_BIND_CONFIRM", 0, ItemLocation:CreateFromBagAndSlot(0, 1))
                 end
             end,
+            GetCursorInfo = function()
+                if game.cursor then
+                    return "item", 100, game.cursor
+                end
+            end,
+            EquipPendingItem = function()
+                game.worn, game.bag, game.cursor = game.cursor, game.worn, nil
+            end,
+            CancelPendingEquip = function() end,
+            StaticPopup_Visible = function(which)
+                if game.popup and which == "EQUIP_BIND" then
+                    return "StaticPopup1", {}
+                end
+            end,
+            hooksecurefunc = function(name, hook)
+                local original = _G[name]
+                rawset(_G, name, function(...)
+                    original(...)
+                    hook(...)
+                end)
+            end,
+            UIParent = {},
             ItemLocation = { CreateFromBagAndSlot = frame },
             C_Timer = {
                 After = function(_, func)
@@ -103,7 +164,7 @@ describe("addon", function()
                     return true
                 end,
                 IsBoundToAccountUntilEquip = function()
-                    return false
+                    return game.warbound
                 end,
                 GetItemInfoInstant = function(link)
                     return tonumber(link:match("item:(%d+)")), "", "", "INVTYPE_HEAD"
@@ -126,7 +187,8 @@ describe("addon", function()
     end
 
     before_each(function()
-        game = { timers = {}, worn = OLD, bag = NEW, bound = true, combat = false, specID = 265 }
+        game = { timers = {}, handlers = {}, worn = OLD, bag = NEW, bound = true, warbound = false }
+        game.combat, game.specID = false, 265
         printed, real = {}, {}
         for name, value in pairs(fakes()) do
             real[name] = rawget(_G, name) or false
@@ -192,6 +254,53 @@ describe("addon", function()
         assert.equal(0, #game.timers)
         assert.is_nil(game.cursor)
         assert.matches("Nothing was changed", output(), 1, true)
+    end)
+
+    it("swap treats a warbound until equipped item as unbound", function()
+        game.warbound = true
+        slash("test swap")
+        assert.equal(0, #game.timers)
+        assert.matches("Nothing was changed", output(), 1, true)
+    end)
+
+    it("names the item that would bind, in chat and in a tooltip", function()
+        game.bound = false
+        slash("test boe " .. NEW)
+        runTimers()
+        assert.matches("Equipping " .. NEW .. " will bind it to you. It replaces " .. OLD, output(), 1, true)
+        assert.equal(NEW, game.tooltip)
+    end)
+
+    it("puts the item back when the player cancels the bind", function()
+        game.bound = false
+        slash("test boe " .. NEW)
+        runTimers()
+        answer(false)
+        assert.is_nil(game.cursor)
+        assert.is_nil(game.tooltip)
+        assert.equal(OLD, game.worn)
+        assert.equal(NEW, game.bag)
+        local _, count = output():gsub("Cancelled", "")
+        assert.equal(1, count)
+    end)
+
+    it("leaves the cursor alone on cancel if the player is holding something else", function()
+        game.bound = false
+        slash("test boe " .. NEW)
+        game.cursor = OLD
+        answer(false)
+        assert.equal(OLD, game.cursor)
+    end)
+
+    it("equips the item when the player accepts the bind", function()
+        game.bound = false
+        slash("test boe " .. NEW)
+        runTimers()
+        answer(true)
+        assert.equal(NEW, game.worn)
+        assert.is_nil(game.tooltip)
+        assert.matches("Equipped " .. NEW, output(), 1, true)
+        assert.is_nil(output():find("Cancelled", 1, true))
     end)
 
     it("boe only acts on an unbound item the player linked", function()

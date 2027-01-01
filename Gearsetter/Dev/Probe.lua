@@ -157,13 +157,11 @@ local function findSwap()
         local itemID, _, _, equipLoc = C_Item.GetItemInfoInstant(info.hyperlink)
         local target = ARMOUR_SLOTS[equipLoc]
         local worn = target and GetInventoryItemLink("player", target)
-        local location = ItemLocation:CreateFromBagAndSlot(bag, slot)
         if
             worn
             and worn ~= info.hyperlink
-            and info.isBound
             and not info.isLocked
-            and not C_Item.IsBoundToAccountUntilEquip(location)
+            and not ns.Equip.WouldBind(bag, slot, info)
             and C_PlayerInfo.CanUseItem(itemID)
         then
             found = { bag = bag, slot = slot, link = info.hyperlink, target = target, worn = worn }
@@ -174,12 +172,7 @@ local function findSwap()
 end
 
 local function equipFromBag(bag, slot, target)
-    ClearCursor()
-    try(C_Container.PickupContainerItem, bag, slot)
-    log("pickup", { onCursor = CursorHasItem() })
-    if CursorHasItem() then
-        try(EquipCursorItem, target)
-    end
+    log("started", { started = try(ns.Equip.FromBag, bag, slot, target) })
 end
 
 -- Equips a bag item by position, then puts the old one back by link from a timer.
@@ -224,7 +217,7 @@ local function bindOnEquip(text)
     local item
     if wanted then
         forEachBagItem(function(bag, slot, info)
-            if info.hyperlink == wanted and not info.isBound then
+            if info.hyperlink == wanted and ns.Equip.WouldBind(bag, slot, info) then
                 item = { bag = bag, slot = slot }
                 return true
             end
@@ -252,7 +245,7 @@ local function bindOnEquip(text)
             onCursor = CursorHasItem(),
             combat = InCombatLockdown(),
         })
-        finish("If the game is asking about binding, choose Cancel.")
+        finish("Choose Cancel if the game is asking about binding.")
     end)
 end
 

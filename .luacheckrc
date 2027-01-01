@@ -1,7 +1,7 @@
 std = "lua51"
 max_line_length = 120
 files["Gearsetter/Data"] = { max_line_length = false }
-files["tests"] = { std = "+busted", read_globals = { "SlashCmdList", "GearsetterProbeDB" } }
+files["tests"] = { std = "+busted", read_globals = { "SlashCmdList", "GearsetterProbeDB", "EquipPendingItem", "CancelPendingEquip" } }
 
 globals = { "GearsetterDB", "GearsetterProbeDB", "SLASH_GEARSETTER1", "SlashCmdList" }
 
@@ -21,13 +21,17 @@ read_globals = {
     "CursorHasItem",
     "EquipCursorItem",
     "GetBuildInfo",
+    "GetCursorInfo",
     "GetInventoryItemLink",
     "GetTime",
     "InCombatLockdown",
     "ItemLocation",
     "PaperDollFrame",
     "PaperDollItemsFrame",
+    "StaticPopup_Visible",
+    "UIParent",
     "UnitClass",
     "UnitLevel",
     "date",
+    "hooksecurefunc",
 }

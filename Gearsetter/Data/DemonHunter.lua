@@ -27,7 +27,7 @@ ns.specs[1480] = {
             retrieved = "2027-01-01",
         },
     },
-    heroTrees = { { name = "Annihilator", subTreeID = 124 }, { name = "Void-Scarred" } },
+    heroTrees = { { name = "Annihilator", subTreeID = 124 }, { name = "Void-Scarred", subTreeID = 126 } },
     statPriorities = {
         {
             heroTree = "Annihilator",
