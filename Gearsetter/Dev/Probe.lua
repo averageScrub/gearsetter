@@ -261,7 +261,7 @@ local function buttons()
     sample:SetSize(70, 20)
     sample:SetText("Equip")
     -- The middle of the space between the weapon slots and the panel's right edge.
-    sample:SetPoint("CENTER", CharacterSecondaryHandSlot, "RIGHT", 64, -14)
+    sample:SetPoint("CENTER", CharacterSecondaryHandSlot, "RIGHT", 62, -14)
     ns.Print("Open your character panel (C) to see the button. Run this again to hide it.")
 end
 

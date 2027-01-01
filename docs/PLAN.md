@@ -23,7 +23,7 @@ Retail 12.1.7, `## Interface: 120107` [wiki]. 12.2.0 (`120200`) is on PTR.
 
 | Surface | Use | Notes |
 |---|---|---|
-| Button on the character panel | Main "equip" button | Right of the weapon slots, in the strip along the bottom. Exact offset needs checking [test] |
+| Button on the character panel | Main "equip" button | Right of the weapon slots, centred in the strip along the bottom: `CENTER` at 62, -14 from the off hand slot's `RIGHT` [confirmed] |
 | Addon compartment (minimap dropdown) | Open the GUI | Declared in the TOC with `AddonCompartmentFunc` [wiki] |
 | Standalone movable window | Main GUI | Full layout control |
 | Settings > AddOns | Entry that opens the GUI | `Settings.RegisterCanvasLayoutCategory` + `RegisterAddOnCategory` [wiki] |
